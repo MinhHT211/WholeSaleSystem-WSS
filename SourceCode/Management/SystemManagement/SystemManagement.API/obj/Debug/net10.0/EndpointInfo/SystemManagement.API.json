@@ -1,0 +1,778 @@
+{
+  "openapi": "3.0.4",
+  "info": {
+    "title": "Leus_SystemManagement",
+    "description": "API Documentation for Leus Logistics System",
+    "version": "v1"
+  },
+  "paths": {
+    "/api/internal/InternalSystem/GetAllSystemInfos": {
+      "get": {
+        "tags": [
+          "InternalSystem"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/SystemInfoListApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SystemInfoListApiResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SystemInfoListApiResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/System/{systemId}": {
+      "get": {
+        "tags": [
+          "System"
+        ],
+        "parameters": [
+          {
+            "name": "systemId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/SystemInfoApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SystemInfoApiResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SystemInfoApiResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/System/getkeycloak/{systemId}": {
+      "get": {
+        "tags": [
+          "System"
+        ],
+        "parameters": [
+          {
+            "name": "systemId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/KeycloakAuthResponseApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KeycloakAuthResponseApiResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KeycloakAuthResponseApiResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/SystemSetting/GetAllSystemSettings": {
+      "get": {
+        "tags": [
+          "SystemSetting"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/SystemSettingListApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SystemSettingListApiResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SystemSettingListApiResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/SystemSetting/GetSystemSettingByKey": {
+      "get": {
+        "tags": [
+          "SystemSetting"
+        ],
+        "parameters": [
+          {
+            "name": "key",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/eSystemConfigKey"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/SystemSettingApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SystemSettingApiResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SystemSettingApiResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/SystemSetting/UpdateSystemSetting": {
+      "put": {
+        "tags": [
+          "SystemSetting"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SystemSetting"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SystemSetting"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SystemSetting"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/SystemSettingApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SystemSettingApiResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SystemSettingApiResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/VersionInfo/GetAllVersionInfos": {
+      "get": {
+        "tags": [
+          "VersionInfo"
+        ],
+        "parameters": [
+          {
+            "name": "X-System-Id",
+            "in": "header",
+            "description": "System ID for access validation",
+            "schema": {
+              "type": "string",
+              "default": "1"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/VersionInfoListApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VersionInfoListApiResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VersionInfoListApiResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/VersionInfo/GetVersionInfoById": {
+      "get": {
+        "tags": [
+          "VersionInfo"
+        ],
+        "parameters": [
+          {
+            "name": "versionInfoId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "X-System-Id",
+            "in": "header",
+            "description": "System ID for access validation",
+            "schema": {
+              "type": "string",
+              "default": "1"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/VersionInfoApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VersionInfoApiResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VersionInfoApiResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/VersionInfo/AddVersionInfo": {
+      "post": {
+        "tags": [
+          "VersionInfo"
+        ],
+        "parameters": [
+          {
+            "name": "X-System-Id",
+            "in": "header",
+            "description": "System ID for access validation",
+            "schema": {
+              "type": "string",
+              "default": "1"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VersionInfo"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VersionInfo"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/VersionInfo"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/VersionInfoApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VersionInfoApiResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VersionInfoApiResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/VersionInfo/UpdateVersionInfo": {
+      "put": {
+        "tags": [
+          "VersionInfo"
+        ],
+        "parameters": [
+          {
+            "name": "X-System-Id",
+            "in": "header",
+            "description": "System ID for access validation",
+            "schema": {
+              "type": "string",
+              "default": "1"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VersionInfo"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VersionInfo"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/VersionInfo"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/VersionInfoApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VersionInfoApiResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VersionInfoApiResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ApiResponseMetadata": {
+        "type": "object",
+        "properties": {
+          "IsSuccess": {
+            "type": "boolean",
+            "readOnly": true
+          },
+          "Code": {
+            "type": "string",
+            "nullable": true
+          },
+          "Message": {
+            "type": "string",
+            "nullable": true
+          },
+          "RequestId": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "KeycloakAuthResponse": {
+        "type": "object",
+        "properties": {
+          "ServerUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "Realm": {
+            "type": "string",
+            "nullable": true
+          },
+          "Audience": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "KeycloakAuthResponseApiResponse": {
+        "type": "object",
+        "properties": {
+          "Metadata": {
+            "$ref": "#/components/schemas/ApiResponseMetadata"
+          },
+          "Data": {
+            "$ref": "#/components/schemas/KeycloakAuthResponse"
+          }
+        },
+        "additionalProperties": false
+      },
+      "SystemInfo": {
+        "type": "object",
+        "properties": {
+          "Active": {
+            "type": "boolean"
+          },
+          "Archive": {
+            "type": "boolean"
+          },
+          "Description": {
+            "type": "string",
+            "nullable": true
+          },
+          "CreatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "UpdatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "SystemInfoId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "Name": {
+            "type": "string",
+            "nullable": true
+          },
+          "SystemInfoExtras": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SystemInfoExtra"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "SystemInfoApiResponse": {
+        "type": "object",
+        "properties": {
+          "Metadata": {
+            "$ref": "#/components/schemas/ApiResponseMetadata"
+          },
+          "Data": {
+            "$ref": "#/components/schemas/SystemInfo"
+          }
+        },
+        "additionalProperties": false
+      },
+      "SystemInfoExtra": {
+        "type": "object",
+        "properties": {
+          "Active": {
+            "type": "boolean"
+          },
+          "Archive": {
+            "type": "boolean"
+          },
+          "Description": {
+            "type": "string",
+            "nullable": true
+          },
+          "CreatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "UpdatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "SystemInfoExtraId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "InfoExtraKey": {
+            "type": "string",
+            "nullable": true
+          },
+          "InfoExtraValue": {
+            "type": "string",
+            "nullable": true
+          },
+          "SystemInfoId": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        "additionalProperties": false
+      },
+      "SystemInfoListApiResponse": {
+        "type": "object",
+        "properties": {
+          "Metadata": {
+            "$ref": "#/components/schemas/ApiResponseMetadata"
+          },
+          "Data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SystemInfo"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "SystemSetting": {
+        "type": "object",
+        "properties": {
+          "Active": {
+            "type": "boolean"
+          },
+          "Archive": {
+            "type": "boolean"
+          },
+          "Description": {
+            "type": "string",
+            "nullable": true
+          },
+          "CreatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "UpdatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "SystemSettingId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "ConfigKey": {
+            "type": "string",
+            "nullable": true
+          },
+          "ConfigValue": {
+            "type": "string",
+            "nullable": true
+          },
+          "ConfigGroup": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "SystemSettingApiResponse": {
+        "type": "object",
+        "properties": {
+          "Metadata": {
+            "$ref": "#/components/schemas/ApiResponseMetadata"
+          },
+          "Data": {
+            "$ref": "#/components/schemas/SystemSetting"
+          }
+        },
+        "additionalProperties": false
+      },
+      "SystemSettingListApiResponse": {
+        "type": "object",
+        "properties": {
+          "Metadata": {
+            "$ref": "#/components/schemas/ApiResponseMetadata"
+          },
+          "Data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SystemSetting"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "VersionInfo": {
+        "type": "object",
+        "properties": {
+          "Active": {
+            "type": "boolean"
+          },
+          "Archive": {
+            "type": "boolean"
+          },
+          "Description": {
+            "type": "string",
+            "nullable": true
+          },
+          "CreatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "UpdatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "VersionInfoId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "Major": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Minor": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Patch": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "ReleaseNote": {
+            "type": "string",
+            "nullable": true
+          },
+          "ReleaseDate": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false
+      },
+      "VersionInfoApiResponse": {
+        "type": "object",
+        "properties": {
+          "Metadata": {
+            "$ref": "#/components/schemas/ApiResponseMetadata"
+          },
+          "Data": {
+            "$ref": "#/components/schemas/VersionInfo"
+          }
+        },
+        "additionalProperties": false
+      },
+      "VersionInfoListApiResponse": {
+        "type": "object",
+        "properties": {
+          "Metadata": {
+            "$ref": "#/components/schemas/ApiResponseMetadata"
+          },
+          "Data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VersionInfo"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "eSystemConfigKey": {
+        "type": "integer",
+        "format": "int32"
+      }
+    },
+    "securitySchemes": {
+      "Bearer": {
+        "type": "http",
+        "description": "Put **_ONLY_** your JWT Bearer token on textbox below!",
+        "scheme": "Bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  },
+  "security": [
+    {
+      "Bearer": [ ]
+    }
+  ],
+  "tags": [
+    {
+      "name": "InternalSystem"
+    },
+    {
+      "name": "System"
+    },
+    {
+      "name": "SystemSetting"
+    },
+    {
+      "name": "VersionInfo"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{
+    "system_management_api": "https://servibot.com:7100",
+    "account_management_api": "https://servibot.com:7102"
+}

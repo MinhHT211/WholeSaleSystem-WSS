@@ -1,0 +1,11 @@
+﻿global using AccountManagement.Domains.EnumModels;
+global using AccountManagement.Domains.Individual;
+global using AccountManagement.Domains.Privilege.Function;
+global using AccountManagement.Domains.Privilege.Role;
+global using Common.Core.Models;
+global using System.ComponentModel;
+global using System.ComponentModel.DataAnnotations;
+global using System.ComponentModel.DataAnnotations.Schema;
+global using System.Text.Json.Serialization;
+global using Common.Core.Utilities.Identity;
+global using Core.EnumModels;

@@ -1,0 +1,11 @@
+﻿global using System.Reflection;
+global using MassTransit;
+global using AppSetting;
+global using Serilog;
+global using AppSetting.Extensions;
+global using AccountManagement.API.ServiceSetting;
+global using CoreLogger;
+global using CoreLogger.Extensions;
+global using Core.Extensions;
+global using static AccountManagement.Domains.EnumModels.eAccountErrorCode;
+global using static AccountManagement.Domains.EnumModels.eAccountGroupErrorCode;

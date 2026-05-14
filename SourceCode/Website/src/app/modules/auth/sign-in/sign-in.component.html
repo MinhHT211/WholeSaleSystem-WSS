@@ -1,0 +1,94 @@
+<div class="flex items-center justify-center w-full h-full min-w-0 bg-signup">
+    <div class="text-2xl w-full text-right absolute top-4 right-4"><languages></languages></div>
+    <div class="justify-center w-full px-2 py-4 md:flex md:items-center sm:w-auto sm:p-8 md:p-16 sm:rounded-2xl md:rounded-none sm:shadow md:shadow-none signup-container">
+        <div class="w-full max-w-120 sm:w-80 mx-auto sm:mx-0 justify-center items-center flex flex-col">
+            <!-- Logo -->
+            <div class="w-40">
+                <img [src]="logoUrl" alt="logo" />
+            </div>
+
+            <!-- Title -->
+            <div class="mt-4 text-2xl font-extrabold leading-tight tracking-tight text-white">
+                {{ "sign-in" | transloco }}
+            </div>
+
+            <!-- Alert -->
+            <fuse-alert class="mt-8 -mb-4" *ngIf="showAlert" [appearance]="'outline'" [showIcon]="false" [type]="alert.type" [@shake]="alert.type === 'error'">
+                {{ alert.message | transloco }}
+            </fuse-alert>
+
+            <!-- Sign in form -->
+            <dx-form [formData]="signInForm.value" [colCount]="1" [showColonAfterLabel]="false" class="w-full mt-8 sign-in-form" (keydown.enter)="signIn()">
+                <!-- Username field -->
+                <dxi-item
+                    dataField="username"
+                    [label]="{ text: ('username' | transloco), visible: true }"
+                    editorType="dxTextBox"
+                    [isRequired]="true"
+                    [editorOptions]="{
+                        showClearButton: true,
+                        valueChangeEvent: 'input',
+                        onValueChanged: onUsernameChanged,
+                    }"
+                    [validationRules]="[{ type: 'required', message: ('username-is-required' | transloco) }]"
+                    cssClass="bold-label"
+                ></dxi-item>
+
+                <!-- Password field -->
+                <dxi-item
+                    dataField="password"
+                    [label]="{ text: 'password' | transloco }"
+                    editorType="dxTextBox"
+                    [isRequired]="true"
+                    [editorOptions]="{
+                        mode: passwordMode,
+                        showClearButton: false,
+                        valueChangeEvent: 'input',
+                        onValueChanged: onPasswordChanged,
+                        buttons: [
+                            {
+                                name: 'toggle',
+                                location: 'after',
+                                options: {
+                                    icon: passwordMode === 'password' ? 'eyeopen' : 'eyeclose',
+                                    stylingMode: 'text',
+                                    onClick: togglePassword,
+                                },
+                            },
+                        ],
+                    }"
+                    [validationRules]="[{ type: 'required', message: ('password-is-required' | transloco) }]"
+                    cssClass="bold-label"
+                ></dxi-item>
+
+                <!-- Remember me & Forgot password -->
+                <dxi-item itemType="group" [colCount]="1" template="rememberMeTemplate"></dxi-item>
+
+                <div *dxTemplate="let data of 'rememberMeTemplate'">
+                    <div class="inline-flex items-center justify-between w-full">
+                        <dx-check-box [text]="'remember-me' | transloco" [(value)]="rememberMe"></dx-check-box>
+                        <a href="/password-reset" routerLink="/password-reset" class="text-sm font-medium text-primary-500 hover:underline">
+                            {{ "forgot-password" | transloco }}
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Submit button -->
+                <dxi-item itemType="group" [colCount]="1" template="actions"></dxi-item>
+
+                <div *dxTemplate="let data of 'actions'">
+                    <div class="w-full">
+                        <button class="duration-20 flex w-full items-center justify-center rounded bg-primary py-6 font-semibold text-on-primary transition" mat-flat-button [disabled]="signInForm.disabled" (click)="signIn()">
+                            <ng-container *ngIf="!signInForm.disabled">
+                                <span>{{ "sign-in" | transloco }}</span>
+                            </ng-container>
+                            <ng-container *ngIf="signInForm.disabled">
+                                <mat-progress-spinner [diameter]="24" [mode]="'indeterminate'"></mat-progress-spinner>
+                            </ng-container>
+                        </button>
+                    </div>
+                </div>
+            </dx-form>
+        </div>
+    </div>
+</div>

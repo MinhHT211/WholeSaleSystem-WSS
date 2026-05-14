@@ -1,0 +1,1376 @@
+{
+  "openapi": "3.0.4",
+  "info": {
+    "title": "Leus_AccountManagement",
+    "description": "API Documentation for Leus Logistics System",
+    "version": "v1"
+  },
+  "paths": {
+    "/api/Account/GetAllAccountInfo": {
+      "get": {
+        "tags": [
+          "Account"
+        ],
+        "parameters": [
+          {
+            "name": "X-System-Id",
+            "in": "header",
+            "description": "System ID for access validation",
+            "schema": {
+              "type": "string",
+              "default": "1"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountInfoListApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountInfoListApiResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountInfoListApiResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Account/AddOrUpdateAccount": {
+      "post": {
+        "tags": [
+          "Account"
+        ],
+        "parameters": [
+          {
+            "name": "X-System-Id",
+            "in": "header",
+            "description": "System ID for access validation",
+            "schema": {
+              "type": "string",
+              "default": "1"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AccountInfo"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AccountInfo"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/AccountInfo"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK\nPossible error codes:\n- `ACC-8, The account username is required.`\n- `ACC-9, The account password is required.`\n- `ACC-10, The username duplicated.`\n",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountInfoApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountInfoApiResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountInfoApiResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Account/RemoveAccount": {
+      "delete": {
+        "tags": [
+          "Account"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "X-System-Id",
+            "in": "header",
+            "description": "System ID for access validation",
+            "schema": {
+              "type": "string",
+              "default": "1"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK\nPossible error codes:\n- `ACC-7, Account not found`\n",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/BooleanApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BooleanApiResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BooleanApiResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Account/GetAccountInfoById": {
+      "get": {
+        "tags": [
+          "Account"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "X-System-Id",
+            "in": "header",
+            "description": "System ID for access validation",
+            "schema": {
+              "type": "string",
+              "default": "1"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK\nPossible error codes:\n- `ACC-7, Account not found`\n",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountInfoApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountInfoApiResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountInfoApiResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Account/ForgotPassword/SendCode": {
+      "post": {
+        "tags": [
+          "Account"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ForgotPasswordRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ForgotPasswordRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/ForgotPasswordRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK\nPossible error codes:\n- `ACC-11, Email is required.`\n- `ACC-12, Email not found.`\n- `ACC-16, Failed to send verification email.`\n",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/BooleanApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BooleanApiResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BooleanApiResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Account/ForgotPassword/ResetPassword": {
+      "post": {
+        "tags": [
+          "Account"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResetPasswordRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResetPasswordRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResetPasswordRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK\nPossible error codes:\n- `ACC-11, Email is required.`\n- `ACC-13, Verification code is required.`\n- `ACC-15, New password is required.`\n- `ACC-14, Invalid or expired verification code.`\n- `ACC-7, Account not found`\n",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/BooleanApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BooleanApiResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BooleanApiResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Account/ChangePassword": {
+      "post": {
+        "tags": [
+          "Account"
+        ],
+        "parameters": [
+          {
+            "name": "X-System-Id",
+            "in": "header",
+            "description": "System ID for access validation",
+            "schema": {
+              "type": "string",
+              "default": "1"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChangePasswordRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChangePasswordRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChangePasswordRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK\nPossible error codes:\n- `ACC-17, Current password is required.`\n- `ACC-15, New password is required.`\n- `ACC-7, Account not found`\n- `ACC-18, Current password is incorrect.`\n",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/BooleanApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BooleanApiResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BooleanApiResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/AccountGroup/GetAllAccountGroupInfo": {
+      "get": {
+        "tags": [
+          "AccountGroup"
+        ],
+        "parameters": [
+          {
+            "name": "X-System-Id",
+            "in": "header",
+            "description": "System ID for access validation",
+            "schema": {
+              "type": "string",
+              "default": "1"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountGroupInfoListApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountGroupInfoListApiResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountGroupInfoListApiResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/AccountGroup/AddOrUpdateAccountGroup": {
+      "post": {
+        "tags": [
+          "AccountGroup"
+        ],
+        "parameters": [
+          {
+            "name": "X-System-Id",
+            "in": "header",
+            "description": "System ID for access validation",
+            "schema": {
+              "type": "string",
+              "default": "1"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AccountGroupInfo"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AccountGroupInfo"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/AccountGroupInfo"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK\nPossible error codes:\n- `ACG-1, The account group code is required.`\n- `ACG-2, The account group name is required.`\n- `ACG-4, The account group code duplicated.`\n",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountGroupInfoApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountGroupInfoApiResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountGroupInfoApiResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/AccountGroup/RemoveAccountGroup": {
+      "delete": {
+        "tags": [
+          "AccountGroup"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "X-System-Id",
+            "in": "header",
+            "description": "System ID for access validation",
+            "schema": {
+              "type": "string",
+              "default": "1"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK\nPossible error codes:\n- `ACG-3, The account group was not found.`\n",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/BooleanApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BooleanApiResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BooleanApiResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/AccountGroup/GetAccountGroupInfoById": {
+      "get": {
+        "tags": [
+          "AccountGroup"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "X-System-Id",
+            "in": "header",
+            "description": "System ID for access validation",
+            "schema": {
+              "type": "string",
+              "default": "1"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK\nPossible error codes:\n- `ACG-3, The account group was not found.`\n",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountGroupInfoApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountGroupInfoApiResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountGroupInfoApiResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/internal/InternalAccountGroup/GetAllAccountGroups": {
+      "get": {
+        "tags": [
+          "InternalAccountGroup"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountGroupInfoListApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountGroupInfoListApiResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountGroupInfoListApiResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/internal/InternalAccountGroup/GetAllAccountGroupById/{id}": {
+      "get": {
+        "tags": [
+          "InternalAccountGroup"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountGroupInfoApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountGroupInfoApiResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountGroupInfoApiResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Privilege/GetFunctionsForAccount/{accountId}": {
+      "get": {
+        "tags": [
+          "Privilege"
+        ],
+        "parameters": [
+          {
+            "name": "accountId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/SystemGroupFunctionListApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SystemGroupFunctionListApiResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SystemGroupFunctionListApiResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Privilege/GetFunctionsForSystem/{systemId}": {
+      "get": {
+        "tags": [
+          "Privilege"
+        ],
+        "parameters": [
+          {
+            "name": "systemId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/SystemGroupFunctionListApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SystemGroupFunctionListApiResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SystemGroupFunctionListApiResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Token/Login": {
+      "post": {
+        "tags": [
+          "Token"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK\nPossible error codes:\n- `ACC-1, Username does not exist`\n- `ACC-2, Incorrect password`\n- `ACC-5, Account has been locked`\n- `ACC-4, Account is currently inactive`\n",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/KeycloakTokenResponseApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KeycloakTokenResponseApiResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KeycloakTokenResponseApiResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Token/Refresh": {
+      "post": {
+        "tags": [
+          "Token"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefreshTokenRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefreshTokenRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefreshTokenRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK\nPossible error codes:\n- `ACC-6, Invalid token`\n",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/KeycloakTokenResponseApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KeycloakTokenResponseApiResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KeycloakTokenResponseApiResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AccountGroupInfo": {
+        "type": "object",
+        "properties": {
+          "Active": {
+            "type": "boolean"
+          },
+          "Archive": {
+            "type": "boolean"
+          },
+          "Description": {
+            "type": "string",
+            "nullable": true
+          },
+          "CreatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "UpdatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "AccountGroupInfoId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "Code": {
+            "type": "string",
+            "nullable": true
+          },
+          "Name": {
+            "type": "string",
+            "nullable": true
+          },
+          "RoleId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "OrganizationInfoId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "AccountGroupInfoExtras": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AccountGroupInfoExtra"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "AccountGroupInfoApiResponse": {
+        "type": "object",
+        "properties": {
+          "Metadata": {
+            "$ref": "#/components/schemas/ApiResponseMetadata"
+          },
+          "Data": {
+            "$ref": "#/components/schemas/AccountGroupInfo"
+          }
+        },
+        "additionalProperties": false
+      },
+      "AccountGroupInfoExtra": {
+        "type": "object",
+        "properties": {
+          "Active": {
+            "type": "boolean"
+          },
+          "Archive": {
+            "type": "boolean"
+          },
+          "Description": {
+            "type": "string",
+            "nullable": true
+          },
+          "CreatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "UpdatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "AccountGroupInfoExtraId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "InfoExtraKey": {
+            "type": "string",
+            "nullable": true
+          },
+          "InfoExtraValue": {
+            "type": "string",
+            "nullable": true
+          },
+          "AccountGroupInfoId": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        "additionalProperties": false
+      },
+      "AccountGroupInfoListApiResponse": {
+        "type": "object",
+        "properties": {
+          "Metadata": {
+            "$ref": "#/components/schemas/ApiResponseMetadata"
+          },
+          "Data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AccountGroupInfo"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "AccountInfo": {
+        "required": [
+          "AccountGUID",
+          "Password",
+          "Username"
+        ],
+        "type": "object",
+        "properties": {
+          "Active": {
+            "type": "boolean"
+          },
+          "Archive": {
+            "type": "boolean"
+          },
+          "Description": {
+            "type": "string",
+            "nullable": true
+          },
+          "CreatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "UpdatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "AccountInfoId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "AccountGUID": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "Username": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "Password": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "DateOfBirth": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "OrganizationInfoId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "AccountInfoExtras": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AccountInfoExtra"
+            },
+            "nullable": true
+          },
+          "AccountRelationships": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AccountRelationship"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "AccountInfoApiResponse": {
+        "type": "object",
+        "properties": {
+          "Metadata": {
+            "$ref": "#/components/schemas/ApiResponseMetadata"
+          },
+          "Data": {
+            "$ref": "#/components/schemas/AccountInfo"
+          }
+        },
+        "additionalProperties": false
+      },
+      "AccountInfoExtra": {
+        "type": "object",
+        "properties": {
+          "Active": {
+            "type": "boolean"
+          },
+          "Archive": {
+            "type": "boolean"
+          },
+          "Description": {
+            "type": "string",
+            "nullable": true
+          },
+          "CreatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "UpdatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "AccountInfoExtraId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "InfoExtraKey": {
+            "type": "string",
+            "nullable": true
+          },
+          "InfoExtraValue": {
+            "type": "string",
+            "nullable": true
+          },
+          "AccountInfoId": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        "additionalProperties": false
+      },
+      "AccountInfoListApiResponse": {
+        "type": "object",
+        "properties": {
+          "Metadata": {
+            "$ref": "#/components/schemas/ApiResponseMetadata"
+          },
+          "Data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AccountInfo"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "AccountRelationship": {
+        "type": "object",
+        "properties": {
+          "Active": {
+            "type": "boolean"
+          },
+          "Archive": {
+            "type": "boolean"
+          },
+          "Description": {
+            "type": "string",
+            "nullable": true
+          },
+          "CreatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "UpdatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "AccountRelationshipId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "AccountGroupInfoId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "AccountInfoId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "MaturityDate": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ApiResponseMetadata": {
+        "type": "object",
+        "properties": {
+          "IsSuccess": {
+            "type": "boolean",
+            "readOnly": true
+          },
+          "Code": {
+            "type": "string",
+            "nullable": true
+          },
+          "Message": {
+            "type": "string",
+            "nullable": true
+          },
+          "RequestId": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "BooleanApiResponse": {
+        "type": "object",
+        "properties": {
+          "Metadata": {
+            "$ref": "#/components/schemas/ApiResponseMetadata"
+          },
+          "Data": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ChangePasswordRequest": {
+        "type": "object",
+        "properties": {
+          "AccountId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "CurrentPassword": {
+            "type": "string",
+            "nullable": true
+          },
+          "NewPassword": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ForgotPasswordRequest": {
+        "type": "object",
+        "properties": {
+          "Email": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "KeycloakTokenResponse": {
+        "type": "object",
+        "properties": {
+          "access_token": {
+            "type": "string",
+            "nullable": true
+          },
+          "expires_in": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "refresh_token": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "KeycloakTokenResponseApiResponse": {
+        "type": "object",
+        "properties": {
+          "Metadata": {
+            "$ref": "#/components/schemas/ApiResponseMetadata"
+          },
+          "Data": {
+            "$ref": "#/components/schemas/KeycloakTokenResponse"
+          }
+        },
+        "additionalProperties": false
+      },
+      "LoginRequest": {
+        "type": "object",
+        "properties": {
+          "Username": {
+            "type": "string",
+            "nullable": true
+          },
+          "Password": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "RefreshTokenRequest": {
+        "type": "object",
+        "properties": {
+          "RefreshToken": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ResetPasswordRequest": {
+        "type": "object",
+        "properties": {
+          "Email": {
+            "type": "string",
+            "nullable": true
+          },
+          "Code": {
+            "type": "string",
+            "nullable": true
+          },
+          "NewPassword": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "SystemFunction": {
+        "type": "object",
+        "properties": {
+          "Active": {
+            "type": "boolean"
+          },
+          "Archive": {
+            "type": "boolean"
+          },
+          "Description": {
+            "type": "string",
+            "nullable": true
+          },
+          "CreatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "UpdatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "SystemFunctionId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "SystemGroupFunctionId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "Name": {
+            "type": "string",
+            "nullable": true
+          },
+          "Level": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Icon": {
+            "type": "string",
+            "nullable": true
+          },
+          "Route": {
+            "type": "string",
+            "nullable": true
+          },
+          "IsInternalComplex": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "SystemGroupFunction": {
+        "type": "object",
+        "properties": {
+          "Active": {
+            "type": "boolean"
+          },
+          "Archive": {
+            "type": "boolean"
+          },
+          "Description": {
+            "type": "string",
+            "nullable": true
+          },
+          "CreatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "UpdatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "SystemGroupFunctionId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "Name": {
+            "type": "string",
+            "nullable": true
+          },
+          "Level": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Icon": {
+            "type": "string",
+            "nullable": true
+          },
+          "SystemFunctions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SystemFunction"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "SystemGroupFunctionListApiResponse": {
+        "type": "object",
+        "properties": {
+          "Metadata": {
+            "$ref": "#/components/schemas/ApiResponseMetadata"
+          },
+          "Data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SystemGroupFunction"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "securitySchemes": {
+      "Bearer": {
+        "type": "http",
+        "description": "Put **_ONLY_** your JWT Bearer token on textbox below!",
+        "scheme": "Bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  },
+  "security": [
+    {
+      "Bearer": [ ]
+    }
+  ],
+  "tags": [
+    {
+      "name": "Account"
+    },
+    {
+      "name": "AccountGroup"
+    },
+    {
+      "name": "InternalAccountGroup"
+    },
+    {
+      "name": "Privilege"
+    },
+    {
+      "name": "Token"
+    }
+  ]
+}

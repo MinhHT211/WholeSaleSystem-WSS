@@ -1,0 +1,58 @@
+<!-- Load panel -->
+<dx-load-panel #loadPanel shadingColor="rgba(0,0,0,0.4)" [position]="{ of: '#accountDataGrid' }" [(visible)]="loadingVisible" [showIndicator]="true" [showPane]="true" [shading]="true" [hideOnOutsideClick]="false"> </dx-load-panel>
+
+<dx-drop-down-box
+    #accountDropDownBox
+    id="accountDropDownBox"
+    [dataSource]="accountsDataSource"
+    displayExpr="Username"
+    valueExpr="AccountInfoId"
+    [deferRendering]="false"
+    [(value)]="gridBoxAccountValue"
+    [(opened)]="isAccountGridBoxOpened"
+    [width]="'100%'"
+    keyExpr="AccountInfoId"
+    [hoverStateEnabled]="true"
+    [showClearButton]="true"
+    (onValueChanged)="onAccountChanged($event)"
+    (onOptionChanged)="handleAccountDropDownOptionChanged($event)"
+>
+    <div *dxTemplate="let dropDownData of 'content'">
+        <dx-data-grid
+            #accountDataGrid
+            id="accountDataGrid"
+            [dataSource]="accountsDataSource"
+            [hoverStateEnabled]="true"
+            showBorders="true"
+            [(selectedRowKeys)]="gridBoxAccountValue"
+            [paging]="{ enabled: true, pageSize: pageAccountGridSize }"
+            height="100%"
+            (onInitialized)="handleAccountGridInitialized($event)"
+            (onOptionChanged)="handleAccountGridOptionChanged($event)"
+            [scrolling]="{ mode: 'standard' }"
+        >
+            <dxo-filter-row [visible]="true"></dxo-filter-row>
+            <dxo-scrolling mode="standard"></dxo-scrolling>
+            <dxi-column caption="{{ 'no-col' | transloco }}" alignment="center" [width]="100" cellTemplate="rowNumber">
+                <div *dxTemplate="let options of 'rowNumber'">{{ getAccountNumber(options.row.rowIndex) }}</div>
+            </dxi-column>
+
+            <dxi-column dataField="Username" caption="{{ 'username-col' | transloco }}" alignment="center" [filterOperations]="['contains', '=']"></dxi-column>
+            <dxi-column dataField="FullName" caption="{{ 'account-full-name' | transloco }}" alignment="center" [filterOperations]="['contains', '=']"></dxi-column>
+            <dxi-column dataField="AccountGroupsString" caption="{{ 'account-group-names-col' | transloco }}" alignment="center" [filterOperations]="['contains', '=']"></dxi-column>
+            <dxo-selection mode="single"></dxo-selection>
+            <dxo-filter-row [visible]="true"></dxo-filter-row>
+            <dxo-scrolling mode="standard"></dxo-scrolling>
+
+            <!-- Paginator -->
+            <dxo-paging [enabled]="true" [pageSize]="pageAccountGridSize"></dxo-paging>
+            <dxo-pager [visible]="true" [showPageSizeSelector]="true" [allowedPageSizes]="[10, 50, 100, 500]" [showPageSizeSelector]="true" [showInfo]="true" [showNavigationButtons]="true"></dxo-pager>
+
+            <!-- Toolbar -->
+            <dxo-toolbar>
+                <dxi-item name="groupPanel"></dxi-item>
+                <dxi-item name="searchPanel"></dxi-item>
+            </dxo-toolbar>
+        </dx-data-grid>
+    </div>
+</dx-drop-down-box>

@@ -1,0 +1,209 @@
+// .bg-signup {
+//   background: url('/images/bg-image.png') no-repeat center center fixed;
+//   background-size: cover;
+//   padding-left: 10%;
+//   padding-right: 10%;
+//   padding-top: 10px;
+//   padding-bottom: 10px;
+// }
+
+// .signup-container
+// {
+//     background: rgba(0, 0, 0, 0.8); // Black with 80% opacity
+//     color: white !important;
+//     border-radius: 10px !important;
+// }
+
+// .back-signin-btn
+// {
+//     color: black !important;
+//     background-color: orange !important;
+// }
+
+// .dx-button-text
+// {
+//     color: black !important;
+// }
+
+// .text-white
+// {
+//     color: white !important;
+// }
+
+// .dx-widget:not(.dx-popup-normal *)
+// {
+//     color: white !important;
+// }
+
+// #mat-mdc-form-field-label-0
+// {
+//     color: white !important;
+// }
+
+// #mat-mdc-form-field-label-2
+// {
+//     color: white !important;
+// }
+
+// .mdc-label
+// {
+//     color: white !important;
+// }
+
+// .dx-field-item-label-text:not(.dx-popup-normal *)
+// {
+//     color: white !important;
+// }
+
+// .dx-form-group-caption {
+//     font-weight: bold !important;
+// }
+
+// .dx-form-group-content
+// {
+//     border-top: 0px solid transparent !important;
+// }
+
+// .dx-form-group-with-caption {
+//   border-bottom: 1px solid white !important;
+// }
+
+// .dx-popup-normal {
+//   background: white !important;
+//   color: black !important;
+// }
+// .mat-mdc-form-field-required-marker {
+//   display: none !important;
+// }
+// .mat-mdc-form-field.mat-form-field-animations-enabled .mdc-text-field__input{
+//     color: black !important;
+// }
+.bg-signup {
+    background: url("/images/bg-image.png") no-repeat center center fixed;
+    padding-left: 10%;
+    padding-right: 10%;
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+.signup-container {
+    background: rgba(0, 0, 0, 0.8); // Black with 80% opacity
+    color: white !important;
+    border-radius: 10px !important;
+}
+
+.back-signin-btn {
+    color: black !important;
+    background-color: orange !important;
+}
+
+.dx-button-text {
+    color: black !important;
+}
+
+.text-white {
+    color: white !important;
+}
+
+.dx-widget:not(.dx-popup-normal *) {
+    color: white !important;
+}
+
+#mat-mdc-form-field-label-0 {
+    color: white !important;
+}
+
+#mat-mdc-form-field-label-2 {
+    color: white !important;
+}
+
+.mdc-label {
+    color: white !important;
+}
+
+.dx-field-item-label-text:not(.dx-popup-normal *) {
+    color: white !important;
+}
+
+.dx-form-group-caption {
+    font-weight: bold !important;
+}
+
+.dx-form-group-content {
+    border-top: 0px solid transparent !important;
+}
+
+.dx-form-group-with-caption {
+    border-bottom: 1px solid white !important;
+}
+
+.dx-popup-normal {
+    background: white !important;
+    color: black !important;
+}
+.mat-mdc-form-field-required-marker {
+    display: none !important;
+}
+.mat-mdc-form-field.mat-form-field-animations-enabled .mdc-text-field__input {
+    color: black !important;
+}
+.mdc-checkbox__background {
+    background-color: #ff4081 !important;
+}
+
+/* sign-in.component.scss */
+
+.sign-in-form {
+    font-size: 15px; /* hoặc 16px nếu muốn to hơn hẳn */
+}
+
+/* tăng font input và label */
+.sign-in-form .dx-texteditor-input {
+    font-size: 15px;
+    line-height: 2.6rem;
+}
+
+/* tăng chiều cao editor (textbox, select...) */
+.sign-in-form .dx-texteditor,
+.sign-in-form .dx-selectbox,
+.sign-in-form .dx-dropdowneditor {
+    height: 44px; /* cao hơn mặc định */
+}
+
+/* đẩy floating label lên cao hơn một chút */
+.sign-in-form .dx-label span,
+.sign-in-form .dx-floating-label {
+    transform: translateY(-4px); /* đẩy nhãn lên một chút */
+    font-size: 14px;
+    color: #555;
+}
+
+/* chỉnh lại item spacing */
+.sign-in-form .dx-field-item-content {
+    padding-top: 4px;
+    padding-bottom: 4px;
+}
+
+/* checkbox */
+.sign-in-form .dx-checkbox-text {
+    font-size: 15px;
+    line-height: 1.8rem;
+}
+
+/* item không có label (checkbox) thì đẩy lên để đều */
+.sign-in-form .dx-field-item-label-empty + .dx-field-item-content {
+    padding-top: 8px;
+}
+
+.sign-in-form .dx-button {
+    height: 46px;
+    /* tăng chiều cao nút */
+    font-size: 15px;
+    /* tăng chữ cho cân với input */
+    font-weight: 500;
+    /* chữ đậm nhẹ như Material button */
+    border-radius: 8px;
+    /* bo nhẹ cho đẹp */
+    padding: 0 16px;
+    /* padding ngang */
+}

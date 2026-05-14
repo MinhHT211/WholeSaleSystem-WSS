@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+	
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Common\Core.Logger\Core.Logger.csproj" />
+    <ProjectReference Include="..\..\..\Common\Core.Logger\CoreLogger.csproj" />
+    <ProjectReference Include="..\..\..\Common\RedisCache\RedisCache.csproj" />
+    <ProjectReference Include="..\..\..\Shared\WSS.Shared\WSS.Shared.csproj" />
+    <ProjectReference Include="..\SystemManagement.DataAccess\SystemManagement.DataAccess.csproj" />
+  </ItemGroup>
+	
+  <ItemGroup>
+    <Folder Include="Configs\" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,231 @@
+<dx-load-panel #loadPanel shadingColor="rgba(0,0,0,0.4)" position="window" [(visible)]="loadingVisible" [showIndicator]="true" [showPane]="true" [shading]="true" [hideOnOutsideClick]="false"> </dx-load-panel>
+
+<dx-popup
+    [showTitle]="true"
+    title="{{ 'account-system.popup-account-detail' | transloco }}"
+    (onShown)="resetPasswordFields()"
+    [dragEnabled]="true"
+    [(visible)]="visibilityFlag"
+    [showCloseButton]="true"
+    [enableBodyScroll]="true"
+    [hideOnOutsideClick]="true"
+    (onHidden)="accountPopup_hidden($event)"
+>
+    <div class="flex flex-col">
+        <!-- Content -->
+        <!-- Account Group -->
+        <div class="border border-gray-300 rounded-xl p-8 bg-white mb-[30px]">
+            <div class="flex items-center justify-between w-full">
+                <div class="flex items-baseline gap-2">
+                    <h1 class="text-2xl font-semibold leading-8 tracking-tight">
+                        {{ "account-system.popup-account-title" | transloco }}
+                    </h1>
+                    <span class="italic text-secondary-foreground text-xl"> ({{ accountGroups.length || 0 }}) </span>
+                </div>
+            </div>
+            <dx-data-grid
+                #groupsGrid
+                id="groupsGrid"
+                [dataSource]="accountGroups"
+                [width]="'100%'"
+                [showBorders]="true"
+                [paging]="{ enabled: true, pageSize: 10 }"
+                [filterRow]="{ visible: false }"
+                [sorting]="{ mode: 'multiple' }"
+                keyExpr="AccountGroupInfoId"
+                [allowColumnReordering]="true"
+                [allowColumnResizing]="true"
+                [rowAlternationEnabled]="true"
+                [columnAutoWidth]="true"
+                [hoverStateEnabled]="true"
+                [wordWrapEnabled]="false"
+                [cellHintEnabled]="true"
+                [selectedRowKeys]="accountSelected.AccountGroups"
+                (onOptionChanged)="handleOptionChanged($event)"
+                (onSelectionChanged)="onSelectionChanged($event)"
+            >
+                <dxo-selection [selectAllMode]="'allPages'" [showCheckBoxesMode]="'always'" mode="multiple"></dxo-selection>
+                <dxo-filter-row [visible]="false"></dxo-filter-row>
+                <dxo-group-panel [visible]="true"></dxo-group-panel>
+
+                <dxi-column caption="{{ 'account-system.number' | transloco }}" alignment="center" [width]="80" cellTemplate="serialNumberTemplate" [fixed]="true">
+                    <div *dxTemplate="let data of 'serialNumberTemplate'">
+                        {{ getAccountGroupNumber(data.rowIndex) }}
+                    </div>
+                </dxi-column>
+                <!-- <dxi-column
+                    dataField="Logo"
+                    caption="Logo"
+                    alignment="center"
+                ></dxi-column> -->
+                <dxi-column dataField="Code" caption="{{ 'account-group-system.account-group-code' | transloco }}" alignment="left"></dxi-column>
+                <dxi-column dataField="Name" caption="{{ 'account-group-system.account-group-name' | transloco }}" alignment="left"></dxi-column>
+                <dxi-column dataField="RoleName" caption="{{ 'account-group-system.account-group-role' | transloco }}" alignment="center" cellTemplate="roleTemplate">
+                    <div *dxTemplate="let data of 'roleTemplate'">
+                        <span class="ml-2 rounded-lg p-1 text-xs font-bold uppercase tracking-wide" [ngClass]="data.data.getRoleStyle()" [ngStyle]="{ 'min-width': '220px', display: 'inline-block', 'text-align': 'center' }">
+                            {{ data.data.getRole() | transloco }}
+                        </span>
+                    </div>
+                </dxi-column>
+                <dxi-column dataField="StatusName" caption="{{ 'account-group-system.account-group-status' | transloco }}" alignment="center" cellTemplate="status">
+                    <div *dxTemplate="let data of 'status'">
+                        <span class="ml-2 rounded-lg p-1 text-xs font-bold uppercase tracking-wide" [ngClass]="data.data.getStatusStyle()" [ngStyle]="{ 'min-width': '220px', display: 'inline-block', 'text-align': 'center' }">
+                            {{ data.data.getStatus() | transloco }}
+                        </span>
+                    </div>
+                </dxi-column>
+
+                <!-- Paginator -->
+                <dxo-paging [pageSize]="pageSize"></dxo-paging>
+                <dxo-pager [visible]="true" [showPageSizeSelector]="true" [allowedPageSizes]="[5, 10, 15, 20]" [showPageSizeSelector]="true" [showInfo]="true" [showNavigationButtons]="true"></dxo-pager>
+                <!-- Search panel -->
+                <dxo-search-panel [visible]="true" [highlightCaseSensitive]="true" [width]="400" placeholder="{{ 'search-place-holder' | transloco }}"></dxo-search-panel>
+
+                <!-- Toolbar -->
+                <dxo-toolbar>
+                    <dxi-item name="groupPanel"></dxi-item>
+                    <dxi-item name="searchPanel"></dxi-item>
+                </dxo-toolbar>
+            </dx-data-grid>
+            <div *ngIf="accountGroupError" class="mt-2 text-sm text-red-600">
+                {{ "account-system.validation-required-account-group" | transloco }}
+            </div>
+        </div>
+        <!-- Account -->
+        <div>
+            <dx-form
+                #accountForm
+                id="accountForm"
+                class="my-4 text-on-accent"
+                [(formData)]="accountSelected"
+                [showColonAfterLabel]="true"
+                [labelMode]="labelMode"
+                [labelLocation]="labelLocation"
+                [colCountByScreen]="colCountByScreen"
+                [screenByWidth]="screen"
+            >
+                <dxi-item *ngIf="accountSelected.IsChangePassword == true" itemType="group" colSpan="2" cssClass="border border-gray-300 rounded-xl p-8 bg-white mb-[30px]">
+                    <dxi-item dataField="Username" [colSpan]="2">
+                        <dxo-label text="{{ 'account-system.account-user-name' | transloco }}"></dxo-label>
+                        <dxi-validation-rule type="required" [message]="'account-system.validation-required-username' | transloco"></dxi-validation-rule>
+                        <dxi-validation-rule type="stringLength" [message]="'account-system.validation-max-length-50' | transloco" [max]="50"></dxi-validation-rule>
+                        <dxi-validation-rule type="pattern" [pattern]="keycloakUsernamePattern" [message]="'account-system.validation-keycloak-username-format' | transloco"></dxi-validation-rule>
+                    </dxi-item>
+
+                    <dxi-item
+                        dataField="Password"
+                        [colSpan]="2"
+                        [label]="{ text: ('account-system.account-user-password' | transloco) }"
+                        editorType="dxTextBox"
+                        [isRequired]="true"
+                        [editorOptions]="{
+                            mode: passwordMode,
+                            showClearButton: false,
+                            buttons: [
+                                {
+                                    name: 'toggle',
+                                    location: 'after',
+                                    options: {
+                                        icon: passwordMode === 'password' ? 'eyeopen' : 'eyeclose',
+                                        stylingMode: 'text',
+                                        onClick: togglePassword,
+                                    },
+                                },
+                            ],
+                            onValueChanged: onPasswordChange,
+                        }"
+                        cssClass="bold-label"
+                    >
+                        <dxi-validation-rule type="required" [message]="'account-system.validation-required-password' | transloco"></dxi-validation-rule>
+                        <dxi-validation-rule type="stringLength" [min]="8" [message]="'account-system.password-min-length' | transloco"></dxi-validation-rule>
+                        <dxi-validation-rule type="stringLength" [message]="'account-system.validation-max-length-50' | transloco" [max]="50"></dxi-validation-rule>
+                    </dxi-item>
+
+                    <dxi-item
+                        dataField="ConfirmPassword"
+                        [colSpan]="2"
+                        [label]="{ text: ('account-system.account-user-confirm-password' | transloco) }"
+                        editorType="dxTextBox"
+                        [isRequired]="true"
+                        [editorOptions]="{
+                            mode: confirmPasswordMode,
+                            showClearButton: false,
+                            buttons: [
+                                {
+                                    name: 'toggle',
+                                    location: 'after',
+                                    options: {
+                                        icon: confirmPasswordMode === 'password' ? 'eyeopen' : 'eyeclose',
+                                        stylingMode: 'text',
+                                        onClick: toggleConfirmPassword,
+                                    },
+                                },
+                            ],
+                            onValueChanged: onPasswordChange,
+                        }"
+                        cssClass="bold-label"
+                    >
+                        <dxi-validation-rule type="required" [message]="'account-system.validation-required-confirm-password' | transloco"></dxi-validation-rule>
+                        <dxi-validation-rule type="custom" [validationCallback]="validatePasswordMatch" [message]="'account-system.password-match' | transloco"></dxi-validation-rule>
+                    </dxi-item>
+                </dxi-item>
+                <dxi-item itemType="group" colSpan="2" cssClass="border border-gray-300 rounded-xl p-8 bg-white mb-[30px]">
+                    <dxi-item dataField="FullName" [colSpan]="2">
+                        <dxo-label text="{{ 'account-system.account-full-name' | transloco }}"></dxo-label>
+                        <dxi-validation-rule type="required" [message]="'account-system.validation-required-fullname' | transloco"></dxi-validation-rule>
+                    </dxi-item>
+                    <dxi-item dataField="Gender" [colSpan]="2" [template]="'genderTemplate'">
+                        <dxo-label text="{{ 'account-system.account-gender' | transloco }}"></dxo-label>
+                    </dxi-item>
+                    <dxi-item dataField="DateOfBirth" [colSpan]="2" [template]="'dateOfBirthTemplate'">
+                        <dxo-label text="{{ 'account-system.account-date-of-birth' | transloco }}"></dxo-label>
+                        <dxi-validation-rule type="custom" [validationCallback]="validateDateOfBirth" [message]="'account-system.validation-date-of-birth-max-today' | transloco"></dxi-validation-rule>
+                    </dxi-item>
+                    <dxi-item dataField="Address" [colSpan]="2" [template]="'addressTemplate'">
+                        <dxo-label text="{{ 'account-system.account-address' | transloco }}"></dxo-label>
+                        <dxi-validation-rule type="stringLength" [message]="'account-system.validation-max-length-800' | transloco" [max]="1000"></dxi-validation-rule>
+                    </dxi-item>
+
+                    <dxi-item
+                        dataField="Email"
+                        editorType="dxTextBox"
+                        [editorOptions]="{
+                            mode: 'email',
+                            placeholder: 'abcxyz@gmail.com',
+                        }"
+                    >
+                        <dxo-label text="{{ 'account-system.account-email' | transloco }}"></dxo-label>
+                        <dxi-validation-rule type="required" [message]="'account-system.validation-required-email' | transloco"></dxi-validation-rule>
+                        <dxi-validation-rule type="pattern" [pattern]="gmailPattern" [message]="'account-system.validation-email-format' | transloco"> </dxi-validation-rule>
+                    </dxi-item>
+
+                    <dxi-item dataField="Phone" [colSpan]="2">
+                        <dxo-label text="{{ 'account-system.account-phone' | transloco }}"></dxo-label>
+                        <dxi-validation-rule type="pattern" [pattern]="phonePattern" [message]="'account-system.validation-phone-format' | transloco"> </dxi-validation-rule>
+                    </dxi-item>
+                </dxi-item>
+
+                <div *dxTemplate="let data of 'addressTemplate'">
+                    <dx-text-area [(value)]="accountSelected.Address" [inputAttr]="{ 'aria-label': 'Notes' }"> </dx-text-area>
+                </div>
+                <div *dxTemplate="let data of 'genderTemplate'">
+                    <dx-select-box
+                        [dataSource]="genderOptions"
+                        [inputAttr]="{ 'aria-label': 'Gender' }"
+                        valueExpr="Name"
+                        [displayExpr]="genderDisplayExpr"
+                        [placeholder]="'account-system.gender-placeholder' | transloco"
+                        [showClearButton]="true"
+                        [(value)]="accountSelected.Gender"
+                    >
+                    </dx-select-box>
+                </div>
+                <div *dxTemplate="let checkInData of 'dateOfBirthTemplate'">
+                    <dx-date-box type="date" [max]="maxDateOfBirth" [inputAttr]="{ 'aria-label': 'Date' }" [showClearButton]="false" displayFormat="dd/MM/yyyy" [(value)]="accountSelected.DateOfBirth"></dx-date-box>
+                </div>
+            </dx-form>
+        </div>
+    </div>
+    <dxi-popup-toolbar-item widget="dxButton" toolbar="bottom" location="after" [(options)]="saveButtonOptions"> </dxi-popup-toolbar-item>
+    <dxi-popup-toolbar-item widget="dxButton" toolbar="bottom" location="after" [(options)]="closeButtonOptions"> </dxi-popup-toolbar-item>
+</dx-popup>

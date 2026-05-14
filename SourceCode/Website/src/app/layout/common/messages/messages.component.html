@@ -1,0 +1,67 @@
+<!-- Messages toggle -->
+<button mat-icon-button (click)="openPanel()" #messagesOrigin>
+    <ng-container *ngIf="unreadCount > 0">
+        <span class="absolute top-0 left-0 right-0 flex items-center justify-center h-3">
+            <span class="flex items-center justify-center shrink-0 min-w-4 h-4 px-1 ml-4 mt-2.5 rounded-full bg-indigo-600 text-indigo-50 text-xs font-medium">
+                {{ unreadCount }}
+            </span>
+        </span>
+    </ng-container>
+    <mat-icon [svgIcon]="'heroicons_outline:bell'"></mat-icon>
+</button>
+
+<!-- Messages panel -->
+<ng-template #messagesPanel>
+    <div class="fixed inset-0 flex flex-col overflow-hidden shadow-lg sm:static sm:inset-auto sm:min-w-90 sm:w-90 sm:rounded-2xl">
+        <!-- Header -->
+        <div class="flex items-center py-4 pl-6 pr-4 shrink-0 bg-primary text-on-primary">
+            <div class="text-lg font-medium leading-10">Thông báo</div>
+        </div>
+
+        <!-- Content -->
+        <div class="relative flex flex-col flex-auto overflow-y-auto divide-y sm:max-h-120 bg-card">
+            <!-- Messages -->
+            <ng-container *ngFor="let message of messages; trackBy: trackByFn">
+                <div class="flex group hover:bg-gray-50 dark:hover:bg-black dark:hover:bg-opacity-5">
+                    <div class="flex flex-auto py-5 pl-6">
+                        <ng-container *ngTemplateOutlet="messageContent"></ng-container>
+                    </div>
+                </div>
+
+                <!-- Message content template -->
+                <ng-template #messageContent>
+                    <!-- Title, description & time -->
+                    <div class="flex flex-col flex-auto">
+                        <div class="font-semibold line-clamp-1"> {{ message.getActionString() }}</div>
+                        <div><span class="ml-2 rounded-lg p-1 text-xs font-bold uppercase tracking-wide" [class]="message.getStatusStyle()">{{ message.getStatusString() }}</span></div>
+                        <div class="mt-2 text-sm leading-none text-secondary">
+                            Total {{ message.totalItem }} items - {{ message.updatedAt | date : 'dd/MM/yyyy HH:mm' }}
+                        </div>
+                        <a href="#" class="mt-1 text-sm text-primary hover:underline" (click)="downloadFile(message.reportPath); $event.preventDefault()">
+                            Report file
+                        </a>
+                    </div>
+                </ng-template>
+            </ng-container>
+
+            <!-- No messages -->
+            <ng-container *ngIf="!messages || !messages.length">
+                <div class="flex flex-col items-center justify-center flex-auto px-8 py-12 sm:justify-start">
+                    <div class="flex items-center justify-center rounded-full flex-0 w-14 h-14 bg-primary-100">
+                        <mat-icon class="text-primary-500-700" [svgIcon]="'heroicons_outline:inbox'"></mat-icon>
+                    </div>
+                    <div class="mt-5 text-2xl font-semibold tracking-tight">Không có thông báo</div>
+                    <div class="w-full mt-1 text-center max-w-60 text-md text-secondary">
+                        Hiện bạn không có thông báo mới nào.
+                    </div>
+                </div>
+            </ng-container>
+        </div>
+
+        <div class="grid h-auto grid-cols-1 gap-1 p-4 overflow-hidden auto-rows-auto bg-card">
+            <button mat-button [color]="'primary'" (click)="ViewAllMessages()">
+                <span class="ml-2">Xem tất cả thông báo</span>
+            </button>
+        </div>
+    </div>
+</ng-template>

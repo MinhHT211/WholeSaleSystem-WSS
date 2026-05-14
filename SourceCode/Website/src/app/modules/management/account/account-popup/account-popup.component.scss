@@ -1,0 +1,16 @@
+.dx-item .dx-box-item{
+    padding-right: 30px;
+}
+.phone-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.country-select { /* optional: cố định bề ngang select */
+  width: 90px;
+}
+
+.phone-input-wrap {
+  flex: 1;                 /* chiếm phần còn lại trên cùng 1 dòng */
+}

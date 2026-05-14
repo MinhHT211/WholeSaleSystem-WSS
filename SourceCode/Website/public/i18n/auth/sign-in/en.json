@@ -1,0 +1,16 @@
+{
+    "sign-in": "Sign in",
+    "username": "Email",
+    "password": "Password",
+    "remember-me": "Remember me",
+    "wrong-username-or-password": "Wrong username or password",
+    "username-is-required": "Username is required",
+    "password-is-required": "Password is required",
+    "sign-out-title": "You have signed out!",
+    "redirecting-in": "Redirecting in",
+    "you-are-now-being-redirected": "You are now being redirected!",
+    "go-to": "Go to",
+    "sign-in-link": "Sign in",
+    "forgot-password": "Forgot password?",
+    "language": "Language"
+}

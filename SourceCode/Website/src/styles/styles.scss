@@ -1,0 +1,219 @@
+/* ----------------------------------------------------------------------------------------------------- */
+/*  @ Import/write your custom styles here.
+/*  @ Styles from this file will override 'vendors.scss' and Fuse's base styles.
+/* ----------------------------------------------------------------------------------------------------- */
+//@use "devextreme/scss/bundles/dx.material.orange.light.scss";
+//@use "devextreme/scss/bundles/dx.carmine.scss";
+
+// .dx-datagrid-focus-overlay {
+//     border: 2px solid red;
+// }
+
+// .dx-header-row {
+//     background-color: #1e293b;
+//     color: white;
+// }
+
+// .dx-data-row.dx-state-hover:not(.dx-selection):not(.dx-row-inserted):not(.dx-row-removed):not(.dx-edit-row) > td:not(.dx-focused) {
+//     background-color: #f43f5e !important;
+//     color: white !important;
+//     cursor: pointer;
+// }
+
+// .dx-datagrid-headers .dx-datagrid-table .dx-row > td .dx-sort-indicator,
+// .dx-datagrid-headers .dx-datagrid-table .dx-row > td .dx-sort {
+//     color: #f43f5e !important;
+// }
+
+// .dx-datagrid-headers .dx-datagrid-table .dx-row > td:hover .dx-datagrid-text-content {
+//     color: #fecdd3 !important;
+// }
+
+// .dx-datagrid-header-panel {
+//     padding: 0px !important;
+// }
+
+// .dx-tabpanel-tabs .dx-tabs:not(.dx-tabs-vertical) .dx-tabpanel-tab {
+//     max-width: unset !important;
+// }
+
+// .dx-datagrid-group-panel .dx-group-panel-message {
+//     padding-left: 10px;
+// }
+
+// .ic-face:before {
+//     content: "face_retouching_natural";
+// }
+
+.dx-radiogroup {
+    .dx-radiobutton {
+        margin-top: 3px !important;
+        margin-bottom: 3px !important;
+    }
+
+    .dx-radiobutton-icon {
+        margin-top: 3px !important;
+        margin-bottom: 3px !important;
+    }
+}
+
+.dx-slider-handle {
+    margin-top: -10px !important;
+    width: 10px !important;
+    height: 20px !important;
+}
+
+.dx-icon-spindown
+{
+    display: none !important;
+}
+
+.drop-down-action-buttons {
+    .dx-button-mode-outlined {
+        border: none !important;
+        .dx-icon {
+            color:#22CCB2;
+        }
+    }
+}
+
+.dx-dropdownbutton-content
+{
+    .dx-icon {
+        color: #22CCB2 !important; /* Ensure the icon color is orange */
+    }
+}
+
+.dx-datagrid-rowsview .dx-row > td {
+  border: 1px solid #cccccc; /* Set your desired border color and width */
+  font-size: 16px !important;
+}
+
+.dx-datagrid-headers .dx-row > td {
+  border: 1px solid #cccccc;
+  font-size: 16px !important;
+}
+
+.dx-datagrid-headers .dx-header-row > td {
+  background-color: #22CCB2;   /* Example: blue background */
+  color: white;                 /* Example: white text */
+}
+
+.data-grid-add-btn {
+  background-color: #22CCB2;   /* Example: blue background */
+  color: white;              /* Example: white text */
+  font-size: 16px;
+  height: 40px !important;
+
+  .dx-icon {
+    color: white !important; /* Ensure the icon color is white */
+  }
+}
+
+.data-grid-add-btn:hover {
+  .dx-icon {
+    color: black !important; /* Ensure the icon color is white */
+  }
+}
+
+.dx-datagrid {
+  .dx-texteditor-input {
+    height: 40px !important;
+    font-size: 16px !important;
+  }
+}
+
+/* Set all DevExtreme component text to 16px */
+.dx-widget,
+.dx-widget input,
+.dx-widget textarea,
+.dx-widget .dx-button-text,
+.dx-widget .dx-list-item-content,
+.dx-widget .dx-datagrid,
+.dx-widget .dx-datagrid-content,
+.dx-widget .dx-datagrid-headers,
+.dx-widget .dx-datagrid-table,
+.dx-widget .dx-datagrid-row,
+.dx-widget .dx-datagrid-cell,
+.dx-widget .dx-form,
+.dx-widget .dx-form-group-caption,
+.dx-widget .dx-label,
+.dx-widget .dx-texteditor-input,
+.dx-widget .dx-selectbox,
+.dx-widget .dx-dropdowneditor-input-wrapper,
+.dx-widget .dx-checkbox-text,
+.dx-widget .dx-radiobutton-text,
+.dx-widget .dx-popup-title,
+.dx-widget .dx-popup-content,
+.dx-widget .dx-menu-item-text,
+.dx-layout-manager .dx-field-item {
+    font-size: 16px !important;
+}
+
+.dx-form-group-caption {
+    font-weight: bold !important;
+}
+
+.font-bold {
+    font-weight: bold !important;
+}
+
+/* Dàn đều các item trong dx-radio-group theo chiều ngang */
+.custom-radio-group .dx-radiogroup-horizontal {
+    display: flex !important;
+    width: 100%;
+}
+
+.custom-radio-group .dx-radiogroup-horizontal .dx-radiobutton {
+    flex: 1 1 0%;
+    width: 100%;
+    justify-content: center;
+    display: flex;
+    text-align: center;
+}
+
+.caption-label-region {
+    font-weight: bold;
+    color: #445479; /* Màu vàng cam */
+    font-size: 16px;
+}
+
+//Radio group
+.radiogroup-checkbox {
+    .dx-collection {
+        display: flex !important;
+        flex-direction: row !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        width: 100% !important;
+    }
+
+    .dx-item {
+        flex: 1 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        text-align: center !important;
+        margin: 0 5px !important;
+    }
+
+    .dx-item-content {
+        font-size: 16px !important;
+        white-space: nowrap !important;
+    }
+}
+
+.dx-layout-manager .dx-field-item:not(.dx-last-col)
+{
+    padding-inline-end: 0px !important;
+}
+
+.dx-textarea {
+    .dx-texteditor-input {
+        height: 5em !important; /* Chiều cao tối thiểu */
+    }
+}
+
+.dx-item-content {
+    column-gap: 10px !important;
+}

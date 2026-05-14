@@ -1,0 +1,221 @@
+<dx-load-panel #loadPanel shadingColor="rgba(0,0,0,0.4)" position="window" [(visible)]="loadingVisible" [showIndicator]="true" [showPane]="true" [shading]="true" [hideOnOutsideClick]="false"> </dx-load-panel>
+
+<div class="flex flex-col flex-auto min-w-0 bg-card dark:bg-transparent p-6 sm:p-8">
+    <!-- Header -->
+    <!-- <div class="flex flex-col sm:flex-row items-start sm:items-center sm:justify-between mb-6">
+        <div>
+            <h2 class="text-3xl font-extrabold tracking-tight leading-7 sm:leading-10 truncate">
+                {{ "account-system.update-profile-title" | transloco }}
+            </h2>
+            <div class="mt-2 text-secondary">
+                {{ "account-system.update-profile-subtitle" | transloco }}
+            </div>
+        </div>
+    </div> -->
+
+    <!-- Tab Panel -->
+    <dx-tab-panel
+        *ngIf="isTabPanelRendered"
+        width="100%"
+        [showNavButtons]="true"
+        [animationEnabled]="true"
+        [swipeEnabled]="false"
+        [dataSource]="tabPanels"
+        [tabsPosition]="tabsPosition"
+        [stylingMode]="stylingMode"
+        (onSelectionChanged)="handleTabPanelsChanged($event)"
+    >
+        <div *dxTemplate="let tabItem of 'item'" class="list_container">
+            <div class="tabpanel-item p-2">
+                <!-- Tab 1: Profile Information -->
+                <div *ngIf="currentTab == 1">
+                    <div class="border border-gray-300 rounded-xl p-8 bg-white mt-4">
+                        <dx-form
+                            #accountForm
+                            id="accountForm"
+                            class="my-4 text-on-accent"
+                            [(formData)]="accountSelected"
+                            [showColonAfterLabel]="true"
+                            [labelMode]="labelMode"
+                            [labelLocation]="labelLocation"
+                            [colCountByScreen]="colCountByScreen"
+                            [screenByWidth]="screen"
+                        >
+                            <dxi-item itemType="group" colSpan="2" cssClass="border border-gray-300 rounded-xl p-8 bg-white mb-[30px]">
+                                <dxi-item dataField="FullName" [colSpan]="2" editorType="dxTextBox" [editorOptions]="{ valueChangeEvent: 'input' }">
+                                    <dxo-label text="{{ 'account-system.account-full-name' | transloco }}"></dxo-label>
+                                </dxi-item>
+                                <dxi-item dataField="Gender" [colSpan]="2" [template]="'genderTemplate'">
+                                    <dxo-label text="{{ 'account-system.account-gender' | transloco }}"></dxo-label>
+                                </dxi-item>
+                                <dxi-item dataField="DateOfBirth" [colSpan]="2" [template]="'dateOfBirthTemplate'">
+                                    <dxo-label text="{{ 'account-system.account-date-of-birth' | transloco }}"></dxo-label>
+                                </dxi-item>
+                                <dxi-item dataField="Address" [colSpan]="2" [template]="'addressTemplate'">
+                                    <dxo-label text="{{ 'account-system.account-address' | transloco }}"></dxo-label>
+                                    <dxi-validation-rule type="stringLength" message="Exceed allowed characters (800)" [max]="1000"></dxi-validation-rule>
+                                </dxi-item>
+
+                                <dxi-item
+                                    dataField="Email"
+                                    editorType="dxTextBox"
+                                    [editorOptions]="{
+                                        mode: 'email',
+                                        placeholder: 'abcxyz@gmail.com',
+                                        valueChangeEvent: 'input',
+                                    }"
+                                >
+                                    <dxo-label text="{{ 'account-system.account-email' | transloco }}"></dxo-label>
+                                    <dxi-validation-rule type="pattern" [pattern]="gmailPattern" message="Incorrect format"> </dxi-validation-rule>
+                                </dxi-item>
+
+                                <dxi-item dataField="Phone" [colSpan]="2" editorType="dxTextBox" [editorOptions]="{ valueChangeEvent: 'input' }">
+                                    <dxo-label text="{{ 'account-system.account-phone' | transloco }}"></dxo-label>
+                                    <dxi-validation-rule type="pattern" [pattern]="phonePattern" message="Incorrect format (only number | 9 -> 11 characters)"> </dxi-validation-rule>
+                                </dxi-item>
+                            </dxi-item>
+
+                            <div *dxTemplate="let data of 'addressTemplate'">
+                                <dx-text-area [(value)]="accountSelected.Address" [inputAttr]="{ 'aria-label': 'Notes' }"> </dx-text-area>
+                            </div>
+                            <div *dxTemplate="let data of 'genderTemplate'">
+                                <dx-select-box [dataSource]="genderOptions" [inputAttr]="{ 'aria-label': 'Gender' }" valueExpr="Name" displayExpr="Name" placeholder="Choose gender.." [showClearButton]="true" [(value)]="accountSelected.Gender">
+                                </dx-select-box>
+                            </div>
+                            <div *dxTemplate="let checkInData of 'dateOfBirthTemplate'">
+                                <dx-date-box type="date" [inputAttr]="{ 'aria-label': 'Date' }" [showClearButton]="false" displayFormat="dd/MM/yyyy" [(value)]="accountSelected.DateOfBirth"></dx-date-box>
+                            </div>
+                        </dx-form>
+
+                        <!-- Action Buttons -->
+                        <div class="flex justify-end gap-3 mt-6">
+                            <dx-button [text]="'cancel-button' | transloco" type="normal" height="40" width="150" icon="close" stylingMode="outlined" (onClick)="cancelChanges()"> </dx-button>
+                            <dx-button [text]="'save-button' | transloco" type="success" height="40" width="150" icon="save" stylingMode="contained" (onClick)="saveAccount()"> </dx-button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 2: Change Password -->
+                <div *ngIf="currentTab == 2">
+                    <div class="border border-gray-300 rounded-xl p-8 bg-white mt-4">
+                        <dx-form
+                            #passwordForm
+                            id="passwordForm"
+                            class="my-4 text-on-accent"
+                            [formData]="changePasswordData"
+                            [showColonAfterLabel]="true"
+                            [labelMode]="labelMode"
+                            [labelLocation]="labelLocation"
+                            [colCountByScreen]="colCountByScreen"
+                            [screenByWidth]="screen"
+                        >
+                            <dxi-item itemType="group" colSpan="2" cssClass="border border-gray-300 rounded-xl p-8 bg-white mb-[30px]">
+                                <!-- Current Password -->
+                                <dxi-item
+                                    dataField="currentPassword"
+                                    [colSpan]="2"
+                                    editorType="dxTextBox"
+                                    [editorOptions]="{
+                                        mode: passwordMode,
+                                        placeholder: '••••••••',
+                                        valueChangeEvent: 'input',
+                                        onValueChanged: onCurrentPasswordChanged,
+                                        buttons: [
+                                            {
+                                                name: 'toggle',
+                                                location: 'after',
+                                                options: {
+                                                    icon: passwordMode === 'password' ? 'eyeopen' : 'eyeclose',
+                                                    stylingMode: 'text',
+                                                    onClick: toggleCurrentPassword,
+                                                },
+                                            },
+                                        ],
+                                    }"
+                                >
+                                    <dxo-label text="{{ 'account-system.current-password' | transloco }}"></dxo-label>
+                                    <dxi-validation-rule type="required" message="Current password is required"></dxi-validation-rule>
+                                </dxi-item>
+
+                                <!-- New Password -->
+                                <dxi-item
+                                    dataField="newPassword"
+                                    [colSpan]="2"
+                                    editorType="dxTextBox"
+                                    [editorOptions]="{
+                                        mode: newPasswordMode,
+                                        placeholder: '••••••••',
+                                        valueChangeEvent: 'input',
+                                        onValueChanged: onNewPasswordChanged,
+                                        buttons: [
+                                            {
+                                                name: 'toggle',
+                                                location: 'after',
+                                                options: {
+                                                    icon: newPasswordMode === 'password' ? 'eyeopen' : 'eyeclose',
+                                                    stylingMode: 'text',
+                                                    onClick: toggleNewPassword,
+                                                },
+                                            },
+                                        ],
+                                    }"
+                                >
+                                    <dxo-label text="{{ 'account-system.new-password' | transloco }}"></dxo-label>
+                                    <dxi-validation-rule type="required" message="New password is required"></dxi-validation-rule>
+                                    <dxi-validation-rule type="stringLength" [min]="8" message="Password must be at least 8 characters"></dxi-validation-rule>
+                                </dxi-item>
+
+                                <!-- Confirm New Password -->
+                                <dxi-item
+                                    dataField="confirmPassword"
+                                    [colSpan]="2"
+                                    editorType="dxTextBox"
+                                    [editorOptions]="{
+                                        mode: confirmPasswordMode,
+                                        placeholder: '••••••••',
+                                        valueChangeEvent: 'input',
+                                        onValueChanged: onConfirmPasswordChanged,
+                                        buttons: [
+                                            {
+                                                name: 'toggle',
+                                                location: 'after',
+                                                options: {
+                                                    icon: confirmPasswordMode === 'password' ? 'eyeopen' : 'eyeclose',
+                                                    stylingMode: 'text',
+                                                    onClick: toggleConfirmPassword,
+                                                },
+                                            },
+                                        ],
+                                    }"
+                                >
+                                    <dxo-label text="{{ 'account-system.confirm-new-password' | transloco }}"></dxo-label>
+                                    <dxi-validation-rule type="required" message="Confirm password is required"></dxi-validation-rule>
+                                </dxi-item>
+                            </dxi-item>
+
+                            <!-- Password Requirements Info -->
+                            <dxi-item itemType="group" colSpan="2" cssClass="border border-gray-300 rounded-xl p-8 bg-white mb-[30px]">
+                                <dxi-item [colSpan]="2" [template]="'passwordRequirementsTemplate'">
+                                    <dxo-label text="{{ 'account-system.password-requirements' | transloco }}"></dxo-label>
+                                </dxi-item>
+                            </dxi-item>
+
+                            <div *dxTemplate="let data of 'passwordRequirementsTemplate'">
+                                <ul class="text-sm text-gray-500 list-disc list-inside space-y-1">
+                                    <li>{{ "account-system.password-min-length" | transloco }}</li>
+                                    <li>{{ "account-system.password-match" | transloco }}</li>
+                                </ul>
+                            </div>
+                        </dx-form>
+
+                        <!-- Action Buttons -->
+                        <div class="flex justify-end gap-3 mt-6">
+                            <dx-button [text]="'cancel-button' | transloco" type="normal" height="40" width="150" icon="close" stylingMode="outlined" (onClick)="resetPasswordForm()"> </dx-button>
+                            <dx-button [text]="'account-system.change-password-button' | transloco" type="success" height="40" width="180" icon="key" stylingMode="contained" (onClick)="changePassword()"> </dx-button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </dx-tab-panel>
+</div>

@@ -1,0 +1,130 @@
+<dx-load-panel #loadPanel shadingColor="rgba(0,0,0,0.4)" position="window" [(visible)]="loadingVisible" [showIndicator]="true" [showPane]="true" [shading]="true" [hideOnOutsideClick]="false"> </dx-load-panel>
+
+<div class="flex flex-col flex-auto min-w-0 bg-white p-5">
+    <div class="border border-gray-300 rounded-xl p-8 bg-white">
+        <!-- Tiêu đề + Nút hành động -->
+        <div class="flex items-start justify-between w-full mb-6">
+            <div>
+                <div class="flex items-baseline gap-2">
+                    <h1 class="text-xl font-medium leading-none text-mono">
+                        {{ "organization-system.list-title" | transloco }}
+                    </h1>
+                    <span class="italic text-secondary-foreground">({{ organizations?.length || 0 }})</span>
+                </div>
+                <p class="mt-1 text-sm text-gray-500">{{ "organization-system.list-subtitle" | transloco }}</p>
+            </div>
+            <div class="flex items-center gap-2">
+                <dx-button text="{{ 'organization-system.btn-export' | transloco }}" icon="download" [height]="38" stylingMode="outlined" (onClick)="exportData()"> </dx-button>
+                <dx-button text="{{ 'organization-system.btn-create' | transloco }}" type="default" icon="add" [height]="38" (onClick)="createOrganization()"> </dx-button>
+            </div>
+        </div>
+
+        <!-- Thanh tìm kiếm + Bộ lọc -->
+        <div class="flex items-center justify-between mb-4 gap-3">
+            <dx-text-box [(value)]="searchText" placeholder="{{ 'organization-system.search-placeholder' | transloco }}" [showClearButton]="true" [width]="320" (onValueChanged)="onSearchChanged()" valueChangeEvent="keyup">
+                <dxi-button name="search" location="before" [options]="{ icon: 'search', stylingMode: 'text' }"></dxi-button>
+            </dx-text-box>
+            <div class="flex items-center gap-2">
+                <dx-select-box [dataSource]="typeFilterOptions" displayExpr="text" valueExpr="value" [(value)]="selectedType" [width]="160" (onValueChanged)="applyFilters()"> </dx-select-box>
+                <dx-select-box [dataSource]="planFilterOptions" displayExpr="text" valueExpr="value" [(value)]="selectedPlan" [width]="160" (onValueChanged)="applyFilters()"> </dx-select-box>
+            </div>
+        </div>
+
+        <!-- Bảng dữ liệu -->
+        <dx-data-grid
+            #orgGrid
+            id="orgGrid"
+            [dataSource]="filteredOrganizations"
+            [width]="'100%'"
+            [showBorders]="true"
+            [sorting]="{ mode: 'multiple' }"
+            keyExpr="OrganizationInfoId"
+            [allowColumnReordering]="true"
+            [allowColumnResizing]="true"
+            [rowAlternationEnabled]="true"
+            [columnAutoWidth]="true"
+            [hoverStateEnabled]="true"
+            [wordWrapEnabled]="false"
+            (onOptionChanged)="handleOptionChanged($event)"
+            (onSelectionChanged)="onSelectionChanged($event)"
+        >
+            <dxo-selection mode="single" [showCheckBoxesMode]="'always'" [selectAllMode]="'allPages'"></dxo-selection>
+            <dxo-filter-row [visible]="false"></dxo-filter-row>
+            <dxo-group-panel [visible]="true"></dxo-group-panel>
+
+            <!-- Cột hành động -->
+            <dxi-column cellTemplate="btnTemplate" alignment="center" [fixed]="true" fixedPosition="right" [width]="80"></dxi-column>
+
+            <!-- STT -->
+            <dxi-column caption="{{ 'organization-system.col-no' | transloco }}" alignment="center" [width]="60" cellTemplate="serialTemplate" [fixed]="true">
+                <div *dxTemplate="let data of 'serialTemplate'">{{ getRowNumber(data.rowIndex) }}</div>
+            </dxi-column>
+
+            <!-- Tổ chức -->
+            <dxi-column dataField="OrganizationName" caption="{{ 'organization-system.col-name' | transloco }}" alignment="left" [fixed]="true"></dxi-column>
+
+            <!-- Mã tổ chức -->
+            <dxi-column dataField="OrganizationCode" caption="{{ 'organization-system.col-code' | transloco }}" alignment="left"></dxi-column>
+
+            <!-- Loại -->
+            <dxi-column dataField="TypeName" caption="{{ 'organization-system.col-type' | transloco }}" alignment="left"></dxi-column>
+
+            <!-- Gói -->
+            <dxi-column caption="{{ 'organization-system.col-plan' | transloco }}" alignment="center" cellTemplate="planTemplate">
+                <div *dxTemplate="let data of 'planTemplate'">
+                    <span *ngIf="data.data.getActivePlan()" class="inline-block min-w-[90px] rounded-md px-3 py-1 text-sm font-semibold text-center" [ngClass]="data.data.getPlanStyle()">
+                        {{ data.data.getPlanText() }}
+                    </span>
+                    <span *ngIf="!data.data.getActivePlan()" class="text-gray-400">-</span>
+                </div>
+            </dxi-column>
+
+            <!-- Liên hệ chính -->
+            <dxi-column caption="{{ 'organization-system.col-primary-contact' | transloco }}" alignment="left" cellTemplate="primaryContactTemplate">
+                <div *dxTemplate="let data of 'primaryContactTemplate'">
+                    <ng-container *ngIf="getPrimaryContact(data.data) as contact; else noContact">
+                        <p class="text-base font-medium text-gray-800 leading-snug">{{ contact.FullName }}</p>
+                        <p class="text-sm text-gray-400 leading-snug">{{ contact.Email }}</p>
+                    </ng-container>
+                    <ng-template #noContact><span class="text-gray-400">-</span></ng-template>
+                </div>
+            </dxi-column>
+
+            <!-- Hết hạn -->
+            <dxi-column caption="{{ 'organization-system.col-expiry' | transloco }}" alignment="center" cellTemplate="expiryTemplate">
+                <div *dxTemplate="let data of 'expiryTemplate'">
+                    <span *ngIf="data.data.getActivePlan()">
+                        {{ data.data.getActivePlan().PlanExpiresAt | date: "d/M/yyyy" }}
+                    </span>
+                    <span *ngIf="!data.data.getActivePlan()" class="text-gray-400">-</span>
+                </div>
+            </dxi-column>
+
+            <!-- Trạng thái -->
+            <dxi-column dataField="StatusName" caption="{{ 'organization-system.col-status' | transloco }}" alignment="center" cellTemplate="statusTemplate">
+                <div *dxTemplate="let data of 'statusTemplate'">
+                    <span class="inline-block min-w-[90px] rounded-md px-3 py-1 text-sm font-semibold text-center" [ngClass]="data.data.getStatusStyle()">
+                        {{ data.data.getStatusText() }}
+                    </span>
+                </div>
+            </dxi-column>
+
+            <!-- Cập nhật lúc -->
+            <dxi-column dataField="UpdatedAt" caption="{{ 'updated-col' | transloco }}" alignment="center" dataType="datetime" format="HH:mm:ss dd/MM/yyyy" [sortOrder]="'desc'" [sortIndex]="0"></dxi-column>
+
+            <!-- Template nút hành động -->
+            <div *dxTemplate="let rowData of 'btnTemplate'">
+                <dx-drop-down-button class="drop-down-action-buttons" icon="dragvertical" [items]="getActionButtons(rowData.data)" (onItemClick)="onItemClick($event, rowData.data)" [dropDownOptions]="{ width: 200 }"> </dx-drop-down-button>
+            </div>
+
+            <dxo-paging [pageSize]="pageSize"></dxo-paging>
+            <dxo-pager [visible]="true" [showPageSizeSelector]="true" [allowedPageSizes]="[10, 20, 50, 100]" [showInfo]="true" [showNavigationButtons]="true"></dxo-pager>
+
+            <dxo-toolbar>
+                <dxi-item name="groupPanel"></dxi-item>
+            </dxo-toolbar>
+        </dx-data-grid>
+    </div>
+</div>
+
+<organization-popup></organization-popup>

@@ -1,0 +1,59 @@
+.dx-tabs-wrapper {
+    position: relative;
+    display: flex;
+    width: 100%;
+    justify-content: center;
+}
+
+.wallet-balance-card {
+    width: 100%;
+    padding-left: 40px;   /* chừa chỗ cho arrow trái */
+    padding-right: 40px;  /* chừa chỗ cho arrow phải */
+}
+
+.wallet-nav-left {
+    position: absolute;
+    left: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.wallet-nav-right {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.currency-toggle-group {
+    display: inline-flex;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #e0e0e0;
+
+    .currency-toggle-btn {
+        padding: 4px 14px;
+        font-size: 13px;
+        font-weight: 500;
+        background: #fff;
+        color: #6b7280;
+        border: none;
+        cursor: pointer;
+        transition: all 0.15s ease;
+        line-height: 1.5;
+
+        &:not(:last-child) {
+            border-right: 1px solid #e0e0e0;
+        }
+
+        &:hover:not(.active) {
+            background: #f3f4f6;
+            color: #374151;
+        }
+
+        &.active {
+            background: var(--fuse-primary, #4f46e5);
+            color: #fff;
+        }
+    }
+}

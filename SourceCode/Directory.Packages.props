@@ -1,0 +1,72 @@
+﻿<Project>
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- AutoMapper -->
+    <PackageVersion Include="AutoMapper" Version="16.1.1" />
+    <!-- Bogus -->
+    <PackageVersion Include="Bogus" Version="35.6.5" />
+    <!-- ClosedXML -->
+    <PackageVersion Include="ClosedXML" Version="0.105.0" />
+    <!-- CSC.EPPlus -->
+    <PackageVersion Include="CSC.EPPlus.Core" Version="1.5.6" />
+    <!-- DevExpress -->
+    <PackageVersion Include="DevExpress.Document.Processor" Version="25.2.5" />
+    <!-- DevExtreme -->
+    <PackageVersion Include="DevExtreme.AspNet.Data" Version="5.1.0" />
+    <!-- EFCore.BulkExtensions -->
+    <PackageVersion Include="EFCore.BulkExtensions" Version="10.0.1" />
+    <!-- MassTransit -->
+    <PackageVersion Include="Google.Ads.Common" Version="9.5.3" />
+    <PackageVersion Include="MassTransit" Version="9.1.0" />
+    <PackageVersion Include="MassTransit.RabbitMQ" Version="9.1.0" />
+    <!-- Microsoft.AspNetCore -->
+    <PackageVersion Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.6" />
+    <PackageVersion Include="Microsoft.AspNetCore.Authorization" Version="10.0.6" />
+    <PackageVersion Include="Microsoft.AspNetCore.Cryptography.KeyDerivation" Version="10.0.6" />
+    <!-- Microsoft.EntityFrameworkCore -->
+    <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="10.0.6" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.6" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Relational" Version="10.0.6" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.6" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.SqlServer.NetTopologySuite" Version="10.0.6" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.6" />
+    <!-- Microsoft.Extensions -->
+    <PackageVersion Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="10.0.6" />
+    <PackageVersion Include="Microsoft.Extensions.Configuration" Version="10.0.6" />
+    <PackageVersion Include="Microsoft.Extensions.Configuration.Json" Version="10.0.6" />
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="10.0.6" />
+    <PackageVersion Include="Microsoft.Extensions.Hosting.Abstractions" Version="10.0.6" />
+    <PackageVersion Include="Microsoft.Extensions.Http" Version="10.0.6" />
+    <!-- NetCoreServer -->
+    <PackageVersion Include="NetCoreServer" Version="8.0.7" />
+    <!-- Newtonsoft.Json -->
+    <PackageVersion Include="Newtonsoft.Json" Version="13.0.4" />
+    <!-- Ocelot -->
+    <PackageVersion Include="Ocelot" Version="24.1.0" />
+    <!-- protobuf-net -->
+    <PackageVersion Include="protobuf-net" Version="3.2.56" />
+    <!-- Quartz -->
+    <PackageVersion Include="Quartz" Version="3.18.0" />
+    <PackageVersion Include="Quartz.Extensions.DependencyInjection" Version="3.18.0" />
+    <PackageVersion Include="Quartz.Extensions.Hosting" Version="3.18.0" />
+    <!-- Redis -->
+    <PackageVersion Include="RedLock.net" Version="2.3.2" />
+    <PackageVersion Include="StackExchange.Redis" Version="2.12.14" />
+    <!-- Scalar -->
+    <PackageVersion Include="Scalar.AspNetCore" Version="2.14.1" />
+    <!-- Serilog -->
+    <PackageVersion Include="Serilog" Version="4.3.1" />
+    <PackageVersion Include="Serilog.AspNetCore" Version="10.0.0" />
+    <PackageVersion Include="Serilog.Sinks.Console" Version="6.1.1" />
+    <PackageVersion Include="Serilog.Sinks.File" Version="7.0.0" />
+    <!-- Swashbuckle -->
+    <PackageVersion Include="Swashbuckle.AspNetCore" Version="10.1.7" />
+    <PackageVersion Include="Microsoft.OpenApi" Version="2.4.1" />
+    <!-- System.Text.Json -->
+    <PackageVersion Include="System.Text.Json" Version="10.0.6" />
+    <!-- Yarp -->
+    <PackageVersion Include="Yarp.ReverseProxy" Version="2.3.0" />
+  </ItemGroup>
+</Project>

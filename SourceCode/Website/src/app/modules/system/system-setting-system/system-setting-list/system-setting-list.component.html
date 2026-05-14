@@ -1,0 +1,77 @@
+<dx-load-panel shadingColor="rgba(0,0,0,0.4)" position="window" [(visible)]="loadingVisible" [showIndicator]="true" [showPane]="true" [shading]="true" [hideOnOutsideClick]="false"></dx-load-panel>
+
+<div class="flex flex-col flex-auto min-w-0 p-5 bg-white">
+    <div class="p-6 bg-white border border-gray-300 rounded-xl">
+        <!-- Header -->
+        <div class="flex items-center justify-between w-full mb-6">
+            <div class="flex items-baseline gap-2">
+                <h1 class="text-xl font-medium leading-none text-mono">
+                    {{ "system_setting" | transloco }}
+                </h1>
+                <span class="text-secondary-foreground">({{ settings?.length || 0 }})</span>
+            </div>
+        </div>
+
+        <!-- Grid -->
+        <dx-data-grid
+            #settingsGrid
+            [dataSource]="settings"
+            [width]="'100%'"
+            [showBorders]="true"
+            keyExpr="SystemSettingId"
+            [allowColumnReordering]="true"
+            [allowColumnResizing]="true"
+            [rowAlternationEnabled]="true"
+            [columnAutoWidth]="true"
+            [hoverStateEnabled]="true"
+            [wordWrapEnabled]="false"
+            [cellHintEnabled]="true"
+            (onOptionChanged)="handleOptionChanged($event)"
+        >
+            <dxo-selection showCheckBoxesMode="always" mode="single"></dxo-selection>
+            <dxo-group-panel [visible]="true"></dxo-group-panel>
+            <dxo-sorting mode="multiple"></dxo-sorting>
+
+            <!-- No. Column -->
+            <dxi-column [caption]="'systemSetting.No.' | transloco" alignment="center" [width]="80" cellTemplate="serialTemplate">
+                <div *dxTemplate="let data of 'serialTemplate'">{{ getRowNumber(data.rowIndex) }}</div>
+            </dxi-column>
+
+            <dxi-column dataField="ConfigGroup" [caption]="'systemSetting.Config Group' | transloco" alignment="left"></dxi-column>
+            <dxi-column dataField="ConfigKey" [caption]="'systemSetting.Config Key' | transloco" alignment="left"></dxi-column>
+            <dxi-column dataField="ConfigValue" [caption]="'systemSetting.Config Value' | transloco" alignment="left"></dxi-column>
+
+            <!-- Status Column -->
+            <dxi-column [caption]="'Status' | transloco" alignment="center" cellTemplate="statusTemplate">
+                <div *dxTemplate="let data of 'statusTemplate'">
+                    <span class="p-1 text-xs font-bold tracking-wide uppercase rounded-lg" [ngClass]="getStatusStyle(data.data)" [ngStyle]="{ 'min-width': '100px', display: 'inline-block', 'text-align': 'center' }">
+                        {{ getStatus(data.data) | transloco }}
+                    </span>
+                </div>
+            </dxi-column>
+
+            <dxi-column dataField="UpdatedAt" [caption]="'Updated At' | transloco" alignment="center" dataType="datetime" format="HH:mm:ss dd/MM/yyyy" [sortOrder]="'desc'" [sortIndex]="0"></dxi-column>
+
+            <!-- Action Column -->
+            <dxi-column cellTemplate="actionTemplate" alignment="center" [fixed]="true" fixedPosition="right"></dxi-column>
+
+            <!-- Action Template -->
+            <div *dxTemplate="let rowData of 'actionTemplate'">
+                <dx-drop-down-button
+                    class="drop-down-action-buttons"
+                    icon="dragvertical"
+                    [items]="getActionButtons(rowData.data)"
+                    (onItemClick)="onItemClick($event, rowData.data)"
+                    [width]="30"
+                    [dropDownOptions]="{ width: 200 }"
+                ></dx-drop-down-button>
+            </div>
+
+            <dxo-paging [pageSize]="pageSize"></dxo-paging>
+            <dxo-pager [visible]="true" [showPageSizeSelector]="true" [allowedPageSizes]="[10, 50, 100, 500]" [showInfo]="true" [showNavigationButtons]="true"></dxo-pager>
+            <dxo-search-panel [visible]="true" [width]="400" [placeholder]="'search-place-holder' | transloco"></dxo-search-panel>
+        </dx-data-grid>
+    </div>
+</div>
+
+<system-setting-popup [(settingSelected)]="settingSelected"></system-setting-popup>

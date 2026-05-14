@@ -1,0 +1,641 @@
+<dx-load-panel shadingColor="rgba(0,0,0,0.4)" position="window" [(visible)]="loadingVisible" [showIndicator]="true" [showPane]="true" [shading]="true" [hideOnOutsideClick]="false"></dx-load-panel>
+
+<dx-popup titleTemplate="customTitle" contentTemplate="popupContent" [dragEnabled]="true" [(visible)]="visibilityFlag" [showCloseButton]="false" [width]="920" [height]="680" [hideOnOutsideClick]="false" (onHidden)="onPopupHidden()">
+    <!-- Custom header (draggable area) -->
+    <div *dxTemplate="let data of 'customTitle'" class="flex items-center justify-between w-full">
+        <span class="text-lg font-semibold text-gray-900 truncate pl-3">
+            {{ isEditMode ? orgForm.OrganizationName : ("organization-system.popup-title-create" | transloco) }}
+        </span>
+        <button class="w-8 h-8 flex items-center justify-center rounded hover:bg-gray-100 text-gray-500 flex-shrink-0 ml-4" (click)="cancel()">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-5 h-5">
+                <path d="M6.28 5.22a.75.75 0 0 0-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 1 0 1.06 1.06L10 11.06l3.72 3.72a.75.75 0 1 0 1.06-1.06L11.06 10l3.72-3.72a.75.75 0 0 0-1.06-1.06L10 8.94 6.28 5.22Z" />
+            </svg>
+        </button>
+    </div>
+
+    <!-- Footer toolbar -->
+    <dxi-popup-toolbar-item location="after" toolbar="bottom">
+        <div *dxTemplate>
+            <div class="flex items-center gap-3 pb-1">
+                <dx-button text="{{ 'organization-system.popup-btn-cancel' | transloco }}" stylingMode="outlined" [width]="80" [height]="36" (onClick)="cancel()"> </dx-button>
+                <dx-button text="{{ 'organization-system.popup-btn-save' | transloco }}" type="default" [width]="80" [height]="36" (onClick)="save()"> </dx-button>
+            </div>
+        </div>
+    </dxi-popup-toolbar-item>
+
+    <!-- Main content -->
+    <div *dxTemplate="let data of 'popupContent'" class="flex flex-col" style="height: 100%">
+        <!-- Tab bar — pinned, never scrolls -->
+        <div class="flex border-b border-gray-200 px-6 flex-shrink-0">
+            <button
+                *ngFor="let tab of tabs"
+                (click)="selectTab(tab.key)"
+                [ngClass]="{
+                    'border-teal-600 text-teal-700 font-semibold': activeTab === tab.key,
+                    'border-transparent text-gray-500 hover:text-gray-700 font-medium': activeTab !== tab.key,
+                }"
+                class="px-4 py-3 text-sm border-b-2 -mb-px whitespace-nowrap transition-colors"
+            >
+                {{ tab.labelKey | transloco }}
+            </button>
+        </div>
+
+        <!-- Scrollable content area -->
+        <dx-scroll-view width="100%" height="100%">
+            <div class="px-6 py-5">
+                <!-- ===== TAB: THÔNG TIN ===== -->
+                <ng-container *ngIf="activeTab === 'info'">
+                    <div class="border border-gray-200 rounded-xl p-5 bg-white">
+                        <h3 class="text-xs font-bold tracking-widest text-gray-500 uppercase mb-5">{{ "organization-system.section-basic" | transloco }}</h3>
+                        <div class="grid grid-cols-2 gap-x-6 gap-y-4">
+                            <!-- Mã tổ chức -->
+                            <div class="col-span-2">
+                                <label class="block text-sm font-medium text-gray-700 mb-1">{{ "organization-system.field-code" | transloco }} <span class="text-red-500">*</span></label>
+                                <dx-text-box [(value)]="orgForm.OrganizationCode" placeholder="{{ 'organization-system.field-code-placeholder' | transloco }}" [readOnly]="isEditMode" [isValid]="!errors['OrganizationCode']"> </dx-text-box>
+                                <p class="mt-1 text-xs text-gray-400">{{ "organization-system.field-code-note" | transloco }}</p>
+                                <p *ngIf="errors['OrganizationCode']" class="mt-0.5 text-xs text-red-500">{{ errors["OrganizationCode"] }}</p>
+                            </div>
+
+                            <!-- Tên tổ chức -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">{{ "organization-system.field-name" | transloco }} <span class="text-red-500">*</span></label>
+                                <dx-text-box [(value)]="orgForm.OrganizationName" placeholder="{{ 'organization-system.field-name-placeholder' | transloco }}" [isValid]="!errors['OrganizationName']"> </dx-text-box>
+                                <p *ngIf="errors['OrganizationName']" class="mt-1 text-xs text-red-500">{{ errors["OrganizationName"] }}</p>
+                            </div>
+
+                            <!-- Tên hiển thị -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">{{ "organization-system.field-display-name" | transloco }}</label>
+                                <dx-text-box [(value)]="orgForm.DisplayName" placeholder="{{ 'organization-system.field-display-name-placeholder' | transloco }}"> </dx-text-box>
+                            </div>
+
+                            <!-- Loại tổ chức -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">{{ "organization-system.field-type" | transloco }}</label>
+                                <dx-select-box [dataSource]="typeOptions" displayExpr="text" valueExpr="value" [(value)]="orgForm.OrganizationTypeId" placeholder="{{ 'organization-system.field-type-placeholder' | transloco }}"> </dx-select-box>
+                            </div>
+
+                            <!-- Địa chỉ -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">{{ "organization-system.field-address" | transloco }}</label>
+                                <dx-text-box [(value)]="orgForm.Address" placeholder="{{ 'organization-system.field-address-placeholder' | transloco }}"> </dx-text-box>
+                            </div>
+
+                            <!-- Trạng thái (chỉ edit mode) -->
+                            <ng-container *ngIf="isEditMode">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">{{ "organization-system.field-status" | transloco }}</label>
+                                    <dx-select-box [dataSource]="statusOptions" displayExpr="text" valueExpr="value" [(value)]="orgForm.OrganizationStatusId" [readOnly]="isAdminOfOrganization"> </dx-select-box>
+                                </div>
+                                <div><!-- col placeholder --></div>
+                            </ng-container>
+
+                            <!-- Lý do (khi status cần lý do) -->
+                            <div *ngIf="isEditMode && needsReason" class="col-span-2">
+                                <label class="block text-sm font-medium text-gray-700 mb-1">{{ "organization-system.field-reason" | transloco }} <span class="text-red-500">*</span></label>
+                                <dx-text-area [(value)]="statusReason" [height]="72" placeholder="{{ 'organization-system.field-reason-placeholder' | transloco }}" [isValid]="!errors['StatusReason']"> </dx-text-area>
+                                <p class="mt-1 text-xs text-gray-400">{{ "organization-system.field-reason-note" | transloco }}</p>
+                                <p *ngIf="errors['StatusReason']" class="mt-0.5 text-xs text-red-500">{{ errors["StatusReason"] }}</p>
+                            </div>
+
+                            <!-- Logo Upload -->
+                            <div class="col-span-2">
+                                <label class="block text-sm font-medium text-gray-700 mb-1">{{ "organization-system.field-logo" | transloco }}</label>
+                                <div class="flex items-center gap-4">
+                                    <!-- Preview -->
+                                    <div class="w-16 h-16 border border-gray-200 rounded-lg overflow-hidden flex items-center justify-center bg-gray-50 flex-shrink-0">
+                                        <img *ngIf="logoPreviewUrl" [src]="logoPreviewUrl" class="w-full h-full object-contain" alt="Logo" (error)="onLogoLoadError()" />
+                                        <svg *ngIf="!logoPreviewUrl" xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 text-gray-300" viewBox="0 0 24 24" fill="currentColor">
+                                            <path
+                                                fill-rule="evenodd"
+                                                d="M1.5 6a2.25 2.25 0 0 1 2.25-2.25h16.5A2.25 2.25 0 0 1 22.5 6v12a2.25 2.25 0 0 1-2.25 2.25H3.75A2.25 2.25 0 0 1 1.5 18V6ZM3 16.06V18c0 .414.336.75.75.75h16.5A.75.75 0 0 0 21 18v-1.94l-2.69-2.689a1.5 1.5 0 0 0-2.12 0l-.88.879.97.97a.75.75 0 1 1-1.06 1.06l-5.16-5.159a1.5 1.5 0 0 0-2.12 0L3 16.061Zm10.125-7.81a1.125 1.125 0 1 1 2.25 0 1.125 1.125 0 0 1-2.25 0Z"
+                                                clip-rule="evenodd"
+                                            />
+                                        </svg>
+                                    </div>
+                                    <!-- Controls -->
+                                    <div class="flex flex-col gap-1.5">
+                                        <label class="cursor-pointer inline-flex items-center gap-2 text-sm font-medium text-teal-700 border border-teal-600 rounded-lg px-3 py-1.5 hover:bg-teal-50 transition-colors w-fit">
+                                            <input type="file" class="hidden" accept="image/jpeg,image/png,image/gif,image/webp,image/svg+xml" (change)="onLogoSelected($event)" />
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor">
+                                                <path d="M9.25 13.25a.75.75 0 0 0 1.5 0V4.636l2.955 3.129a.75.75 0 0 0 1.09-1.03l-4.25-4.5a.75.75 0 0 0-1.09 0l-4.25 4.5a.75.75 0 1 0 1.09 1.03L9.25 4.636v8.614Z" />
+                                                <path d="M3.5 12.75a.75.75 0 0 0-1.5 0v2.5A2.75 2.75 0 0 0 4.75 18h10.5A2.75 2.75 0 0 0 18 15.25v-2.5a.75.75 0 0 0-1.5 0v2.5c0 .69-.56 1.25-1.25 1.25H4.75c-.69 0-1.25-.56-1.25-1.25v-2.5Z" />
+                                            </svg>
+                                            {{ "organization-system.field-logo-upload-btn" | transloco }}
+                                        </label>
+                                        <button *ngIf="logoPreviewUrl" type="button" (click)="clearLogo()" class="text-xs text-red-500 hover:underline text-left w-fit">
+                                            {{ "organization-system.field-logo-clear-btn" | transloco }}
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Mô tả -->
+                            <div class="col-span-2">
+                                <label class="block text-sm font-medium text-gray-700 mb-1">{{ "organization-system.field-desc" | transloco }}</label>
+                                <dx-text-area [(value)]="orgForm.Description" [height]="80" placeholder="{{ 'organization-system.field-desc-placeholder' | transloco }}"> </dx-text-area>
+                            </div>
+                        </div>
+                    </div>
+                </ng-container>
+
+                <!-- ===== TAB: PLAN & SỬ DỤNG ===== -->
+                <ng-container *ngIf="activeTab === 'plan'">
+                    <div *ngIf="errors['Plan']" class="mb-3 flex items-center gap-2 bg-red-50 border border-red-300 rounded-lg px-4 py-2.5 text-sm text-red-700">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor">
+                            <path
+                                fill-rule="evenodd"
+                                d="M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-7-4a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM9 9a.75.75 0 0 0 0 1.5h.253a.25.25 0 0 1 .244.304l-.459 2.066A1.75 1.75 0 0 0 10.747 15H11a.75.75 0 0 0 0-1.5h-.253a.25.25 0 0 1-.244-.304l.459-2.066A1.75 1.75 0 0 0 9.253 9H9Z"
+                                clip-rule="evenodd"
+                            />
+                        </svg>
+                        {{ errors["Plan"] }}
+                    </div>
+                    <div class="grid grid-cols-2 gap-5">
+                        <!-- Left: Gói đang sử dụng -->
+                        <div class="border border-gray-200 rounded-xl p-5 bg-white">
+                            <h3 class="text-xs font-bold tracking-widest text-gray-500 uppercase mb-4">{{ "organization-system.plan-current-title" | transloco }}</h3>
+                            <div class="flex flex-col gap-3">
+                                <div>
+                                    <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1">{{ "organization-system.plan-type" | transloco }}</p>
+                                    <span *ngIf="hasPlan" class="inline-block text-sm font-semibold px-3 py-1 rounded-full {{ getPlanBadgeStyle() }}">{{ getPlanBadgeText() }}</span>
+                                    <span *ngIf="!hasPlan" class="text-sm text-gray-400">—</span>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1">{{ "organization-system.plan-start" | transloco }}</p>
+                                    <p class="text-sm font-medium text-gray-800">{{ hasPlan ? (planForm.PlanStartedAt | date: "dd/MM/yyyy") : "—" }}</p>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1">{{ "organization-system.plan-expiry" | transloco }}</p>
+                                    <p class="text-sm font-medium text-gray-800">{{ hasPlan ? (planForm.PlanExpiresAt | date: "dd/MM/yyyy") : "—" }}</p>
+                                </div>
+                                <div class="pt-2">
+                                    <button *ngIf="!isAdminOfOrganization" (click)="openPlanDetail()" class="flex items-center gap-1.5 text-sm font-medium text-teal-700 border border-teal-600 rounded-lg px-4 py-2 hover:bg-teal-50 transition-colors">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor">
+                                            <path d="M2.695 14.763l-1.262 3.154a.5.5 0 0 0 .65.65l3.155-1.262a4 4 0 0 0 1.343-.885L17.5 5.5a2.121 2.121 0 0 0-3-3L3.58 13.42a4 4 0 0 0-.885 1.343Z" />
+                                        </svg>
+                                        {{ "organization-system.plan-edit-btn" | transloco }}
+                                    </button>
+                                    <p class="mt-2 text-xs text-gray-400">{{ "organization-system.plan-edit-note" | transloco }}</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right: Mức sử dụng hiện tại -->
+                        <div class="border border-gray-200 rounded-xl p-5 bg-white">
+                            <h3 class="text-xs font-bold tracking-widest text-gray-500 uppercase mb-4">{{ "organization-system.plan-usage-title" | transloco }}</h3>
+                            <div class="flex flex-col gap-4">
+                                <!-- Robot -->
+                                <div>
+                                    <div class="flex items-center justify-between mb-1.5">
+                                        <span class="text-sm font-medium text-gray-700">Robot</span>
+                                        <span class="text-sm text-gray-500"
+                                            >{{ currentUsage.robots }} / {{ planForm.MaxRobots }} &nbsp; <span class="text-gray-400">{{ getUsagePercent(currentUsage.robots, planForm.MaxRobots) }}%</span></span
+                                        >
+                                    </div>
+                                    <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+                                        <div class="h-full bg-blue-500 rounded-full transition-all" [style.width.%]="getUsagePercent(currentUsage.robots, planForm.MaxRobots)"></div>
+                                    </div>
+                                </div>
+
+                                <!-- User -->
+                                <div>
+                                    <div class="flex items-center justify-between mb-1.5">
+                                        <span class="text-sm font-medium text-gray-700">User</span>
+                                        <span class="text-sm text-gray-500"
+                                            >{{ currentUsage.users }} / {{ planForm.MaxUsers }} &nbsp; <span class="text-gray-400">{{ getUsagePercent(currentUsage.users, planForm.MaxUsers) }}%</span></span
+                                        >
+                                    </div>
+                                    <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+                                        <div class="h-full bg-blue-500 rounded-full transition-all" [style.width.%]="getUsagePercent(currentUsage.users, planForm.MaxUsers)"></div>
+                                    </div>
+                                </div>
+
+                                <!-- Site -->
+                                <div>
+                                    <div class="flex items-center justify-between mb-1.5">
+                                        <span class="text-sm font-medium text-gray-700">Site</span>
+                                        <span class="text-sm text-gray-500"
+                                            >{{ currentUsage.sites }} / {{ planForm.MaxSites }} &nbsp; <span class="text-gray-400">{{ getUsagePercent(currentUsage.sites, planForm.MaxSites) }}%</span></span
+                                        >
+                                    </div>
+                                    <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+                                        <div class="h-full bg-blue-500 rounded-full transition-all" [style.width.%]="getUsagePercent(currentUsage.sites, planForm.MaxSites)"></div>
+                                    </div>
+                                </div>
+
+                                <!-- Zone -->
+                                <div>
+                                    <div class="flex items-center justify-between mb-1.5">
+                                        <span class="text-sm font-medium text-gray-700">Zone</span>
+                                        <span class="text-sm text-gray-500"
+                                            >{{ currentUsage.zones }} / {{ planForm.MaxZones }} &nbsp; <span class="text-gray-400">{{ getUsagePercent(currentUsage.zones, planForm.MaxZones) }}%</span></span
+                                        >
+                                    </div>
+                                    <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+                                        <div class="h-full bg-blue-500 rounded-full transition-all" [style.width.%]="getUsagePercent(currentUsage.zones, planForm.MaxZones)"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </ng-container>
+
+                <!-- ===== TAB: FEATURE FLAGS ===== -->
+                <ng-container *ngIf="activeTab === 'features'">
+                    <!-- Notice -->
+                    <div class="mb-4 flex items-start gap-2 bg-blue-50 border border-blue-200 rounded-lg px-4 py-3 text-sm text-blue-700">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 mt-0.5 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor">
+                            <path
+                                fill-rule="evenodd"
+                                d="M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-7-4a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM9 9a.75.75 0 0 0 0 1.5h.253a.25.25 0 0 1 .244.304l-.459 2.066A1.75 1.75 0 0 0 10.747 15H11a.75.75 0 0 0 0-1.5h-.253a.25.25 0 0 1-.244-.304l.459-2.066A1.75 1.75 0 0 0 9.253 9H9Z"
+                                clip-rule="evenodd"
+                            />
+                        </svg>
+                        <span>{{ "organization-system.feature-flags-notice" | transloco }}</span>
+                    </div>
+
+                    <div class="border border-gray-200 rounded-xl p-5 bg-white">
+                        <div class="grid grid-cols-2 gap-x-12 gap-y-0">
+                            <ng-container *ngFor="let feature of featureFlags">
+                                <div class="flex items-center justify-between py-3 border-b border-gray-100 last:border-0">
+                                    <div class="flex flex-col min-w-0 pr-4">
+                                        <span class="text-sm font-medium text-gray-800">{{ feature.label }}</span>
+                                        <span class="text-xs text-gray-400 mt-0.5">{{ feature.description }}</span>
+                                    </div>
+                                    <dx-switch [(value)]="feature.IsEnabled" [width]="50" [readOnly]="isAdminOfOrganization"></dx-switch>
+                                </div>
+                            </ng-container>
+                        </div>
+                    </div>
+                </ng-container>
+
+                <!-- ===== TAB: CẤU HÌNH VẬN HÀNH ===== -->
+                <ng-container *ngIf="activeTab === 'op-config'">
+                    <div class="flex flex-col gap-5">
+                        <!-- Khung giờ vận hành -->
+                        <div class="border border-gray-200 rounded-xl p-5 bg-white">
+                            <h3 class="text-sm font-bold text-gray-700 mb-4">{{ "organization-system.op-working-hours-title" | transloco }}</h3>
+                            <div class="grid grid-cols-2 gap-x-6 gap-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">{{ "organization-system.op-start-time" | transloco }}</label>
+                                    <dx-date-box [(value)]="opConfig.startTime" type="time" displayFormat="hh:mm a" [showClearButton]="false" pickerType="rollers"> </dx-date-box>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">{{ "organization-system.op-end-time" | transloco }}</label>
+                                    <dx-date-box [(value)]="opConfig.endTime" type="time" displayFormat="hh:mm a" [showClearButton]="false" pickerType="rollers"> </dx-date-box>
+                                </div>
+                                <div class="col-span-2">
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">{{ "organization-system.op-working-days" | transloco }}</label>
+                                    <div class="flex gap-2 flex-wrap">
+                                        <button
+                                            *ngFor="let day of workingDayOptions"
+                                            (click)="toggleWorkingDay(day.value)"
+                                            [ngClass]="isWorkingDay(day.value) ? 'bg-teal-600 text-white border-teal-600' : 'bg-white text-gray-600 border-gray-300 hover:border-gray-400'"
+                                            class="w-10 h-10 rounded-lg border text-sm font-semibold transition-colors"
+                                        >
+                                            {{ day.label }}
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mức độ cảnh báo mặc định -->
+                        <div class="border border-gray-200 rounded-xl p-5 bg-white">
+                            <h3 class="text-sm font-bold text-gray-700 mb-4">{{ "organization-system.op-alert-levels-title" | transloco }}</h3>
+                            <div class="grid grid-cols-2 gap-x-6 gap-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">{{ "organization-system.op-alert-battery" | transloco }}</label>
+                                    <dx-select-box [dataSource]="alertLevelOptions" displayExpr="text" valueExpr="value" [(value)]="opConfig.alertBatteryLow"> </dx-select-box>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">{{ "organization-system.op-alert-camera" | transloco }}</label>
+                                    <dx-select-box [dataSource]="alertLevelOptions" displayExpr="text" valueExpr="value" [(value)]="opConfig.alertCameraDisconnect"> </dx-select-box>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">{{ "organization-system.op-alert-robot" | transloco }}</label>
+                                    <dx-select-box [dataSource]="alertLevelOptions" displayExpr="text" valueExpr="value" [(value)]="opConfig.alertRobotOffline"> </dx-select-box>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">{{ "organization-system.op-alert-intrusion" | transloco }}</label>
+                                    <dx-select-box [dataSource]="alertLevelOptions" displayExpr="text" valueExpr="value" [(value)]="opConfig.alertIntrusion"> </dx-select-box>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Người nhận cảnh báo mặc định -->
+                        <div class="border border-gray-200 rounded-xl p-5 bg-white">
+                            <h3 class="text-sm font-bold text-gray-700 mb-4">{{ "organization-system.op-recipients-title" | transloco }}</h3>
+                            <div class="grid grid-cols-2 gap-x-6 gap-y-4">
+                                <ng-container *ngFor="let level of ['Critical', 'Warning']">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">{{ getLevelLabel(level) }}</label>
+                                        <div class="bg-gray-50 border border-gray-200 rounded-lg px-4 py-3">
+                                            <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">{{ "organization-system.op-recipients-roles" | transloco }}</p>
+                                            <div class="flex flex-col gap-2">
+                                                <div *ngFor="let role of recipientRoleOptions" class="flex items-center gap-2">
+                                                    <input type="checkbox"
+                                                           [id]="'role-' + level + '-' + role.value"
+                                                           [checked]="isRoleSelected(level, role.value)"
+                                                           (change)="toggleRecipientRole(level, role.value)"
+                                                           class="w-4 h-4 accent-teal-600" />
+                                                    <label [for]="'role-' + level + '-' + role.value" class="text-sm text-gray-700 cursor-pointer">{{ role.label }}</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </ng-container>
+                            </div>
+                        </div>
+                    </div>
+                </ng-container>
+
+                <!-- ===== TAB: AUDIT LOG ===== -->
+                <ng-container *ngIf="activeTab === 'audit-log'">
+                    <div class="border border-gray-200 rounded-xl p-5 bg-white min-h-[200px]">
+                        <div *ngIf="auditLogsLoading" class="flex items-center justify-center h-32 text-gray-400 text-sm">
+                            <span class="animate-spin mr-2 w-4 h-4 border-2 border-teal-500 border-t-transparent rounded-full inline-block"></span>
+                            {{ "organization-system.loading" | transloco }}
+                        </div>
+                        <div *ngIf="!auditLogsLoading && auditLogs.length === 0" class="flex items-center justify-center h-32 text-gray-400 text-sm">
+                            {{ "organization-system.audit-log-empty" | transloco }}
+                        </div>
+                        <ul *ngIf="!auditLogsLoading && auditLogs.length > 0" class="flex flex-col gap-3">
+                            <li *ngFor="let log of auditLogs" class="flex items-start gap-3">
+                                <span class="mt-1.5 w-2 h-2 rounded-full bg-teal-500 flex-shrink-0"></span>
+                                <div>
+                                    <p class="text-sm font-medium text-gray-800">{{ getActionLabel(log.ActionId) }}</p>
+                                    <p class="text-xs text-gray-400 mt-0.5">{{ log.CreatedAt | date: "HH:mm:ss dd/MM/yyyy" }}</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </ng-container>
+
+                <!-- ===== TAB: LIÊN HỆ ===== -->
+                <ng-container *ngIf="activeTab === 'contact'">
+                    <div *ngIf="errors['PrimaryContact']" class="mb-3 flex items-center gap-2 bg-red-50 border border-red-300 rounded-lg px-4 py-2.5 text-sm text-red-700">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor">
+                            <path
+                                fill-rule="evenodd"
+                                d="M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-7-4a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM9 9a.75.75 0 0 0 0 1.5h.253a.25.25 0 0 1 .244.304l-.459 2.066A1.75 1.75 0 0 0 10.747 15H11a.75.75 0 0 0 0-1.5h-.253a.25.25 0 0 1-.244-.304l.459-2.066A1.75 1.75 0 0 0 9.253 9H9Z"
+                                clip-rule="evenodd"
+                            />
+                        </svg>
+                        {{ errors["PrimaryContact"] }}
+                    </div>
+                    <div class="border border-gray-200 rounded-xl p-5 bg-white">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-sm font-medium text-gray-600"> {{ contacts.length }} {{ "organization-system.contact-count-label" | transloco }} </span>
+                            <button (click)="openAddContact()" class="flex items-center gap-1.5 text-sm font-medium text-white bg-teal-600 hover:bg-teal-700 rounded-lg px-3 py-1.5 transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor">
+                                    <path d="M10.75 4.75a.75.75 0 0 0-1.5 0v4.5h-4.5a.75.75 0 0 0 0 1.5h4.5v4.5a.75.75 0 0 0 1.5 0v-4.5h4.5a.75.75 0 0 0 0-1.5h-4.5v-4.5Z" />
+                                </svg>
+                                {{ "organization-system.contact-add-btn" | transloco }}
+                            </button>
+                        </div>
+
+                        <div *ngIf="contacts.length === 0" class="flex items-center justify-center h-24 text-gray-400 text-sm">
+                            {{ "organization-system.contact-empty" | transloco }}
+                        </div>
+
+                        <div class="flex flex-col gap-3">
+                            <div *ngFor="let contact of contacts" class="border border-gray-200 rounded-lg px-4 py-3 flex items-center justify-between gap-3">
+                                <div class="min-w-0">
+                                    <div class="flex items-center gap-2 flex-wrap">
+                                        <span class="text-sm font-semibold text-gray-800">{{ contact.FullName }}</span>
+                                        <span class="text-xs font-medium text-gray-500 border border-gray-300 rounded px-1.5 py-0.5">{{ getContactTypeName(contact.ContactTypeId) }}</span>
+                                    </div>
+                                    <p class="text-xs text-gray-500 mt-0.5">
+                                        <span *ngIf="contact.Position">{{ contact.Position }} · </span>
+                                        {{ contact.Email }}
+                                        <span *ngIf="contact.Phone"> · {{ contact.Phone }}</span>
+                                    </p>
+                                </div>
+                                <div class="flex items-center gap-2 flex-shrink-0">
+                                    <button (click)="openEditContact(contact)" class="text-sm text-blue-600 hover:underline">{{ "organization-system.contact-edit" | transloco }}</button>
+                                    <span class="text-gray-300">|</span>
+                                    <button (click)="deleteContact(contact)" class="text-sm text-red-500 hover:underline">{{ "organization-system.contact-delete" | transloco }}</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </ng-container>
+            </div>
+        </dx-scroll-view>
+    </div>
+</dx-popup>
+
+<!-- ===== PLAN DETAIL DIALOG ===== -->
+<dx-load-panel shadingColor="rgba(0,0,0,0.4)" position="window" [(visible)]="planDetailLoading" [showIndicator]="true" [showPane]="true" [shading]="true" [hideOnOutsideClick]="false"></dx-load-panel>
+
+<dx-popup
+    titleTemplate="planDetailTitle"
+    contentTemplate="planDetailContent"
+    [(visible)]="showPlanDetailDialog"
+    [width]="760"
+    [height]="'auto'"
+    [maxHeight]="680"
+    [dragEnabled]="true"
+    [showCloseButton]="false"
+    [hideOnOutsideClick]="false"
+    (onHidden)="closePlanDetail()"
+>
+    <div *dxTemplate="let data of 'planDetailTitle'" class="flex items-center justify-between w-full">
+        <div class="pl-3">
+            <p class="text-base font-semibold text-gray-900">{{ "organization-system.plan-detail-title" | transloco }} — {{ orgForm.OrganizationName }}</p>
+            <p class="text-xs text-gray-500 mt-0.5">{{ orgForm.OrganizationCode }} · {{ "organization-system.plan-detail-current" | transloco }}: {{ getPlanBadgeText() }}</p>
+        </div>
+        <button class="w-8 h-8 flex items-center justify-center rounded hover:bg-gray-100 text-gray-500 flex-shrink-0 ml-4" (click)="closePlanDetail()">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-5 h-5">
+                <path d="M6.28 5.22a.75.75 0 0 0-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 1 0 1.06 1.06L10 11.06l3.72 3.72a.75.75 0 1 0 1.06-1.06L11.06 10l3.72-3.72a.75.75 0 0 0-1.06-1.06L10 8.94 6.28 5.22Z" />
+            </svg>
+        </button>
+    </div>
+
+    <dxi-popup-toolbar-item location="after" toolbar="bottom">
+        <div *dxTemplate>
+            <div class="flex items-center gap-3 pb-1">
+                <dx-button text="{{ 'organization-system.plan-detail-btn-close' | transloco }}" stylingMode="outlined" [width]="80" [height]="36" (onClick)="closePlanDetail()"> </dx-button>
+                <dx-button text="{{ 'organization-system.plan-detail-btn-save' | transloco }}" type="default" [width]="110" [height]="36" (onClick)="savePlanDetail()"> </dx-button>
+            </div>
+        </div>
+    </dxi-popup-toolbar-item>
+
+    <div *dxTemplate="let data of 'planDetailContent'">
+        <dx-scroll-view width="100%" height="100%">
+            <div class="px-6 py-5 flex flex-col gap-5">
+                <!-- Plan info + Resource limits -->
+                <div class="flex flex-col gap-5">
+                    <!-- Thông tin gói -->
+                    <div class="border border-gray-200 rounded-xl p-5 bg-white">
+                        <h3 class="text-xs font-bold tracking-widest text-gray-500 uppercase mb-4">{{ "organization-system.plan-detail-info-title" | transloco }}</h3>
+                        <div class="flex flex-col gap-4">
+                            <div class="grid grid-cols-3 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">{{ "organization-system.plan-type" | transloco }} <span class="text-red-500">*</span></label>
+                                    <dx-select-box [dataSource]="planTypeOptions" displayExpr="text" valueExpr="value" [(value)]="planDetailForm.OrganizationPlanTypeId" (onValueChanged)="onPlanDetailTypeChange($event.value)"> </dx-select-box>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">{{ "organization-system.plan-start" | transloco }} <span class="text-red-500">*</span></label>
+                                    <dx-date-box [(value)]="planDetailForm.PlanStartedAt" type="date" displayFormat="dd/MM/yyyy" [showClearButton]="false" (onValueChanged)="onPlanDetailStartDateChange($event.value)"> </dx-date-box>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">{{ "organization-system.plan-expiry" | transloco }} <span class="text-red-500">*</span></label>
+                                    <dx-date-box [(value)]="planDetailForm.PlanExpiresAt" type="date" displayFormat="dd/MM/yyyy" [showClearButton]="false"> </dx-date-box>
+                                </div>
+                            </div>
+                            <div>
+                                <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">{{ "organization-system.plan-detail-retention-title" | transloco }}</p>
+                                <div class="grid grid-cols-4 gap-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">{{ "organization-system.plan-detail-event-retention" | transloco }}</label>
+                                        <dx-number-box [(value)]="planDetailForm.EventRetentionDays" [readOnly]="true" [showSpinButtons]="false"></dx-number-box>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">{{ "organization-system.plan-detail-alert-retention" | transloco }}</label>
+                                        <dx-number-box [(value)]="planDetailForm.AlertRetentionDays" [readOnly]="true" [showSpinButtons]="false"></dx-number-box>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">{{ "organization-system.plan-detail-log-retention" | transloco }}</label>
+                                        <dx-number-box [(value)]="planDetailForm.LogRetentionDays" [readOnly]="true" [showSpinButtons]="false"></dx-number-box>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">{{ "organization-system.plan-detail-video-retention" | transloco }}</label>
+                                        <dx-number-box [(value)]="planDetailForm.VideoRetentionDays" [readOnly]="true" [showSpinButtons]="false"></dx-number-box>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Giới hạn tài nguyên -->
+                    <div class="border border-gray-200 rounded-xl p-5 bg-white">
+                        <h3 class="text-xs font-bold tracking-widest text-gray-500 uppercase mb-4">{{ "organization-system.plan-detail-limits-title" | transloco }}</h3>
+                        <div class="grid grid-cols-4 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Số robot tối đa</label>
+                                <dx-number-box [value]="planDetailForm.MaxRobots" [readOnly]="true" [showSpinButtons]="false"></dx-number-box>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Số người dùng tối đa</label>
+                                <dx-number-box [value]="planDetailForm.MaxUsers" [readOnly]="true" [showSpinButtons]="false"></dx-number-box>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Số site tối đa</label>
+                                <dx-number-box [value]="planDetailForm.MaxSites" [readOnly]="true" [showSpinButtons]="false"></dx-number-box>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Số zone tối đa</label>
+                                <dx-number-box [value]="planDetailForm.MaxZones" [readOnly]="true" [showSpinButtons]="false"></dx-number-box>
+                            </div>
+                        </div>
+                        <!-- Limit warning -->
+                        <div *ngIf="getPlanDetailLimitWarning()" class="mt-4 flex items-start gap-2 bg-yellow-50 border border-yellow-300 rounded-lg px-3 py-2.5 text-sm text-yellow-800">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 mt-0.5 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor">
+                                <path
+                                    fill-rule="evenodd"
+                                    d="M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-7-4a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM9 9a.75.75 0 0 0 0 1.5h.253a.25.25 0 0 1 .244.304l-.459 2.066A1.75 1.75 0 0 0 10.747 15H11a.75.75 0 0 0 0-1.5h-.253a.25.25 0 0 1-.244-.304l.459-2.066A1.75 1.75 0 0 0 9.253 9H9Z"
+                                    clip-rule="evenodd"
+                                />
+                            </svg>
+                            <span>{{ "organization-system.plan-detail-limit-warning" | transloco }}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lịch sử plan -->
+                <div class="border border-gray-200 rounded-xl p-5 bg-white">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="text-xs font-bold tracking-widest text-gray-500 uppercase">{{ "organization-system.plan-detail-history-title" | transloco }}</h3>
+                        <span class="text-xs font-medium text-gray-400 border border-gray-200 rounded px-2 py-0.5">{{ planDetailLogs.length }} {{ "organization-system.plan-detail-history-count" | transloco }}</span>
+                    </div>
+                    <div *ngIf="planDetailLogs.length === 0" class="flex items-center justify-center h-12 text-gray-400 text-sm">
+                        {{ "organization-system.plan-detail-history-empty" | transloco }}
+                    </div>
+                    <ul *ngIf="planDetailLogs.length > 0" class="flex flex-col gap-2">
+                        <li *ngFor="let log of planDetailLogs" class="flex items-start gap-3 py-2 border-b border-gray-100 last:border-0">
+                            <span class="mt-1.5 w-2 h-2 rounded-full bg-teal-500 flex-shrink-0"></span>
+                            <div class="min-w-0 flex-1">
+                                <div class="flex items-center justify-between gap-2">
+                                    <p class="text-sm font-medium text-gray-800">
+                                        {{ getPlanActionText(log.ActionTypeId) }}
+                                        <span class="font-semibold">{{ getPlanTypeName(log.OrganizationPlanTypeId) }}</span>
+                                        · {{ "organization-system.plan-detail-history-effective" | transloco }}: {{ log.EffectiveDate | date: "dd/MM/yyyy" }} → {{ log.ExpiryDate | date: "dd/MM/yyyy" }}
+                                    </p>
+                                </div>
+                                <p class="text-xs text-gray-400 mt-0.5">{{ log.CreatedAt | date: "yyyy-MM-dd HH:mm" }}</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </dx-scroll-view>
+    </div>
+</dx-popup>
+
+<!-- ===== CONTACT ADD/EDIT DIALOG ===== -->
+<dx-popup
+    [title]="isEditContactMode ? ('organization-system.contact-dialog-edit-title' | transloco) : ('organization-system.contact-dialog-add-title' | transloco)"
+    [(visible)]="showContactDialog"
+    [width]="480"
+    [height]="'auto'"
+    [dragEnabled]="true"
+    [showCloseButton]="true"
+    [hideOnOutsideClick]="false"
+    (onHidden)="cancelContact()"
+>
+    <dxi-popup-toolbar-item location="after" toolbar="bottom">
+        <div *dxTemplate>
+            <div class="flex gap-3 pb-1">
+                <dx-button text="{{ 'organization-system.popup-btn-cancel' | transloco }}" stylingMode="outlined" [width]="80" [height]="36" (onClick)="cancelContact()"></dx-button>
+                <dx-button text="{{ 'organization-system.popup-btn-save' | transloco }}" type="default" [width]="80" [height]="36" (onClick)="saveContact()"></dx-button>
+            </div>
+        </div>
+    </dxi-popup-toolbar-item>
+
+    <dx-scroll-view width="100%" height="100%">
+        <div class="flex flex-col gap-4 py-2">
+            <!-- Loại liên hệ -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">{{ "organization-system.contact-type" | transloco }} <span class="text-red-500">*</span></label>
+                <dx-select-box [dataSource]="contactTypeOptions" displayExpr="text" valueExpr="value" [(value)]="editingContact.ContactTypeId"> </dx-select-box>
+            </div>
+
+            <div class="grid grid-cols-2 gap-x-4 gap-y-4">
+                <!-- Họ và tên -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">{{ "organization-system.contact-fullname" | transloco }} <span class="text-red-500">*</span></label>
+                    <dx-text-box [(value)]="editingContact.FullName" placeholder="{{ 'organization-system.contact-fullname-placeholder' | transloco }}" [isValid]="!contactErrors['FullName']"> </dx-text-box>
+                    <p *ngIf="contactErrors['FullName']" class="mt-1 text-xs text-red-500">{{ contactErrors["FullName"] }}</p>
+                </div>
+
+                <!-- Chức vụ -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">{{ "organization-system.contact-position" | transloco }}</label>
+                    <dx-text-box [(value)]="editingContact.Position" placeholder="{{ 'organization-system.contact-position-placeholder' | transloco }}"> </dx-text-box>
+                </div>
+
+                <!-- Email -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">{{ "organization-system.contact-email" | transloco }} <span class="text-red-500">*</span></label>
+                    <dx-text-box [(value)]="editingContact.Email" mode="email" placeholder="{{ 'organization-system.contact-email-placeholder' | transloco }}" [isValid]="!contactErrors['Email']"> </dx-text-box>
+                    <p *ngIf="contactErrors['Email']" class="mt-1 text-xs text-red-500">{{ contactErrors["Email"] }}</p>
+                </div>
+
+                <!-- Số điện thoại -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">{{ "organization-system.contact-phone" | transloco }}</label>
+                    <dx-text-box [(value)]="editingContact.Phone" placeholder="{{ 'organization-system.contact-phone-placeholder' | transloco }}"> </dx-text-box>
+                </div>
+            </div>
+
+            <!-- IsActive checkbox -->
+            <div class="flex items-center gap-2 pt-1">
+                <input type="checkbox" id="contactIsActive" [(ngModel)]="editingContact.IsActive" class="w-4 h-4 accent-teal-600" />
+                <label for="contactIsActive" class="text-sm text-gray-700">{{ "organization-system.contact-is-active" | transloco }}</label>
+            </div>
+        </div>
+    </dx-scroll-view>
+</dx-popup>

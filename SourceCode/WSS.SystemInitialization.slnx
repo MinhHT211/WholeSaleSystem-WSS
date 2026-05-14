@@ -1,0 +1,19 @@
+<Solution>
+  <Folder Name="/Common/">
+    <Project Path="Common/AppSetting/AppSetting.csproj" />
+    <Project Path="Common/Core/Core.csproj" />
+  </Folder>
+  <Folder Name="/DataAccess/">
+    <Project Path="Management/AccountManagement/AccountManagement.DataAccess/AccountManagement.DataAccess.csproj" />
+    <Project Path="Management/AccountManagement/AccountManagement.Domains/AccountManagement.Domains.csproj" />
+    <Project Path="Management/SystemManagement/SystemManagement.DataAccess/SystemManagement.DataAccess.csproj" />
+    <Project Path="Management/SystemManagement/SystemManagement.Domains/SystemManagement.Domains.csproj" />
+  </Folder>
+  <Folder Name="/Shared/">
+    <Project Path="Shared/WSS.Shared/WSS.Shared.csproj" />
+  </Folder>
+  <Folder Name="/Systems/">
+    <File Path="README.md" />
+    <Project Path="Systems/ServiBotSystemInitialization/ServiBotSystemInitialization.csproj" Id="ae38cf1c-e56d-4ef9-8659-33d20356990c" />
+  </Folder>
+</Solution>

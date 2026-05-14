@@ -1,0 +1,33 @@
+{
+  "SerilogConfig": {
+    "// ===== File Log Settings =====": "",
+    "LogFilePath": "",
+    "LogFileTemplate": "",
+    "RollingInterval": "Day",
+    "RetainedFileCountLimit": 31,
+    "FileSizeLimitMB": 1024,
+    "ArchiveOnFileSizeLimit": true,
+    "MaxRetainedFiles": 10,
+
+    "// ===== Console Log Settings =====": "",
+    "EnableConsoleLog": true,
+    "ConsoleLogTemplate": "[{Timestamp:HH:mm:ss.fff} {Level:u3}] {Message:lj}{NewLine}{Exception}",
+
+    "// ===== Minimum Level =====": "",
+    "MinimumLevel": "Information",
+    "MinimumLevelOverride": {
+      "System": "Information",
+      "Microsoft": "Information",
+      "Microsoft.EntityFrameworkCore": "Warning"
+    },
+
+    "// ===== Notes =====": "",
+    "// LogFilePath": "Để trống sẽ dùng mặc định: {AppDir}/logs/{ServiceName}-.log. Đổi folder khác dạng D:/logs/{ServiceName}-.log",
+    "// LogFileTemplate": "Để trống sẽ dùng mặc định theo service name",
+    "// RollingInterval": "Day | Hour | Month | Year | Infinite",
+    "// RetainedFileCountLimit": "Số file log giữ lại (ví dụ 31 = giữ 31 ngày)",
+    "// FileSizeLimitMB": "Kích thước tối đa mỗi file tính theo MB (1024 = 1GB, 500 = 500MB)",
+    "// ArchiveOnFileSizeLimit": "true = tạo file mới khi đầy, false = dừng ghi",
+    "// MaxRetainedFiles": "Số file archived tối đa khi ArchiveOnFileSizeLimit = true"
+  }
+}

@@ -1,0 +1,6 @@
+{
+    "level": "TRACE",
+    "serverLogLevel": "ERROR",
+    "serverLoggingUrl": "https://forestmanagement.free.beeceptor.com/api/logs",
+    "disableConsoleLogging": false
+}

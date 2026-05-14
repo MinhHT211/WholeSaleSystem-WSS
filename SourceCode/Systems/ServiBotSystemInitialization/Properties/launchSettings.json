@@ -1,0 +1,13 @@
+{
+  "profiles": {
+    "ServiBotSystemInitialization": {
+      "commandName": "Project"
+    },
+    "ServiBotSystemInitialization.Development": {
+      "commandName": "Project",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    }
+  }
+}

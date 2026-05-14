@@ -1,0 +1,5 @@
+﻿{
+  "SystemId": 1,
+  "SystemShortName": "WSS",
+  "Provider": "SqlServer"
+}

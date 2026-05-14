@@ -1,0 +1,17 @@
+{
+    "sign-in": "Đăng nhập",
+    "username": "Email",
+    "password": "Mật khẩu",
+    "remember-me": "Ghi nhớ tài khoản",
+    "wrong-username-or-password": "Sai tên truy cập hoặc mật khẩu",
+    "username-is-required": "Yêu cầu phải nhập tài khoản",
+    "password-is-required": "Yêu cầu phải nhập mật khẩu",
+
+    "sign-out-title": "Bạn đang đăng xuất khỏi hệ thống",
+    "redirecting-in": "Chuyển sang trang đăng nhập sau",
+    "you-are-now-being-redirected": "Bạn đang được chuyển đến trang đăng nhập",
+    "go-to": "Đi tới trang",
+    "sign-in-link": "Đăng nhập",
+    "forgot-password": "Quên mật khẩu?",
+    "language": "Ngôn ngữ"
+}

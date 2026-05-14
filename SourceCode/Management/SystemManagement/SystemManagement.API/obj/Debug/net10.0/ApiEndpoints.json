@@ -1,0 +1,244 @@
+[
+  {
+    "ContainingType": "SystemManagement.API.Controllers.Internal.InternalSystemController",
+    "Method": "GetAllSystemInfos",
+    "RelativePath": "api/internal/InternalSystem/GetAllSystemInfos",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "Common.Core.APIResponse.ApiResponse\u00601[[System.Collections.Generic.List\u00601[[SystemManagement.Domains.Information.SystemInfo, SystemManagement.Domains, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "SystemManagement.API.Controllers.SystemController",
+    "Method": "GetSystemById",
+    "RelativePath": "api/System/{systemId}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "systemId",
+        "Type": "System.Int64",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "Common.Core.APIResponse.ApiResponse\u00601[[SystemManagement.Domains.Information.SystemInfo, SystemManagement.Domains, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "SystemManagement.API.Controllers.SystemController",
+    "Method": "GetKeycloakSetting",
+    "RelativePath": "api/System/getkeycloak/{systemId}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "systemId",
+        "Type": "System.Int64",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "Common.Core.APIResponse.ApiResponse\u00601[[SystemManagement.Domains.Information.KeycloakAuthResponse, SystemManagement.Domains, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "SystemManagement.API.Controllers.SystemSettingController",
+    "Method": "GetAllSystemSettings",
+    "RelativePath": "api/SystemSetting/GetAllSystemSettings",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "Common.Core.APIResponse.ApiResponse\u00601[[System.Collections.Generic.List\u00601[[SystemManagement.Domains.Information.SystemSetting, SystemManagement.Domains, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "SystemManagement.API.Controllers.SystemSettingController",
+    "Method": "GetSystemSettingByKey",
+    "RelativePath": "api/SystemSetting/GetSystemSettingByKey",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "key",
+        "Type": "SystemManagement.Domains.EnumModels.eSystemConfigKey",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "Common.Core.APIResponse.ApiResponse\u00601[[SystemManagement.Domains.Information.SystemSetting, SystemManagement.Domains, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "SystemManagement.API.Controllers.SystemSettingController",
+    "Method": "UpdateSystemSetting",
+    "RelativePath": "api/SystemSetting/UpdateSystemSetting",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "input",
+        "Type": "SystemManagement.Domains.Information.SystemSetting",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "Common.Core.APIResponse.ApiResponse\u00601[[SystemManagement.Domains.Information.SystemSetting, SystemManagement.Domains, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "SystemManagement.API.Controllers.VersionInfoController",
+    "Method": "AddVersionInfo",
+    "RelativePath": "api/VersionInfo/AddVersionInfo",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "input",
+        "Type": "SystemManagement.Domains.Information.VersionInfo",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "Common.Core.APIResponse.ApiResponse\u00601[[SystemManagement.Domains.Information.VersionInfo, SystemManagement.Domains, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "SystemManagement.API.Controllers.VersionInfoController",
+    "Method": "GetAllVersionInfos",
+    "RelativePath": "api/VersionInfo/GetAllVersionInfos",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "Common.Core.APIResponse.ApiResponse\u00601[[System.Collections.Generic.List\u00601[[SystemManagement.Domains.Information.VersionInfo, SystemManagement.Domains, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "SystemManagement.API.Controllers.VersionInfoController",
+    "Method": "GetVersionInfoById",
+    "RelativePath": "api/VersionInfo/GetVersionInfoById",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "versionInfoId",
+        "Type": "System.Int64",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "Common.Core.APIResponse.ApiResponse\u00601[[SystemManagement.Domains.Information.VersionInfo, SystemManagement.Domains, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "SystemManagement.API.Controllers.VersionInfoController",
+    "Method": "UpdateVersionInfo",
+    "RelativePath": "api/VersionInfo/UpdateVersionInfo",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "input",
+        "Type": "SystemManagement.Domains.Information.VersionInfo",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "Common.Core.APIResponse.ApiResponse\u00601[[SystemManagement.Domains.Information.VersionInfo, SystemManagement.Domains, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  }
+]

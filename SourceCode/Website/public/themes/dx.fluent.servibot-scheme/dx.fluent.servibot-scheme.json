@@ -1,0 +1,14 @@
+{
+    "items": [
+        {
+            "key": "$base-accent",
+            "value": "rgba(34, 204, 178, 1)"
+        }
+    ],
+    "baseTheme": "fluent.saas.light",
+    "outputColorScheme": "servibot-scheme",
+    "makeSwatch": false,
+    "version": "25.1.5",
+    "widgets": [],
+    "removeExternalResources": false
+}

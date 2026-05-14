@@ -1,0 +1,15 @@
+{
+    "SystemSetting": "System setting",
+    "system_setting" : "System setting",
+    "systemSetting" :{
+        "No." : "No.",
+        "Config Group"  : "Config Group",
+        "Config Key" : "Config Key",
+        "Config Value" : "Config Value",
+        "Config Group is required": "Config Group is required",
+        "Config Key is required": "Config Key is required",
+        "Config Value is required": "Config Value is required",
+        "Edit Setting": "Edit setting",
+        "Enter config value": "Enter config value"
+    }
+}

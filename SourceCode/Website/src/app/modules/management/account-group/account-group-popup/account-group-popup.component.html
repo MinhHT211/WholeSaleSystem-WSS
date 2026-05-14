@@ -1,0 +1,54 @@
+﻿<dx-load-panel #loadPanel shadingColor="rgba(0,0,0,0.4)" position="window" [(visible)]="loadingVisible" [showIndicator]="true" [showPane]="true" [shading]="true" [hideOnOutsideClick]="false"> </dx-load-panel>
+
+<dx-popup
+    [showTitle]="true"
+    title="{{ 'account-group-system.popup-account-group-title' | transloco }}"
+    [dragEnabled]="true"
+    [(visible)]="visibilityFlag"
+    [showCloseButton]="true"
+    [enableBodyScroll]="true"
+    [hideOnOutsideClick]="true"
+    (onHidden)="accountGroupPopup_hidden($event)"
+>
+    <div class="flex flex-col">
+        <div class="border border-gray-300 rounded-xl p-8 bg-white mb-[30px]">
+            <dx-form
+                #accountGroupForm
+                id="accountGroupForm"
+                class="my-4 text-on-accent"
+                [(formData)]="accountGroupSelected"
+                [showColonAfterLabel]="true"
+                [labelMode]="labelMode"
+                [labelLocation]="labelLocation"
+                [colCountByScreen]="colCountByScreen"
+                [screenByWidth]="screen"
+            >
+                <dxi-item dataField="Name" [colSpan]="2">
+                    <dxo-label text="{{ 'account-group-system.account-group-name' | transloco }}"></dxo-label>
+                    <dxi-validation-rule type="required" [message]="'account-group-system.validation-name-required' | transloco"></dxi-validation-rule>
+                    <dxi-validation-rule type="stringLength" [message]="'account-group-system.validation-max-length-50' | transloco" [max]="50"></dxi-validation-rule>
+                </dxi-item>
+                <dxi-item dataField="Code" [colSpan]="2">
+                    <dxo-label text="{{ 'account-group-system.account-group-code' | transloco }}"></dxo-label>
+                    <dxi-validation-rule type="required" [message]="'account-group-system.validation-code-required' | transloco"></dxi-validation-rule>
+                    <dxi-validation-rule type="stringLength" [message]="'account-group-system.validation-max-length-50' | transloco" [max]="50"></dxi-validation-rule>
+                </dxi-item>
+                <dxi-item dataField="RoleId" [colSpan]="2" [template]="'roleTemplate'">
+                    <dxo-label text="{{ 'account-group-system.account-group-role' | transloco }}"></dxo-label>
+                </dxi-item>
+                <div *dxTemplate="let data of 'roleTemplate'">
+                    <dx-select-box [dataSource]="roleOptions" [inputAttr]="{ 'aria-label': 'Role' }" valueExpr="Id" displayExpr="Name" [(value)]="accountGroupSelected.RoleId"> </dx-select-box>
+                </div>
+                <dxi-item dataField="OrganizationInfoId" [colSpan]="2" [template]="'organizationTemplate'" [visible]="showOrganizationField">
+                    <dxo-label text="{{ 'account-group-system.account-group-organization' | transloco }}"></dxo-label>
+                    <dxi-validation-rule type="required" [message]="'account-group-system.validation-organization-required' | transloco"></dxi-validation-rule>
+                </dxi-item>
+                <div *dxTemplate="let data of 'organizationTemplate'">
+                    <dx-select-box [dataSource]="organizationOptions" [inputAttr]="{ 'aria-label': 'Organization' }" valueExpr="Id" displayExpr="Name" [(value)]="accountGroupSelected.OrganizationInfoId"> </dx-select-box>
+                </div>
+            </dx-form>
+        </div>
+    </div>
+    <dxi-popup-toolbar-item widget="dxButton" toolbar="bottom" location="after" [(options)]="saveButtonOptions"> </dxi-popup-toolbar-item>
+    <dxi-popup-toolbar-item widget="dxButton" toolbar="bottom" location="after" [(options)]="closeButtonOptions"> </dxi-popup-toolbar-item>
+</dx-popup>

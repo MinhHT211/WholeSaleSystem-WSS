@@ -1,0 +1,15 @@
+{
+    "SystemSetting": "Cấu hình hệ thống",
+    "system_setting" : "Cấu hình hệ thống",
+    "systemSetting" :{
+        "No." : "STT",
+        "Config Group"  : "Nhóm cấu hình",
+        "Config Key" : "Khóa cấu hình",
+        "Config Value" : "Giá trị cấu hình",
+        "Config Group is required": "Nhóm cấu hình là bắt buộc",
+        "Config Key is required": "Khóa cấu hình là bắt buộc",
+        "Config Value is required": "Giá trị cấu hình là bắt buộc",
+        "Edit Setting": "Chỉnh sửa cài đặt",
+        "Enter config value": "Nhập giá trị cấu hình"
+    }
+}

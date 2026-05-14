@@ -1,0 +1,5 @@
+{
+    "system_management_api": "https://113.190.44.20:10430",
+    "account_management_api": "https://113.190.44.20:10431",
+    "organization_management_api": "https://113.190.44.20:10432"
+}

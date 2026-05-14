@@ -1,0 +1,114 @@
+<dx-load-panel #loadPanel shadingColor="rgba(0,0,0,0.4)" position="window" [(visible)]="loadingVisible" [showIndicator]="true" [showPane]="true" [shading]="true" [hideOnOutsideClick]="false"> </dx-load-panel>
+
+<!-- Root: nền trắng toàn trang -->
+<div class="flex flex-col flex-auto min-w-0 bg-white p-5">
+    <div class = "border border-gray-300 rounded-xl p-8 bg-white">
+        <!-- Tiêu đề -->
+        <div class="flex items-center justify-between w-full">
+            <div class="flex items-baseline gap-2">
+                <h1 class="text-xl font-medium leading-none text-mono">
+                    {{ "account-group-system.list-account-group-title" | transloco }}
+                </h1>
+                <span class="italic text-secondary-foreground"> ({{ accountGroups?.length || 0 }}) </span>
+            </div>
+        </div>
+        <!-- Nội dung -->
+        <dx-data-grid
+            #groupsGrid
+            id="groupsGrid"
+            [dataSource]="accountGroups"
+            [width]="'100%'"
+            [showBorders]="true"
+            [paging]="{ enabled: true, pageSize: 10 }"
+            [filterRow]="{ visible: false }"
+            [sorting]="{ mode: 'multiple' }"
+            keyExpr="AccountGroupInfoId"
+            [allowColumnReordering]="true"
+            [allowColumnResizing]="true"
+            [rowAlternationEnabled]="true"
+            [columnAutoWidth]="true"
+            [hoverStateEnabled]="true"
+            [wordWrapEnabled]="false"
+            [cellHintEnabled]="true"
+            (onOptionChanged)="handleOptionChanged($event)"
+            (onSelectionChanged)="onSelectionChanged($event)"
+            (onCellPrepared)="onCellPrepared($event)"
+        >
+            <dxo-selection [selectAllMode]="'allPages'" [showCheckBoxesMode]="'always'" mode="single"></dxo-selection>
+            <dxo-filter-row [visible]="false"></dxo-filter-row>
+            <dxo-group-panel [visible]="true"></dxo-group-panel>
+            <dxi-column cellTemplate="btnTemplate" alignment="center" [fixed]="true" fixedPosition="right"></dxi-column>
+
+            <dxi-column caption="{{ 'account-group-system.number' | transloco }}" alignment="center" [width]="80" cellTemplate="serialNumberTemplate" [fixed]="true">
+                <div *dxTemplate="let data of 'serialNumberTemplate'">
+                    {{ getAccountGroupNumber(data.rowIndex) }}
+                </div>
+            </dxi-column>
+            <!-- <dxi-column
+                dataField="Logo"
+                caption="{{ 'account-group-system.account-group-logo' | transloco }}"
+                alignment="center"
+                [fixed]="true"
+            ></dxi-column> -->
+            <dxi-column
+                dataField="Code"
+                caption="{{ 'account-group-system.account-group-code' | transloco }}"
+                alignment="left"
+                [fixed]="true"
+            ></dxi-column>
+            <dxi-column
+                dataField="Name"
+                caption="{{ 'account-group-system.account-group-name' | transloco }}"
+                alignment="left"
+            ></dxi-column>
+            <dxi-column dataField="OrganizationInfoId" caption="{{ 'account-group-system.account-group-organization' | transloco }}" alignment="left" [visible]="isSuperAdmin" cellTemplate="orgTemplate">
+                <div *dxTemplate="let data of 'orgTemplate'">
+                    {{ organizationMap.get(data.value) || '' }}
+                </div>
+            </dxi-column>
+            <dxi-column dataField="RoleName" caption="{{ 'account-group-system.account-group-role' | transloco }}" alignment="center" cellTemplate="roleTemplate">
+                <div *dxTemplate="let data of 'roleTemplate'">
+                    <span class="ml-2 rounded-lg p-1 text-xs font-bold uppercase tracking-wide" 
+                    [ngClass]="data.data.getRoleStyle()"
+                    [ngStyle]="{ 'min-width': '220px', 'display': 'inline-block', 'text-align': 'center' }"
+                    >
+                        {{ data.data.getRole() | transloco}}
+                    </span>
+                </div>
+            </dxi-column>
+            <dxi-column dataField="UpdatedAt" caption="{{ 'updated-col' | transloco }}" alignment="center" dataType="datetime" format="HH:mm:ss dd/MM/yyyy" [sortOrder]="'desc'" [sortIndex]="0"></dxi-column>
+
+            <div *dxTemplate="let rowData of 'btnTemplate'">
+                <dx-drop-down-button
+                    class="drop-down-action-buttons"
+                    icon="dragvertical"                                      
+                    [items]="getActionButtons(rowData.data)"
+                    (onItemClick)="onItemClick($event, rowData.data)"
+                    [width]="50"
+                    [dropDownOptions]="{ width: 250 }"
+                    
+                ></dx-drop-down-button>
+            </div>
+
+            <dxo-paging [pageSize]="pageSize"></dxo-paging>
+            <dxo-pager [visible]="true" [showPageSizeSelector]="true" [allowedPageSizes]="[10, 50, 100, 500]" [showPageSizeSelector]="true" [showInfo]="true" [showNavigationButtons]="true"></dxo-pager>
+            <!-- Search panel -->
+            <dxo-search-panel [visible]="true" [highlightCaseSensitive]="true" [width]="400" placeholder="{{ 'search-place-holder' | transloco }}"></dxo-search-panel>
+
+            <!-- Toolbar -->
+            <dxo-toolbar>
+                <dxi-item name="groupPanel"></dxi-item>
+                <dxi-item location="after">
+                    <div *dxTemplate>
+                        <dx-button text="{{ 'account-system.add-new' | transloco }}" type="default" height="40" width="160" icon="add" (onClick)="addNewAccountGroup()"> </dx-button>
+                    </div>
+                </dxi-item>
+                <dxi-item name="searchPanel"></dxi-item>
+            </dxo-toolbar>
+        </dx-data-grid>
+    </div>
+</div>
+<account-group-popup [(accountGroupSelected)]="accountGroupSelected" [(accountGroups)]="accountGroups"></account-group-popup>
+
+
+

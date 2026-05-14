@@ -1,0 +1,61 @@
+<!-- Loading bar -->
+<fuse-loading-bar></fuse-loading-bar>
+
+<!-- Navigation -->
+<fuse-vertical-navigation #sideNav class="bg-gray-900 dark print:hidden" [appearance]="navigationAppearance" [mode]="isScreenSmall ? 'over' : 'side'" [name]="'mainNavigation'" [navigation]="navigation.default" [opened]="!isScreenSmall">
+    <ng-container fuseVerticalNavigationContentHeader>
+        <div class="flex items-center justify-center h-20">
+            <img class="w-12" [src]="logoUrl" alt="Logo image" />
+        </div>
+        <div class="flex items-center justify-center w-full mt-3 mb-4" *ngIf="navigationAppearance == 'dense'">
+            {{ GetDisplayName() | truncate: 10 }}
+        </div>
+        <div class="flex items-center justify-center w-full mt-3 mb-4" *ngIf="navigationAppearance == 'default'">
+            {{ GetDisplayName() }}
+        </div>
+    </ng-container>
+</fuse-vertical-navigation>
+
+<!-- Wrapper -->
+<div class="flex flex-col flex-auto w-full min-w-0">
+    <!-- Header top bar -->
+    <div class="relative flex items-center w-full h-16 shadow flex-0 z-[1000] dark:shadow-none dark:border-b bg-card dark:bg-transparent print:hidden">
+        <!-- Nút: bám cạnh trái header, lòi FULL ra ngoài và đè lên sidebar -->
+        <button
+            (click)="toggleNavigationAppearance()"
+            aria-label="Toggle sidebar appearance"
+            class="toggle-btn absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1/2 z-[110] pointer-events-auto items-center justify-center size-[30px] rounded-md border border-gray-300 bg-cyan-400 hover:bg-cyan-500 text-white shadow-sm hidden md:flex"
+        >
+            <mat-icon class="text-white" *ngIf="!isCollapsed" svgIcon="heroicons_mini:arrow-right"></mat-icon>
+            <mat-icon class="text-white" *ngIf="isCollapsed" svgIcon="heroicons_mini:arrow-left"></mat-icon>
+        </button>
+
+        <!-- Navigation toggle button (mobile) -->
+        <button class="md:hidden" mat-icon-button (click)="toggleNavigation('mainNavigation')">
+            <mat-icon [svgIcon]="'heroicons_outline:bars-3'"></mat-icon>
+        </button>
+
+        <!-- Breadcrumbs -->
+        <div class="flex items-center gap-1.5 text-[12px] sm:text-xs lg:text-sm font-medium ml-2 lg:ml-12 flex-1" data-kt-reparent="true">
+            <ng-container *ngFor="let c of crumbs; let last = last">
+                <a *ngIf="!last" [routerLink]="c.url" class="text-secondary-foreground hover:underline">
+                    {{ c.label | transloco }}
+                </a>
+                <span *ngIf="last" class="font-medium text-mono">{{ c.label | transloco }}</span>
+                <mat-icon *ngIf="!last" class="text-muted-foreground !w-4 !h-4" svgIcon="heroicons_mini:chevron-right"></mat-icon>
+            </ng-container>
+        </div>
+        <!-- End of Breadcrumbs -->
+
+        <div class="flex items-center pl-2 ml-auto space-x-0.5 sm:space-x-2">
+            <fuse-fullscreen class="hidden md:block"></fuse-fullscreen>
+            <messages></messages>
+            <user></user>
+        </div>
+    </div>
+
+    <!-- Content -->
+    <div class="flex flex-col flex-auto min-w-0 overflow-x-clip">
+        <router-outlet *ngIf="true"></router-outlet>
+    </div>
+</div>

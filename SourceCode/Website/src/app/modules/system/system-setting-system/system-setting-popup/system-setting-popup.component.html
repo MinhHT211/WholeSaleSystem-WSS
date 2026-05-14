@@ -1,0 +1,39 @@
+<dx-load-panel #loadPanel shadingColor="rgba(0,0,0,0.4)" position="window" [(visible)]="loadingVisible" [showIndicator]="true" [showPane]="true" [shading]="true" [hideOnOutsideClick]="false"></dx-load-panel>
+
+<dx-popup [showTitle]="true" [title]="'systemSetting.Edit Setting' | transloco" [dragEnabled]="true" [(visible)]="isPopupVisible" [showCloseButton]="true" [enableBodyScroll]="true" [hideOnOutsideClick]="false" (onHidden)="onPopupHidden()">
+    <div class="flex flex-col">
+        <dx-form #settingForm id="settingForm" class="my-4 text-on-accent" [(formData)]="settingSelected" [showColonAfterLabel]="true" labelMode="outside" labelLocation="left">
+            <dxi-item itemType="group" colSpan="2" cssClass="border border-gray-300 rounded-xl p-8 bg-white mb-[30px]">
+                <!-- Config Group -->
+                <dxi-item dataField="ConfigGroup" [colSpan]="2" [editorOptions]="{ maxLength: 100 }">
+                    <dxo-label [text]="'systemSetting.Config Group' | transloco"></dxo-label>
+                    <dxi-validation-rule type="required" [message]="'systemSetting.Config Group is required' | transloco"></dxi-validation-rule>
+                </dxi-item>
+
+                <!-- Config Key -->
+                <dxi-item dataField="ConfigKey" [colSpan]="2" [editorOptions]="{ maxLength: 100 }">
+                    <dxo-label [text]="'systemSetting.Config Key' | transloco"></dxo-label>
+                    <dxi-validation-rule type="required" [message]="'systemSetting.Config Key is required' | transloco"></dxi-validation-rule>
+                </dxi-item>
+
+                <!-- Config Value -->
+                <dxi-item
+                    dataField="ConfigValue"
+                    [colSpan]="2"
+                    editorType="dxTextArea"
+                    [editorOptions]="{
+                        height: 100,
+                        maxLength: 500,
+                        placeholder: 'systemSetting.Enter config value' | transloco,
+                    }"
+                >
+                    <dxo-label [text]="'systemSetting.Config Value' | transloco"></dxo-label>
+                    <dxi-validation-rule type="required" [message]="'systemSetting.Config Value is required' | transloco"></dxi-validation-rule>
+                </dxi-item>
+            </dxi-item>
+        </dx-form>
+    </div>
+
+    <dxi-popup-toolbar-item widget="dxButton" toolbar="bottom" location="after" [(options)]="saveButtonOptions"></dxi-popup-toolbar-item>
+    <dxi-popup-toolbar-item widget="dxButton" toolbar="bottom" location="after" [(options)]="closeButtonOptions"></dxi-popup-toolbar-item>
+</dx-popup>
