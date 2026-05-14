@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AccountManagement.DataAccess")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a61823c258ae8ba29b4931c8d38daab3de50c409")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+55d66cdbb4f67be28f8ed6b0a1f0a0a8457a7dc6")]
 [assembly: System.Reflection.AssemblyProductAttribute("AccountManagement.DataAccess")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AccountManagement.DataAccess")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

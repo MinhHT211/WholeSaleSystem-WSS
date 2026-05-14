@@ -1,1 +1,5 @@
 WholeSaleSystem(WSS)
+.vs/
+[Bb]in/
+[Obj]/
+*.log

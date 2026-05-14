@@ -1,0 +1,21 @@
+[2026-05-15 02:27:20.306] Leus_SystemManagement WARNI      The WebRootPath was not found: "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Management\\SystemManagement\\SystemManagement.API\\wwwroot". Static files may be unavailable.
+[2026-05-15 02:27:20.931] Leus_SystemManagement INFOR      Now listening on: "https://localhost:7094"
+[2026-05-15 02:27:20.938] Leus_SystemManagement INFOR      Now listening on: "http://localhost:5056"
+[2026-05-15 02:27:21.622] Leus_SystemManagement INFOR      Application started. Press Ctrl+C to shut down.
+[2026-05-15 02:27:21.695] Leus_SystemManagement INFOR      Hosting environment: "Development"
+[2026-05-15 02:27:21.753] Leus_SystemManagement INFOR      Content root path: "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Management\\SystemManagement\\SystemManagement.API"
+[2026-05-15 02:28:07.491] Leus_SystemManagement INFOR   0HNLHTRM3VVU9:00000001   REQUEST PATH: GET /api/System/getkeycloak/1  |||  REQUEST QUERIES:   |||  REQUEST BODY: 
+[2026-05-15 02:28:11.474] Leus_SystemManagement WARNI   0HNLHTRM3VVU9:00000001   Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development.
+[2026-05-15 02:28:13.343] Leus_SystemManagement INFOR   0HNLHTRM3VVU9:00000005   REQUEST PATH: GET /api/System/getkeycloak/1  |||  REQUEST QUERIES:   |||  REQUEST BODY: 
+[2026-05-15 02:28:13.343] Leus_SystemManagement INFOR   0HNLHTRM3VVU9:00000003   REQUEST PATH: GET /api/System/1  |||  REQUEST QUERIES:   |||  REQUEST BODY: 
+[2026-05-15 02:30:24.088] Leus_SystemManagement WARNI      The WebRootPath was not found: "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Management\\SystemManagement\\SystemManagement.API\\wwwroot". Static files may be unavailable.
+[2026-05-15 02:30:24.298] Leus_SystemManagement INFOR      Now listening on: "https://localhost:7094"
+[2026-05-15 02:30:24.302] Leus_SystemManagement INFOR      Now listening on: "http://localhost:5056"
+[2026-05-15 02:30:24.531] Leus_SystemManagement INFOR      Application started. Press Ctrl+C to shut down.
+[2026-05-15 02:30:24.538] Leus_SystemManagement INFOR      Hosting environment: "Development"
+[2026-05-15 02:30:24.542] Leus_SystemManagement INFOR      Content root path: "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Management\\SystemManagement\\SystemManagement.API"
+[2026-05-15 02:30:32.119] Leus_SystemManagement INFOR   0HNLHTT12J544:00000001   REQUEST PATH: GET /api/System/getkeycloak/1  |||  REQUEST QUERIES:   |||  REQUEST BODY: 
+[2026-05-15 02:30:33.260] Leus_SystemManagement INFOR   0HNLHTT12J544:00000005   REQUEST PATH: GET /api/System/getkeycloak/1  |||  REQUEST QUERIES:   |||  REQUEST BODY: 
+[2026-05-15 02:30:33.260] Leus_SystemManagement INFOR   0HNLHTT12J544:00000003   REQUEST PATH: GET /api/System/1  |||  REQUEST QUERIES:   |||  REQUEST BODY: 
+[2026-05-15 02:34:05.679] Leus_SystemManagement INFOR   0HNLHTT12J544:00000007   REQUEST PATH: GET /api/System/1  |||  REQUEST QUERIES:   |||  REQUEST BODY: 
+[2026-05-15 02:34:05.679] Leus_SystemManagement INFOR   0HNLHTT12J544:00000009   REQUEST PATH: GET /api/System/getkeycloak/1  |||  REQUEST QUERIES:   |||  REQUEST BODY: 

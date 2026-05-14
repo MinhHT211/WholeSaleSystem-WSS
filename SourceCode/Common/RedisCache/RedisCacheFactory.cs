@@ -42,16 +42,35 @@ namespace RedisCache
         private static ConfigurationOptions _GetOption(RedisSetting redisSetting)
         {
             var options = new ConfigurationOptions();
+            var addedEndpoints = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+            void AddUniqueEndpoint(string host, int? port)
+            {
+                if (string.IsNullOrWhiteSpace(host))
+                {
+                    return;
+                }
+
+                var endpointHost = host.Trim();
+                var endpointPort = port ?? 6379;
+                var endpointKey = $"{endpointHost}:{endpointPort}";
+
+                if (addedEndpoints.Add(endpointKey))
+                {
+                    options.EndPoints.Add(endpointHost, endpointPort);
+                }
+            }
+
             if (redisSetting?.Endpoints != null && redisSetting?.Endpoints.Count > 0)
             {
                 foreach (var item in redisSetting.Endpoints)
                 {
-                    options.EndPoints.Add(item.Host, item.Port ?? 6379);
+                    AddUniqueEndpoint(item?.Host, item?.Port);
                 }
             }
             else
             {
-                options.EndPoints.Add(redisSetting.Host, redisSetting.Port ?? 6379);
+                AddUniqueEndpoint(redisSetting?.Host, redisSetting?.Port);
             }
 
             if (!string.IsNullOrEmpty(redisSetting.Password))
