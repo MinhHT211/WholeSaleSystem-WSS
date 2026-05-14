@@ -1,5 +1,24 @@
-WholeSaleSystem(WSS)
+# Visual Studio Temp Files
 .vs/
+*.suo
+*.user
+*.sln.docstates
+
+# Build Results
 [Bb]in/
-[Obj]/
+[Oo]bj/
+
+# Logging files
 *.log
+
+# User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Operating System Files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
