@@ -1,0 +1,85 @@
+[2026-05-15 00:59:43.289] Leus_SystemManagement WARNI      The WebRootPath was not found: "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Management\\SystemManagement\\SystemManagement.API\\wwwroot". Static files may be unavailable.
+[2026-05-15 00:59:43.737] Leus_SystemManagement INFOR      Now listening on: "https://localhost:7094"
+[2026-05-15 00:59:43.746] Leus_SystemManagement INFOR      Now listening on: "http://localhost:5056"
+[2026-05-15 00:59:44.109] Leus_SystemManagement INFOR      Application started. Press Ctrl+C to shut down.
+[2026-05-15 00:59:44.112] Leus_SystemManagement INFOR      Hosting environment: "Development"
+[2026-05-15 00:59:44.115] Leus_SystemManagement INFOR      Content root path: "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Management\\SystemManagement\\SystemManagement.API"
+[2026-05-15 01:02:08.686] Leus_SystemManagement INFOR   0HNLHSBKKDMVJ:00000001   REQUEST PATH: GET /api/System/getkeycloak/1  |||  REQUEST QUERIES:   |||  REQUEST BODY: 
+[2026-05-15 01:02:13.314] Leus_SystemManagement WARNI   0HNLHSBKKDMVJ:00000001   Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development.
+[2026-05-15 01:02:15.916] Leus_SystemManagement INFOR   0HNLHSBKKDMVJ:00000005   REQUEST PATH: GET /api/System/1  |||  REQUEST QUERIES:   |||  REQUEST BODY: 
+[2026-05-15 01:02:15.916] Leus_SystemManagement INFOR   0HNLHSBKKDMVJ:00000003   REQUEST PATH: GET /api/System/getkeycloak/1  |||  REQUEST QUERIES:   |||  REQUEST BODY: 
+[2026-05-15 01:04:19.215] Leus_SystemManagement WARNI      The WebRootPath was not found: "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Management\\SystemManagement\\SystemManagement.API\\wwwroot". Static files may be unavailable.
+[2026-05-15 01:04:19.653] Leus_SystemManagement INFOR      Now listening on: "https://localhost:7094"
+[2026-05-15 01:04:19.660] Leus_SystemManagement INFOR      Now listening on: "http://localhost:5056"
+[2026-05-15 01:04:20.099] Leus_SystemManagement INFOR      Application started. Press Ctrl+C to shut down.
+[2026-05-15 01:04:20.102] Leus_SystemManagement INFOR      Hosting environment: "Development"
+[2026-05-15 01:04:20.104] Leus_SystemManagement INFOR      Content root path: "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Management\\SystemManagement\\SystemManagement.API"
+[2026-05-15 01:04:43.916] Leus_SystemManagement INFOR   0HNLHSD2PN0D6:00000001   REQUEST PATH: GET /api/System/getkeycloak/1  |||  REQUEST QUERIES:   |||  REQUEST BODY: 
+[2026-05-15 01:04:45.177] Leus_SystemManagement INFOR   0HNLHSD2PN0D6:00000003   REQUEST PATH: GET /api/System/1  |||  REQUEST QUERIES:   |||  REQUEST BODY: 
+[2026-05-15 01:04:45.177] Leus_SystemManagement INFOR   0HNLHSD2PN0D6:00000005   REQUEST PATH: GET /api/System/getkeycloak/1  |||  REQUEST QUERIES:   |||  REQUEST BODY: 
+[2026-05-15 01:10:08.733] Leus_SystemManagement WARNI      The WebRootPath was not found: "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Management\\SystemManagement\\SystemManagement.API\\wwwroot". Static files may be unavailable.
+[2026-05-15 01:10:08.992] Leus_SystemManagement INFOR      Now listening on: "https://localhost:7094"
+[2026-05-15 01:10:08.994] Leus_SystemManagement INFOR      Now listening on: "http://localhost:5056"
+[2026-05-15 01:10:09.185] Leus_SystemManagement INFOR      Application started. Press Ctrl+C to shut down.
+[2026-05-15 01:10:09.187] Leus_SystemManagement INFOR      Hosting environment: "Development"
+[2026-05-15 01:10:09.187] Leus_SystemManagement INFOR      Content root path: "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Management\\SystemManagement\\SystemManagement.API"
+[2026-05-15 01:10:43.901] Leus_SystemManagement INFOR   0HNLHSGELRKAH:00000001   REQUEST PATH: OPTIONS /api/System/getkeycloak/1  |||  REQUEST QUERIES:   |||  REQUEST BODY: 
+[2026-05-15 01:10:44.632] Leus_SystemManagement INFOR   0HNLHSGELRKAH:00000003   REQUEST PATH: GET /api/System/getkeycloak/1  |||  REQUEST QUERIES:   |||  REQUEST BODY: 
+[2026-05-15 01:10:44.644] Leus_SystemManagement WARNI   0HNLHSGELRKAH:00000003   Missing X-System-Id header for authenticated request
+[2026-05-15 01:13:53.829] Leus_SystemManagement WARNI      The WebRootPath was not found: "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Management\\SystemManagement\\SystemManagement.API\\wwwroot". Static files may be unavailable.
+[2026-05-15 01:13:54.026] Leus_SystemManagement INFOR      Now listening on: "https://localhost:7094"
+[2026-05-15 01:13:54.030] Leus_SystemManagement INFOR      Now listening on: "http://localhost:5056"
+[2026-05-15 01:13:54.087] Leus_SystemManagement INFOR      Application started. Press Ctrl+C to shut down.
+[2026-05-15 01:13:54.092] Leus_SystemManagement INFOR      Hosting environment: "Development"
+[2026-05-15 01:13:54.097] Leus_SystemManagement INFOR      Content root path: "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Management\\SystemManagement\\SystemManagement.API"
+[2026-05-15 01:14:31.902] Leus_SystemManagement INFOR   0HNLHSII0VHPQ:00000001   REQUEST PATH: GET /api/System/getkeycloak/1  |||  REQUEST QUERIES:   |||  REQUEST BODY: 
+[2026-05-15 01:14:32.790] Leus_SystemManagement INFOR   0HNLHSII0VHPQ:00000003   REQUEST PATH: GET /api/System/1  |||  REQUEST QUERIES:   |||  REQUEST BODY: 
+[2026-05-15 01:14:32.790] Leus_SystemManagement INFOR   0HNLHSII0VHPQ:00000005   REQUEST PATH: GET /api/System/getkeycloak/1  |||  REQUEST QUERIES:   |||  REQUEST BODY: 
+[2026-05-15 01:19:47.049] Leus_SystemManagement INFOR   0HNLHSII0VHPR:00000001   REQUEST PATH: GET /api/System/1  |||  REQUEST QUERIES:   |||  REQUEST BODY: 
+[2026-05-15 01:19:47.049] Leus_SystemManagement INFOR   0HNLHSII0VHPR:00000003   REQUEST PATH: GET /api/System/getkeycloak/1  |||  REQUEST QUERIES:   |||  REQUEST BODY: 
+[2026-05-15 01:21:04.033] Leus_SystemManagement INFOR   0HNLHSII0VHPR:00000005   REQUEST PATH: GET /api/System/1  |||  REQUEST QUERIES:   |||  REQUEST BODY: 
+[2026-05-15 01:21:04.033] Leus_SystemManagement INFOR   0HNLHSII0VHPR:00000007   REQUEST PATH: GET /api/System/getkeycloak/1  |||  REQUEST QUERIES:   |||  REQUEST BODY: 
+[2026-05-15 01:37:46.845] Leus_SystemManagement WARNI      The WebRootPath was not found: "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Management\\SystemManagement\\SystemManagement.API\\wwwroot". Static files may be unavailable.
+[2026-05-15 01:37:47.139] Leus_SystemManagement INFOR      Now listening on: "https://localhost:7094"
+[2026-05-15 01:37:47.142] Leus_SystemManagement INFOR      Now listening on: "http://localhost:5056"
+[2026-05-15 01:37:47.448] Leus_SystemManagement INFOR      Application started. Press Ctrl+C to shut down.
+[2026-05-15 01:37:47.450] Leus_SystemManagement INFOR      Hosting environment: "Development"
+[2026-05-15 01:37:47.452] Leus_SystemManagement INFOR      Content root path: "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Management\\SystemManagement\\SystemManagement.API"
+[2026-05-15 01:38:19.144] Leus_SystemManagement INFOR   0HNLHSVR73PSP:00000001   REQUEST PATH: GET /api/System/getkeycloak/1  |||  REQUEST QUERIES:   |||  REQUEST BODY: 
+[2026-05-15 01:38:20.471] Leus_SystemManagement INFOR   0HNLHSVR73PSP:00000005   REQUEST PATH: GET /api/System/getkeycloak/1  |||  REQUEST QUERIES:   |||  REQUEST BODY: 
+[2026-05-15 01:38:20.471] Leus_SystemManagement INFOR   0HNLHSVR73PSP:00000003   REQUEST PATH: GET /api/System/1  |||  REQUEST QUERIES:   |||  REQUEST BODY: 
+[2026-05-15 01:41:19.002] Leus_SystemManagement INFOR   0HNLHSVR73PSP:00000009   REQUEST PATH: GET /api/System/getkeycloak/1  |||  REQUEST QUERIES:   |||  REQUEST BODY: 
+[2026-05-15 01:41:19.002] Leus_SystemManagement INFOR   0HNLHSVR73PSP:00000007   REQUEST PATH: GET /api/System/1  |||  REQUEST QUERIES:   |||  REQUEST BODY: 
+[2026-05-15 01:44:26.254] Leus_SystemManagement WARNI      The WebRootPath was not found: "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Management\\SystemManagement\\SystemManagement.API\\wwwroot". Static files may be unavailable.
+[2026-05-15 01:44:26.587] Leus_SystemManagement INFOR      Now listening on: "https://localhost:7094"
+[2026-05-15 01:44:26.591] Leus_SystemManagement INFOR      Now listening on: "http://localhost:5056"
+[2026-05-15 01:44:26.842] Leus_SystemManagement INFOR      Application started. Press Ctrl+C to shut down.
+[2026-05-15 01:44:26.880] Leus_SystemManagement INFOR      Hosting environment: "Development"
+[2026-05-15 01:44:26.893] Leus_SystemManagement INFOR      Content root path: "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Management\\SystemManagement\\SystemManagement.API"
+[2026-05-15 01:46:46.889] Leus_SystemManagement INFOR   0HNLHT4IPO033:00000001   REQUEST PATH: GET /api/System/1  |||  REQUEST QUERIES:   |||  REQUEST BODY: 
+[2026-05-15 01:46:46.889] Leus_SystemManagement INFOR   0HNLHT4IPO033:00000003   REQUEST PATH: GET /api/System/getkeycloak/1  |||  REQUEST QUERIES:   |||  REQUEST BODY: 
+[2026-05-15 01:47:28.752] Leus_SystemManagement INFOR   0HNLHT4IPO033:00000005   REQUEST PATH: GET /api/System/1  |||  REQUEST QUERIES:   |||  REQUEST BODY: 
+[2026-05-15 01:47:28.752] Leus_SystemManagement INFOR   0HNLHT4IPO033:00000007   REQUEST PATH: GET /api/System/getkeycloak/1  |||  REQUEST QUERIES:   |||  REQUEST BODY: 
+[2026-05-15 01:49:42.061] Leus_SystemManagement INFOR   0HNLHT4IPO033:0000000B   REQUEST PATH: GET /api/System/getkeycloak/1  |||  REQUEST QUERIES:   |||  REQUEST BODY: 
+[2026-05-15 01:49:42.061] Leus_SystemManagement INFOR   0HNLHT4IPO033:00000009   REQUEST PATH: GET /api/System/1  |||  REQUEST QUERIES:   |||  REQUEST BODY: 
+[2026-05-15 01:52:23.899] Leus_SystemManagement INFOR   0HNLHT4IPO033:0000000D   REQUEST PATH: OPTIONS /api/System/getkeycloak/1  |||  REQUEST QUERIES:   |||  REQUEST BODY: 
+[2026-05-15 01:52:26.405] Leus_SystemManagement INFOR   0HNLHT4IPO033:0000000F   REQUEST PATH: GET /api/System/getkeycloak/1  |||  REQUEST QUERIES:   |||  REQUEST BODY: 
+[2026-05-15 01:52:26.408] Leus_SystemManagement WARNI   0HNLHT4IPO033:0000000F   Missing X-System-Id header for authenticated request
+[2026-05-15 01:52:30.860] Leus_SystemManagement INFOR   0HNLHT4IPO033:00000011   REQUEST PATH: OPTIONS /api/System/getkeycloak/1  |||  REQUEST QUERIES:   |||  REQUEST BODY: 
+[2026-05-15 01:52:30.930] Leus_SystemManagement INFOR   0HNLHT4IPO033:00000013   REQUEST PATH: GET /api/System/getkeycloak/1  |||  REQUEST QUERIES:   |||  REQUEST BODY: 
+[2026-05-15 01:52:30.934] Leus_SystemManagement WARNI   0HNLHT4IPO033:00000013   Missing X-System-Id header for authenticated request
+[2026-05-15 01:53:04.185] Leus_SystemManagement INFOR   0HNLHT4IPO033:00000017   REQUEST PATH: GET /api/System/getkeycloak/1  |||  REQUEST QUERIES:   |||  REQUEST BODY: 
+[2026-05-15 01:53:04.222] Leus_SystemManagement INFOR   0HNLHT4IPO033:00000015   REQUEST PATH: GET /api/System/1  |||  REQUEST QUERIES:   |||  REQUEST BODY: 
+[2026-05-15 01:53:18.363] Leus_SystemManagement INFOR   0HNLHT4IPO033:00000019   REQUEST PATH: OPTIONS /api/System/getkeycloak/1  |||  REQUEST QUERIES:   |||  REQUEST BODY: 
+[2026-05-15 01:53:18.419] Leus_SystemManagement INFOR   0HNLHT4IPO033:0000001B   REQUEST PATH: GET /api/System/getkeycloak/1  |||  REQUEST QUERIES:   |||  REQUEST BODY: 
+[2026-05-15 01:53:18.420] Leus_SystemManagement WARNI   0HNLHT4IPO033:0000001B   Missing X-System-Id header for authenticated request
+[2026-05-15 01:53:58.749] Leus_SystemManagement INFOR   0HNLHT4IPO033:0000001D   REQUEST PATH: OPTIONS /api/System/getkeycloak/1  |||  REQUEST QUERIES:   |||  REQUEST BODY: 
+[2026-05-15 01:53:58.863] Leus_SystemManagement INFOR   0HNLHT4IPO033:0000001F   REQUEST PATH: GET /api/System/getkeycloak/1  |||  REQUEST QUERIES:   |||  REQUEST BODY: 
+[2026-05-15 01:53:58.886] Leus_SystemManagement WARNI   0HNLHT4IPO033:0000001F   Missing X-System-Id header for authenticated request
+[2026-05-15 01:54:10.505] Leus_SystemManagement INFOR   0HNLHT4IPO033:00000021   REQUEST PATH: OPTIONS /api/System/getkeycloak/1  |||  REQUEST QUERIES:   |||  REQUEST BODY: 
+[2026-05-15 01:54:10.567] Leus_SystemManagement INFOR   0HNLHT4IPO033:00000023   REQUEST PATH: GET /api/System/getkeycloak/1  |||  REQUEST QUERIES:   |||  REQUEST BODY: 
+[2026-05-15 01:54:10.568] Leus_SystemManagement WARNI   0HNLHT4IPO033:00000023   Missing X-System-Id header for authenticated request
+[2026-05-15 01:54:14.189] Leus_SystemManagement INFOR   0HNLHT4IPO033:00000025   REQUEST PATH: GET /api/System/1  |||  REQUEST QUERIES:   |||  REQUEST BODY: 
+[2026-05-15 01:54:14.189] Leus_SystemManagement INFOR   0HNLHT4IPO033:00000027   REQUEST PATH: GET /api/System/getkeycloak/1  |||  REQUEST QUERIES:   |||  REQUEST BODY: 
+[2026-05-15 01:54:29.257] Leus_SystemManagement INFOR   0HNLHT4IPO033:00000029   REQUEST PATH: GET /api/System/1  |||  REQUEST QUERIES:   |||  REQUEST BODY: 
+[2026-05-15 01:54:29.257] Leus_SystemManagement INFOR   0HNLHT4IPO033:0000002B   REQUEST PATH: GET /api/System/getkeycloak/1  |||  REQUEST QUERIES:   |||  REQUEST BODY: 

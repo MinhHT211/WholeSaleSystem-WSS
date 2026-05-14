@@ -35,6 +35,9 @@ try
     builder.AddCustomAppConfiguration(assemblyFolder);
     var appConfig = builder.Configuration.Get<AppConfig>();
     var accountServiceConfig = builder.Configuration.Get<AccountServiceConfig>();
+    var syncKeycloakQueueEndpoint = string.IsNullOrWhiteSpace(accountServiceConfig?.RabbitMQEndpoints?.SyncKeycloakInfo_Endpoint)
+        ? "sync-keycloak-info"
+        : accountServiceConfig.RabbitMQEndpoints.SyncKeycloakInfo_Endpoint;
 
 
     // Custom configs - This configures Serilog with Elastic APM sink
@@ -84,7 +87,7 @@ try
                         cfg.AddCustomHost(builder);
 
                         cfg.ReceiveEndpoint(
-                            accountServiceConfig.RabbitMQEndpoints.SyncKeycloakInfo_Endpoint,
+                            syncKeycloakQueueEndpoint,
                             ep =>
                             {
                                 ep.PrefetchCount = 32;
