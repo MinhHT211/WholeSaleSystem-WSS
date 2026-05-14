@@ -3,12 +3,36 @@
   "WorkspaceRootPath": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{E80B5331-62C1-4588-B839-3C19D874D76C}|Management\\AccountManagement\\AccountManagement.API\\AccountManagement.API.csproj|d:\\itsvn training\\wholesalesystem-wss\\sourcecode\\management\\accountmanagement\\accountmanagement.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E80B5331-62C1-4588-B839-3C19D874D76C}|Management\\AccountManagement\\AccountManagement.API\\AccountManagement.API.csproj|solutionrelative:management\\accountmanagement\\accountmanagement.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{E5A2A1B8-9F58-4696-8931-634F97A8B6E4}|Common\\RedisCache\\RedisCache.csproj|d:\\itsvn training\\wholesalesystem-wss\\sourcecode\\common\\rediscache\\rediscachefactory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E5A2A1B8-9F58-4696-8931-634F97A8B6E4}|Common\\RedisCache\\RedisCache.csproj|solutionrelative:common\\rediscache\\rediscachefactory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E80B5331-62C1-4588-B839-3C19D874D76C}|Management\\AccountManagement\\AccountManagement.API\\AccountManagement.API.csproj|d:\\itsvn training\\wholesalesystem-wss\\sourcecode\\management\\accountmanagement\\accountmanagement.api\\consumers\\synckeycloakinfoconsumer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E80B5331-62C1-4588-B839-3C19D874D76C}|Management\\AccountManagement\\AccountManagement.API\\AccountManagement.API.csproj|solutionrelative:management\\accountmanagement\\accountmanagement.api\\consumers\\synckeycloakinfoconsumer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{E80B5331-62C1-4588-B839-3C19D874D76C}|Management\\AccountManagement\\AccountManagement.API\\AccountManagement.API.csproj|d:\\itsvn training\\wholesalesystem-wss\\sourcecode\\management\\accountmanagement\\accountmanagement.api\\accountapihandler\\accountapihandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{E80B5331-62C1-4588-B839-3C19D874D76C}|Management\\AccountManagement\\AccountManagement.API\\AccountManagement.API.csproj|solutionrelative:management\\accountmanagement\\accountmanagement.api\\accountapihandler\\accountapihandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{92F048F1-0886-4CBB-A3D7-AE6692E64985}|Common\\AppSetting\\AppSetting.csproj|d:\\itsvn training\\wholesalesystem-wss\\sourcecode\\common\\appsetting\\configs\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{92F048F1-0886-4CBB-A3D7-AE6692E64985}|Common\\AppSetting\\AppSetting.csproj|solutionrelative:common\\appsetting\\configs\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{92F048F1-0886-4CBB-A3D7-AE6692E64985}|Common\\AppSetting\\AppSetting.csproj|d:\\itsvn training\\wholesalesystem-wss\\sourcecode\\common\\appsetting\\configs\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{92F048F1-0886-4CBB-A3D7-AE6692E64985}|Common\\AppSetting\\AppSetting.csproj|solutionrelative:common\\appsetting\\configs\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{92F048F1-0886-4CBB-A3D7-AE6692E64985}|Common\\AppSetting\\AppSetting.csproj|d:\\itsvn training\\wholesalesystem-wss\\sourcecode\\common\\appsetting\\configs\\appsettings.local.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{92F048F1-0886-4CBB-A3D7-AE6692E64985}|Common\\AppSetting\\AppSetting.csproj|solutionrelative:common\\appsetting\\configs\\appsettings.local.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{92F048F1-0886-4CBB-A3D7-AE6692E64985}|Common\\AppSetting\\AppSetting.csproj|d:\\itsvn training\\wholesalesystem-wss\\sourcecode\\common\\appsetting\\configs\\serilog.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{92F048F1-0886-4CBB-A3D7-AE6692E64985}|Common\\AppSetting\\AppSetting.csproj|solutionrelative:common\\appsetting\\configs\\serilog.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E80B5331-62C1-4588-B839-3C19D874D76C}|Management\\AccountManagement\\AccountManagement.API\\AccountManagement.API.csproj|d:\\itsvn training\\wholesalesystem-wss\\sourcecode\\management\\accountmanagement\\accountmanagement.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E80B5331-62C1-4588-B839-3C19D874D76C}|Management\\AccountManagement\\AccountManagement.API\\AccountManagement.API.csproj|solutionrelative:management\\accountmanagement\\accountmanagement.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{2F55348B-9087-4D98-9806-3A7E7BADEB45}|Common\\Core\\Core.csproj|d:\\itsvn training\\wholesalesystem-wss\\sourcecode\\common\\core\\authorization\\wssauthorizeattribute.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -39,18 +63,6 @@
       "RelativeMoniker": "D:0:0:{E80B5331-62C1-4588-B839-3C19D874D76C}|Management\\AccountManagement\\AccountManagement.API\\AccountManagement.API.csproj|solutionrelative:management\\accountmanagement\\accountmanagement.api\\accountapihandler\\accountgroupapihandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{92F048F1-0886-4CBB-A3D7-AE6692E64985}|Common\\AppSetting\\AppSetting.csproj|d:\\itsvn training\\wholesalesystem-wss\\sourcecode\\common\\appsetting\\configs\\appsettings.local.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
-      "RelativeMoniker": "D:0:0:{92F048F1-0886-4CBB-A3D7-AE6692E64985}|Common\\AppSetting\\AppSetting.csproj|solutionrelative:common\\appsetting\\configs\\appsettings.local.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{92F048F1-0886-4CBB-A3D7-AE6692E64985}|Common\\AppSetting\\AppSetting.csproj|d:\\itsvn training\\wholesalesystem-wss\\sourcecode\\common\\appsetting\\configs\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
-      "RelativeMoniker": "D:0:0:{92F048F1-0886-4CBB-A3D7-AE6692E64985}|Common\\AppSetting\\AppSetting.csproj|solutionrelative:common\\appsetting\\configs\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{92F048F1-0886-4CBB-A3D7-AE6692E64985}|Common\\AppSetting\\AppSetting.csproj|d:\\itsvn training\\wholesalesystem-wss\\sourcecode\\common\\appsetting\\configs\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
-      "RelativeMoniker": "D:0:0:{92F048F1-0886-4CBB-A3D7-AE6692E64985}|Common\\AppSetting\\AppSetting.csproj|solutionrelative:common\\appsetting\\configs\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{2F55348B-9087-4D98-9806-3A7E7BADEB45}|Common\\Core\\Core.csproj|d:\\itsvn training\\wholesalesystem-wss\\sourcecode\\common\\core\\jobs\\backgroundjob.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{2F55348B-9087-4D98-9806-3A7E7BADEB45}|Common\\Core\\Core.csproj|solutionrelative:common\\core\\jobs\\backgroundjob.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -73,10 +85,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{D826A872-6D61-49FC-9037-1AFD8A5B71CA}|Shared\\WSS.Shared\\WSS.Shared.csproj|d:\\itsvn training\\wholesalesystem-wss\\sourcecode\\shared\\wss.shared\\rediscachekeystore.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{D826A872-6D61-49FC-9037-1AFD8A5B71CA}|Shared\\WSS.Shared\\WSS.Shared.csproj|solutionrelative:shared\\wss.shared\\rediscachekeystore.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E80B5331-62C1-4588-B839-3C19D874D76C}|Management\\AccountManagement\\AccountManagement.API\\AccountManagement.API.csproj|d:\\itsvn training\\wholesalesystem-wss\\sourcecode\\management\\accountmanagement\\accountmanagement.api\\consumers\\synckeycloakinfoconsumer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E80B5331-62C1-4588-B839-3C19D874D76C}|Management\\AccountManagement\\AccountManagement.API\\AccountManagement.API.csproj|solutionrelative:management\\accountmanagement\\accountmanagement.api\\consumers\\synckeycloakinfoconsumer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{358A51F5-5BD3-4FE5-BB9F-6F0B5F3D18A0}|Common\\Core.Logger\\CoreLogger.csproj|d:\\itsvn training\\wholesalesystem-wss\\sourcecode\\common\\core.logger\\middlewares\\requestinputloggingmiddleware.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -137,10 +145,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{92F048F1-0886-4CBB-A3D7-AE6692E64985}|Common\\AppSetting\\AppSetting.csproj|d:\\itsvn training\\wholesalesystem-wss\\sourcecode\\common\\appsetting\\appconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{92F048F1-0886-4CBB-A3D7-AE6692E64985}|Common\\AppSetting\\AppSetting.csproj|solutionrelative:common\\appsetting\\appconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{92F048F1-0886-4CBB-A3D7-AE6692E64985}|Common\\AppSetting\\AppSetting.csproj|d:\\itsvn training\\wholesalesystem-wss\\sourcecode\\common\\appsetting\\configs\\serilog.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
-      "RelativeMoniker": "D:0:0:{92F048F1-0886-4CBB-A3D7-AE6692E64985}|Common\\AppSetting\\AppSetting.csproj|solutionrelative:common\\appsetting\\configs\\serilog.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{358A51F5-5BD3-4FE5-BB9F-6F0B5F3D18A0}|Common\\Core.Logger\\CoreLogger.csproj|d:\\itsvn training\\wholesalesystem-wss\\sourcecode\\common\\core.logger\\customloggerfactory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -332,10 +336,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{E5A2A1B8-9F58-4696-8931-634F97A8B6E4}|Common\\RedisCache\\RedisCache.csproj|d:\\itsvn training\\wholesalesystem-wss\\sourcecode\\common\\rediscache\\rediscacheoption.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{E5A2A1B8-9F58-4696-8931-634F97A8B6E4}|Common\\RedisCache\\RedisCache.csproj|solutionrelative:common\\rediscache\\rediscacheoption.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E5A2A1B8-9F58-4696-8931-634F97A8B6E4}|Common\\RedisCache\\RedisCache.csproj|d:\\itsvn training\\wholesalesystem-wss\\sourcecode\\common\\rediscache\\rediscachefactory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E5A2A1B8-9F58-4696-8931-634F97A8B6E4}|Common\\RedisCache\\RedisCache.csproj|solutionrelative:common\\rediscache\\rediscachefactory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{E5A2A1B8-9F58-4696-8931-634F97A8B6E4}|Common\\RedisCache\\RedisCache.csproj|d:\\itsvn training\\wholesalesystem-wss\\sourcecode\\common\\rediscache\\rediscacheassembly.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -773,102 +773,37 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "Program.cs",
-              "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Management\\AccountManagement\\AccountManagement.API\\Program.cs",
-              "RelativeDocumentMoniker": "Management\\AccountManagement\\AccountManagement.API\\Program.cs",
-              "ToolTip": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Management\\AccountManagement\\AccountManagement.API\\Program.cs",
-              "RelativeToolTip": "Management\\AccountManagement\\AccountManagement.API\\Program.cs",
-              "ViewState": "AgIAAGEAAAAAAAAAAAAAANoAAAAYAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-07T20:16:20.845Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "AccountAPIHandler.cs",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Management\\AccountManagement\\AccountManagement.API\\AccountAPIHandler\\AccountAPIHandler.cs",
               "RelativeDocumentMoniker": "Management\\AccountManagement\\AccountManagement.API\\AccountAPIHandler\\AccountAPIHandler.cs",
               "ToolTip": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Management\\AccountManagement\\AccountManagement.API\\AccountAPIHandler\\AccountAPIHandler.cs",
               "RelativeToolTip": "Management\\AccountManagement\\AccountManagement.API\\AccountAPIHandler\\AccountAPIHandler.cs",
-              "ViewState": "AgIAACMAAAAAAAAAAADwvy4AAAAgAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAC4AAAAgAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-05-10T10:37:09.593Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "PrivilegeAPIHandler.cs",
-              "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Management\\AccountManagement\\AccountManagement.API\\AccountAPIHandler\\PrivilegeAPIHandler.cs",
-              "RelativeDocumentMoniker": "Management\\AccountManagement\\AccountManagement.API\\AccountAPIHandler\\PrivilegeAPIHandler.cs",
-              "ToolTip": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Management\\AccountManagement\\AccountManagement.API\\AccountAPIHandler\\PrivilegeAPIHandler.cs",
-              "RelativeToolTip": "Management\\AccountManagement\\AccountManagement.API\\AccountAPIHandler\\PrivilegeAPIHandler.cs",
-              "ViewState": "AgIAAAkAAAAAAAAAAAAxwBgAAAAMAAAAAAAAAA==",
+              "DocumentIndex": 0,
+              "Title": "RedisCacheFactory.cs",
+              "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Common\\RedisCache\\RedisCacheFactory.cs",
+              "RelativeDocumentMoniker": "Common\\RedisCache\\RedisCacheFactory.cs",
+              "ToolTip": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Common\\RedisCache\\RedisCacheFactory.cs",
+              "RelativeToolTip": "Common\\RedisCache\\RedisCacheFactory.cs",
+              "ViewState": "AgIAACEAAAAAAAAAAAAYwKwAAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-10T10:40:34.008Z",
+              "WhenOpened": "2026-05-10T11:35:37.709Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "TokenAPIHandler.cs",
-              "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Management\\AccountManagement\\AccountManagement.API\\AccountAPIHandler\\TokenAPIHandler.cs",
-              "RelativeDocumentMoniker": "Management\\AccountManagement\\AccountManagement.API\\AccountAPIHandler\\TokenAPIHandler.cs",
-              "ToolTip": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Management\\AccountManagement\\AccountManagement.API\\AccountAPIHandler\\TokenAPIHandler.cs",
-              "RelativeToolTip": "Management\\AccountManagement\\AccountManagement.API\\AccountAPIHandler\\TokenAPIHandler.cs",
-              "ViewState": "AgIAABIAAAAAAAAAAAAUwCMAAAAlAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-10T10:42:44.938Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "IRedisCacheService.cs",
-              "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Common\\RedisCache\\IRedisCacheService.cs",
-              "RelativeDocumentMoniker": "Common\\RedisCache\\IRedisCacheService.cs",
-              "ToolTip": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Common\\RedisCache\\IRedisCacheService.cs",
-              "RelativeToolTip": "Common\\RedisCache\\IRedisCacheService.cs",
-              "ViewState": "AgIAABEAAAAAAAAAAAAgwCUAAAAQAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-10T11:34:35.619Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "AuthenticationManager.cs",
-              "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Common\\Core\\Utilities\\Security\\AuthenticationManager.cs",
-              "RelativeDocumentMoniker": "Common\\Core\\Utilities\\Security\\AuthenticationManager.cs",
-              "ToolTip": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Common\\Core\\Utilities\\Security\\AuthenticationManager.cs",
-              "RelativeToolTip": "Common\\Core\\Utilities\\Security\\AuthenticationManager.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-08T15:43:49.843Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "TokenClaimUtils.cs",
-              "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Common\\Core\\Authorization\\TokenClaimUtils.cs",
-              "RelativeDocumentMoniker": "Common\\Core\\Authorization\\TokenClaimUtils.cs",
-              "ToolTip": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Common\\Core\\Authorization\\TokenClaimUtils.cs",
-              "RelativeToolTip": "Common\\Core\\Authorization\\TokenClaimUtils.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-08T08:01:08.761Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 8,
               "Title": "WSSAuthorizeAttribute.cs",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Common\\Core\\Authorization\\WSSAuthorizeAttribute.cs",
               "RelativeDocumentMoniker": "Common\\Core\\Authorization\\WSSAuthorizeAttribute.cs",
@@ -876,12 +811,11 @@
               "RelativeToolTip": "Common\\Core\\Authorization\\WSSAuthorizeAttribute.cs",
               "ViewState": "AgIAAHoAAAAAAAAAAAAAADwAAAAXAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-12T06:14:32.173Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-12T06:14:32.173Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 14,
               "Title": "AccountGroupAPIHandler.cs",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Management\\AccountManagement\\AccountManagement.API\\AccountAPIHandler\\AccountGroupAPIHandler.cs",
               "RelativeDocumentMoniker": "Management\\AccountManagement\\AccountManagement.API\\AccountAPIHandler\\AccountGroupAPIHandler.cs",
@@ -889,25 +823,23 @@
               "RelativeToolTip": "Management\\AccountManagement\\AccountManagement.API\\AccountAPIHandler\\AccountGroupAPIHandler.cs",
               "ViewState": "AgIAACMAAAAAAAAAAAAswC8AAAAlAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-10T10:32:34.534Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-10T10:32:34.534Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 9,
-              "Title": "appsettings.Local.json",
-              "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Common\\AppSetting\\Configs\\appsettings.Local.json",
-              "RelativeDocumentMoniker": "Common\\AppSetting\\Configs\\appsettings.Local.json",
-              "ToolTip": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Common\\AppSetting\\Configs\\appsettings.Local.json",
-              "RelativeToolTip": "Common\\AppSetting\\Configs\\appsettings.Local.json",
-              "ViewState": "AgIAAB4AAAAAAAAAAAAAACoAAAAEAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-05-10T13:32:55.309Z",
-              "EditorCaption": ""
+              "Title": "TokenClaimUtils.cs",
+              "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Common\\Core\\Authorization\\TokenClaimUtils.cs",
+              "RelativeDocumentMoniker": "Common\\Core\\Authorization\\TokenClaimUtils.cs",
+              "ToolTip": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Common\\Core\\Authorization\\TokenClaimUtils.cs",
+              "RelativeToolTip": "Common\\Core\\Authorization\\TokenClaimUtils.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-08T08:01:08.761Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 4,
               "Title": "appsettings.json",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Common\\AppSetting\\Configs\\appsettings.json",
               "RelativeDocumentMoniker": "Common\\AppSetting\\Configs\\appsettings.json",
@@ -915,25 +847,120 @@
               "RelativeToolTip": "Common\\AppSetting\\Configs\\appsettings.json",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-05-10T13:32:25.104Z",
+              "WhenOpened": "2026-05-10T13:32:25.104Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "serilog.json",
+              "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Common\\AppSetting\\Configs\\serilog.json",
+              "RelativeDocumentMoniker": "Common\\AppSetting\\Configs\\serilog.json",
+              "ToolTip": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Common\\AppSetting\\Configs\\serilog.json",
+              "RelativeToolTip": "Common\\AppSetting\\Configs\\serilog.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABgAAABBAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-05-07T19:44:44.935Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "SyncKeycloakInfoConsumer.cs",
+              "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Management\\AccountManagement\\AccountManagement.API\\Consumers\\SyncKeycloakInfoConsumer.cs",
+              "RelativeDocumentMoniker": "Management\\AccountManagement\\AccountManagement.API\\Consumers\\SyncKeycloakInfoConsumer.cs",
+              "ToolTip": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Management\\AccountManagement\\AccountManagement.API\\Consumers\\SyncKeycloakInfoConsumer.cs",
+              "RelativeToolTip": "Management\\AccountManagement\\AccountManagement.API\\Consumers\\SyncKeycloakInfoConsumer.cs",
+              "ViewState": "AgIAAHwAAAAAAAAAAAAQwJAAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-08T16:18:56.876Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 3,
               "Title": "appsettings.Development.json",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Common\\AppSetting\\Configs\\appsettings.Development.json",
               "RelativeDocumentMoniker": "Common\\AppSetting\\Configs\\appsettings.Development.json",
               "ToolTip": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Common\\AppSetting\\Configs\\appsettings.Development.json",
               "RelativeToolTip": "Common\\AppSetting\\Configs\\appsettings.Development.json",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABgAAAAbAAAAAAAAAA==",
+              "ViewState": "AgIAABMAAAAAAAAAAAAqwCAAAAAfAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-05-10T13:29:39.661Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-10T13:29:39.661Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
+              "DocumentIndex": 5,
+              "Title": "appsettings.Local.json",
+              "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Common\\AppSetting\\Configs\\appsettings.Local.json",
+              "RelativeDocumentMoniker": "Common\\AppSetting\\Configs\\appsettings.Local.json",
+              "ToolTip": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Common\\AppSetting\\Configs\\appsettings.Local.json",
+              "RelativeToolTip": "Common\\AppSetting\\Configs\\appsettings.Local.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACoAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-05-10T13:32:55.309Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "TokenAPIHandler.cs",
+              "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Management\\AccountManagement\\AccountManagement.API\\AccountAPIHandler\\TokenAPIHandler.cs",
+              "RelativeDocumentMoniker": "Management\\AccountManagement\\AccountManagement.API\\AccountAPIHandler\\TokenAPIHandler.cs",
+              "ToolTip": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Management\\AccountManagement\\AccountManagement.API\\AccountAPIHandler\\TokenAPIHandler.cs",
+              "RelativeToolTip": "Management\\AccountManagement\\AccountManagement.API\\AccountAPIHandler\\TokenAPIHandler.cs",
+              "ViewState": "AgIAABIAAAAAAAAAAAAUwCMAAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-10T10:42:44.938Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "AuthenticationManager.cs",
+              "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Common\\Core\\Utilities\\Security\\AuthenticationManager.cs",
+              "RelativeDocumentMoniker": "Common\\Core\\Utilities\\Security\\AuthenticationManager.cs",
+              "ToolTip": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Common\\Core\\Utilities\\Security\\AuthenticationManager.cs",
+              "RelativeToolTip": "Common\\Core\\Utilities\\Security\\AuthenticationManager.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-08T15:43:49.843Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "IRedisCacheService.cs",
+              "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Common\\RedisCache\\IRedisCacheService.cs",
+              "RelativeDocumentMoniker": "Common\\RedisCache\\IRedisCacheService.cs",
+              "ToolTip": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Common\\RedisCache\\IRedisCacheService.cs",
+              "RelativeToolTip": "Common\\RedisCache\\IRedisCacheService.cs",
+              "ViewState": "AgIAABEAAAAAAAAAAAAgwCUAAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-10T11:34:35.619Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "PrivilegeAPIHandler.cs",
+              "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Management\\AccountManagement\\AccountManagement.API\\AccountAPIHandler\\PrivilegeAPIHandler.cs",
+              "RelativeDocumentMoniker": "Management\\AccountManagement\\AccountManagement.API\\AccountAPIHandler\\PrivilegeAPIHandler.cs",
+              "ToolTip": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Management\\AccountManagement\\AccountManagement.API\\AccountAPIHandler\\PrivilegeAPIHandler.cs",
+              "RelativeToolTip": "Management\\AccountManagement\\AccountManagement.API\\AccountAPIHandler\\PrivilegeAPIHandler.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAxwBgAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-10T10:40:34.008Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Management\\AccountManagement\\AccountManagement.API\\Program.cs",
+              "RelativeDocumentMoniker": "Management\\AccountManagement\\AccountManagement.API\\Program.cs",
+              "ToolTip": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Management\\AccountManagement\\AccountManagement.API\\Program.cs",
+              "RelativeToolTip": "Management\\AccountManagement\\AccountManagement.API\\Program.cs",
+              "ViewState": "AgIAAGEAAAAAAAAAAAAAANoAAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-07T20:16:20.845Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
               "Title": "RedisCacheOptions.cs",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Common\\RedisCache\\Implementations\\RedisCacheOptions.cs",
               "RelativeDocumentMoniker": "Common\\RedisCache\\Implementations\\RedisCacheOptions.cs",
@@ -945,7 +972,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
+              "DocumentIndex": 17,
               "Title": "BaseJob.cs",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Common\\Core\\Jobs\\BaseJob.cs",
               "RelativeDocumentMoniker": "Common\\Core\\Jobs\\BaseJob.cs",
@@ -957,7 +984,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 15,
               "Title": "BackgroundJob.cs",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Common\\Core\\Jobs\\BackgroundJob.cs",
               "RelativeDocumentMoniker": "Common\\Core\\Jobs\\BackgroundJob.cs",
@@ -969,19 +996,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 18,
-              "Title": "SyncKeycloakInfoConsumer.cs",
-              "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Management\\AccountManagement\\AccountManagement.API\\Consumers\\SyncKeycloakInfoConsumer.cs",
-              "RelativeDocumentMoniker": "Management\\AccountManagement\\AccountManagement.API\\Consumers\\SyncKeycloakInfoConsumer.cs",
-              "ToolTip": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Management\\AccountManagement\\AccountManagement.API\\Consumers\\SyncKeycloakInfoConsumer.cs",
-              "RelativeToolTip": "Management\\AccountManagement\\AccountManagement.API\\Consumers\\SyncKeycloakInfoConsumer.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAACgAAAAIAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-08T16:18:56.876Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 16,
               "Title": "BusControlJob.cs",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Common\\Core\\Jobs\\BusControlJob.cs",
               "RelativeDocumentMoniker": "Common\\Core\\Jobs\\BusControlJob.cs",
@@ -993,7 +1008,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 16,
+              "DocumentIndex": 19,
               "Title": "Directory.Packages.props",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Directory.Packages.props",
               "RelativeDocumentMoniker": "Directory.Packages.props",
@@ -1005,7 +1020,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 19,
+              "DocumentIndex": 21,
               "Title": "RequestInputLoggingMiddleware.cs",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Common\\Core.Logger\\Middlewares\\RequestInputLoggingMiddleware.cs",
               "RelativeDocumentMoniker": "Common\\Core.Logger\\Middlewares\\RequestInputLoggingMiddleware.cs",
@@ -1017,7 +1032,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 17,
+              "DocumentIndex": 20,
               "Title": "RedisCacheKeyStore.cs",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Shared\\WSS.Shared\\RedisCacheKeyStore.cs",
               "RelativeDocumentMoniker": "Shared\\WSS.Shared\\RedisCacheKeyStore.cs",
@@ -1029,7 +1044,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 25,
+              "DocumentIndex": 27,
               "Title": "DefinedErrorCodeOperationFilter.cs",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Common\\Core\\Filters\\DefinedErrorCodeOperationFilter.cs",
               "RelativeDocumentMoniker": "Common\\Core\\Filters\\DefinedErrorCodeOperationFilter.cs",
@@ -1041,7 +1056,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 20,
+              "DocumentIndex": 22,
               "Title": "AccountGroupRepository.cs",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Management\\AccountManagement\\AccountManagement.DataAccess\\Repositories\\Individual\\AccountGroupRepository.cs",
               "RelativeDocumentMoniker": "Management\\AccountManagement\\AccountManagement.DataAccess\\Repositories\\Individual\\AccountGroupRepository.cs",
@@ -1053,7 +1068,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 21,
+              "DocumentIndex": 23,
               "Title": "KeycloakSyncTool.csproj",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Tools\\KeycloakSyncTool\\KeycloakSyncTool.csproj",
               "RelativeDocumentMoniker": "Tools\\KeycloakSyncTool\\KeycloakSyncTool.csproj",
@@ -1065,7 +1080,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 31,
+              "DocumentIndex": 33,
               "Title": "AppSetting.csproj",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Common\\AppSetting\\AppSetting.csproj",
               "RelativeDocumentMoniker": "Common\\AppSetting\\AppSetting.csproj",
@@ -1077,7 +1092,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 24,
+              "DocumentIndex": 26,
               "Title": "SystemIdHeaderOperationFilter.cs",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Common\\Core\\Filters\\SystemIdHeaderOperationFilter.cs",
               "RelativeDocumentMoniker": "Common\\Core\\Filters\\SystemIdHeaderOperationFilter.cs",
@@ -1089,7 +1104,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 23,
+              "DocumentIndex": 25,
               "Title": "AuthenticationExtension.cs",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Common\\Core\\Extensions\\AuthenticationExtension.cs",
               "RelativeDocumentMoniker": "Common\\Core\\Extensions\\AuthenticationExtension.cs",
@@ -1101,7 +1116,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 22,
+              "DocumentIndex": 24,
               "Title": "SwaggerExtension.cs",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Common\\Core\\Extensions\\SwaggerExtension.cs",
               "RelativeDocumentMoniker": "Common\\Core\\Extensions\\SwaggerExtension.cs",
@@ -1113,7 +1128,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 32,
+              "DocumentIndex": 34,
               "Title": "launchSettings.json",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Management\\SystemManagement\\SystemManagement.API\\Properties\\launchSettings.json",
               "RelativeDocumentMoniker": "Management\\SystemManagement\\SystemManagement.API\\Properties\\launchSettings.json",
@@ -1125,7 +1140,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 27,
+              "DocumentIndex": 29,
               "Title": "AccountManagement.API.csproj",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Management\\AccountManagement\\AccountManagement.API\\AccountManagement.API.csproj",
               "RelativeDocumentMoniker": "Management\\AccountManagement\\AccountManagement.API\\AccountManagement.API.csproj",
@@ -1137,7 +1152,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 28,
+              "DocumentIndex": 30,
               "Title": "RedisCache.csproj",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Common\\RedisCache\\RedisCache.csproj",
               "RelativeDocumentMoniker": "Common\\RedisCache\\RedisCache.csproj",
@@ -1149,7 +1164,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 29,
+              "DocumentIndex": 31,
               "Title": "MassTransitPublisher.csproj",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Common\\MassTransitPublisher\\MassTransitPublisher.csproj",
               "RelativeDocumentMoniker": "Common\\MassTransitPublisher\\MassTransitPublisher.csproj",
@@ -1161,7 +1176,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 30,
+              "DocumentIndex": 32,
               "Title": "CoreLogger.csproj",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Common\\Core.Logger\\CoreLogger.csproj",
               "RelativeDocumentMoniker": "Common\\Core.Logger\\CoreLogger.csproj",
@@ -1173,7 +1188,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 26,
+              "DocumentIndex": 28,
               "Title": "Core.csproj",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Common\\Core\\Core.csproj",
               "RelativeDocumentMoniker": "Common\\Core\\Core.csproj",
@@ -1185,7 +1200,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 33,
+              "DocumentIndex": 35,
               "Title": "AppConfig.cs",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Common\\AppSetting\\AppConfig.cs",
               "RelativeDocumentMoniker": "Common\\AppSetting\\AppConfig.cs",
@@ -1197,19 +1212,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 34,
-              "Title": "serilog.json",
-              "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Common\\AppSetting\\Configs\\serilog.json",
-              "RelativeDocumentMoniker": "Common\\AppSetting\\Configs\\serilog.json",
-              "ToolTip": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Common\\AppSetting\\Configs\\serilog.json",
-              "RelativeToolTip": "Common\\AppSetting\\Configs\\serilog.json",
-              "ViewState": "AgIAABMAAAAAAAAAAAD4vxgAAABBAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-05-07T19:44:44.935Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 35,
+              "DocumentIndex": 36,
               "Title": "CustomLoggerFactory.cs",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Common\\Core.Logger\\CustomLoggerFactory.cs",
               "RelativeDocumentMoniker": "Common\\Core.Logger\\CustomLoggerFactory.cs",
@@ -1221,7 +1224,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 37,
+              "DocumentIndex": 38,
               "Title": "SystemAPIHandler.cs",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Management\\SystemManagement\\SystemManagement.API\\APIHandler\\SystemAPIHandler.cs",
               "RelativeDocumentMoniker": "Management\\SystemManagement\\SystemManagement.API\\APIHandler\\SystemAPIHandler.cs",
@@ -1233,7 +1236,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 38,
+              "DocumentIndex": 39,
               "Title": "Program.cs",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Management\\SystemManagement\\SystemManagement.API\\Program.cs",
               "RelativeDocumentMoniker": "Management\\SystemManagement\\SystemManagement.API\\Program.cs",
@@ -1245,7 +1248,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 39,
+              "DocumentIndex": 40,
               "Title": "Dockerfile",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Management\\SystemManagement\\SystemManagement.API\\Dockerfile",
               "RelativeDocumentMoniker": "Management\\SystemManagement\\SystemManagement.API\\Dockerfile",
@@ -1257,7 +1260,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 36,
+              "DocumentIndex": 37,
               "Title": "LoggerExtension.cs",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Common\\Core.Logger\\Extensions\\LoggerExtension.cs",
               "RelativeDocumentMoniker": "Common\\Core.Logger\\Extensions\\LoggerExtension.cs",
@@ -1269,7 +1272,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 40,
+              "DocumentIndex": 41,
               "Title": "appsettings.json",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Tools\\KeycloakSyncTool\\appsettings.json",
               "RelativeDocumentMoniker": "Tools\\KeycloakSyncTool\\appsettings.json",
@@ -1281,7 +1284,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 41,
+              "DocumentIndex": 42,
               "Title": "KeycloakAdminService.cs",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Tools\\KeycloakSyncTool\\Services\\KeycloakAdminService.cs",
               "RelativeDocumentMoniker": "Tools\\KeycloakSyncTool\\Services\\KeycloakAdminService.cs",
@@ -1293,7 +1296,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 43,
+              "DocumentIndex": 44,
               "Title": "KeycloakAdminService.cs",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Management\\AccountManagement\\AccountManagement.API\\Services\\Keycloak\\KeycloakAdminService.cs",
               "RelativeDocumentMoniker": "Management\\AccountManagement\\AccountManagement.API\\Services\\Keycloak\\KeycloakAdminService.cs",
@@ -1305,7 +1308,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 44,
+              "DocumentIndex": 45,
               "Title": "AccountRepository.cs",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Management\\AccountManagement\\AccountManagement.DataAccess\\Repositories\\Individual\\AccountRepository.cs",
               "RelativeDocumentMoniker": "Management\\AccountManagement\\AccountManagement.DataAccess\\Repositories\\Individual\\AccountRepository.cs",
@@ -1317,7 +1320,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 45,
+              "DocumentIndex": 46,
               "Title": "Program.cs",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Tools\\KeycloakSyncTool\\Program.cs",
               "RelativeDocumentMoniker": "Tools\\KeycloakSyncTool\\Program.cs",
@@ -1329,7 +1332,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 42,
+              "DocumentIndex": 43,
               "Title": "SystemFunction.cs",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Management\\AccountManagement\\AccountManagement.Domains\\Privilege\\Function\\SystemFunction.cs",
               "RelativeDocumentMoniker": "Management\\AccountManagement\\AccountManagement.Domains\\Privilege\\Function\\SystemFunction.cs",
@@ -1341,7 +1344,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 46,
+              "DocumentIndex": 47,
               "Title": "GlobalUsing.cs",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Common\\Core\\GlobalUsing.cs",
               "RelativeDocumentMoniker": "Common\\Core\\GlobalUsing.cs",
@@ -1353,7 +1356,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 47,
+              "DocumentIndex": 48,
               "Title": "launchSettings.json",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Management\\AccountManagement\\AccountManagement.API\\Properties\\launchSettings.json",
               "RelativeDocumentMoniker": "Management\\AccountManagement\\AccountManagement.API\\Properties\\launchSettings.json",
@@ -1365,7 +1368,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 48,
+              "DocumentIndex": 49,
               "Title": "AppConfigurationExtension.cs",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Common\\AppSetting\\Extensions\\AppConfigurationExtension.cs",
               "RelativeDocumentMoniker": "Common\\AppSetting\\Extensions\\AppConfigurationExtension.cs",
@@ -1377,7 +1380,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 53,
+              "DocumentIndex": 54,
               "Title": "ICustomLoggerFactory.cs",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Common\\Core.Logger\\ICustomLoggerFactory.cs",
               "RelativeDocumentMoniker": "Common\\Core.Logger\\ICustomLoggerFactory.cs",
@@ -1389,7 +1392,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 50,
+              "DocumentIndex": 51,
               "Title": "LogFormat.cs",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Common\\Core.Logger\\LogFormat.cs",
               "RelativeDocumentMoniker": "Common\\Core.Logger\\LogFormat.cs",
@@ -1401,7 +1404,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 49,
+              "DocumentIndex": 50,
               "Title": "ObjectExtensions.cs",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Common\\Core\\Extensions\\ObjectExtensions.cs",
               "RelativeDocumentMoniker": "Common\\Core\\Extensions\\ObjectExtensions.cs",
@@ -1413,7 +1416,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 52,
+              "DocumentIndex": 53,
               "Title": "servicesettings.json",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Management\\SystemManagement\\SystemManagement.API\\Configs\\servicesettings.json",
               "RelativeDocumentMoniker": "Management\\SystemManagement\\SystemManagement.API\\Configs\\servicesettings.json",
@@ -1425,7 +1428,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 51,
+              "DocumentIndex": 52,
               "Title": "AppSettingConstants.cs",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Common\\AppSetting\\AppSettingConstants.cs",
               "RelativeDocumentMoniker": "Common\\AppSetting\\AppSettingConstants.cs",
@@ -1437,7 +1440,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 54,
+              "DocumentIndex": 55,
               "Title": "AccountServiceConfig.cs",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Management\\AccountManagement\\AccountManagement.API\\ServiceSetting\\AccountServiceConfig.cs",
               "RelativeDocumentMoniker": "Management\\AccountManagement\\AccountManagement.API\\ServiceSetting\\AccountServiceConfig.cs",
@@ -1449,7 +1452,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 55,
+              "DocumentIndex": 56,
               "Title": "AppConfig.Env.cs",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Common\\AppSetting\\Models\\AppConfig.Env.cs",
               "RelativeDocumentMoniker": "Common\\AppSetting\\Models\\AppConfig.Env.cs",
@@ -1461,7 +1464,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 56,
+              "DocumentIndex": 57,
               "Title": "Microsoft.PackageDependencyResolution.targets",
               "DocumentMoniker": "C:\\Program Files\\dotnet\\sdk\\10.0.203\\Sdks\\Microsoft.NET.Sdk\\targets\\Microsoft.PackageDependencyResolution.targets",
               "ToolTip": "C:\\Program Files\\dotnet\\sdk\\10.0.203\\Sdks\\Microsoft.NET.Sdk\\targets\\Microsoft.PackageDependencyResolution.targets",
@@ -1471,7 +1474,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 60,
+              "DocumentIndex": 61,
               "Title": "SymbolDefault.cs",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Common\\Core\\Utilities\\Default\\SymbolDefault.cs",
               "RelativeDocumentMoniker": "Common\\Core\\Utilities\\Default\\SymbolDefault.cs",
@@ -1483,7 +1486,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 57,
+              "DocumentIndex": 58,
               "Title": "StringHelper.cs",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Common\\Core\\Utilities\\Helper\\StringHelper.cs",
               "RelativeDocumentMoniker": "Common\\Core\\Utilities\\Helper\\StringHelper.cs",
@@ -1495,7 +1498,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 58,
+              "DocumentIndex": 59,
               "Title": "SystemIdentity.cs",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Common\\Core\\Utilities\\Default\\SystemIdentity.cs",
               "RelativeDocumentMoniker": "Common\\Core\\Utilities\\Default\\SystemIdentity.cs",
@@ -1507,7 +1510,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 59,
+              "DocumentIndex": 60,
               "Title": "WebApplicationExtension.cs",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Common\\Core\\Extensions\\WebApplicationExtension.cs",
               "RelativeDocumentMoniker": "Common\\Core\\Extensions\\WebApplicationExtension.cs",
@@ -1519,7 +1522,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 61,
+              "DocumentIndex": 62,
               "Title": "GlobalUsing.cs",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Management\\SystemManagement\\SystemManagement.API\\GlobalUsing.cs",
               "RelativeDocumentMoniker": "Management\\SystemManagement\\SystemManagement.API\\GlobalUsing.cs",
@@ -1543,7 +1546,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 62,
+              "DocumentIndex": 63,
               "Title": "GlobalUsing.cs",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Management\\AccountManagement\\AccountManagement.API\\GlobalUsing.cs",
               "RelativeDocumentMoniker": "Management\\AccountManagement\\AccountManagement.API\\GlobalUsing.cs",
@@ -1555,7 +1558,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 67,
+              "DocumentIndex": 68,
               "Title": "FilterExtension.cs",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Common\\Core\\EntityFrameworkExtensions\\FilterExtension.cs",
               "RelativeDocumentMoniker": "Common\\Core\\EntityFrameworkExtensions\\FilterExtension.cs",
@@ -1567,7 +1570,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 63,
+              "DocumentIndex": 64,
               "Title": ".gitignore",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Tools\\KeycloakSyncTool\\.gitignore",
               "RelativeDocumentMoniker": "Tools\\KeycloakSyncTool\\.gitignore",
@@ -1579,7 +1582,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 68,
+              "DocumentIndex": 69,
               "Title": "EnumDbContextFilterType.cs",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Common\\Core\\EntityFrameworkExtensions\\EnumDbContextFilterType.cs",
               "RelativeDocumentMoniker": "Common\\Core\\EntityFrameworkExtensions\\EnumDbContextFilterType.cs",
@@ -1591,7 +1594,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 66,
+              "DocumentIndex": 67,
               "Title": "AccountManagementContext.cs",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Management\\AccountManagement\\AccountManagement.DataAccess\\DataLayer\\AccountManagementContext.cs",
               "RelativeDocumentMoniker": "Management\\AccountManagement\\AccountManagement.DataAccess\\DataLayer\\AccountManagementContext.cs",
@@ -1603,7 +1606,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 65,
+              "DocumentIndex": 66,
               "Title": "SystemManagementContext.cs",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Management\\SystemManagement\\SystemManagement.DataAccess\\DataLayer\\SystemManagementContext.cs",
               "RelativeDocumentMoniker": "Management\\SystemManagement\\SystemManagement.DataAccess\\DataLayer\\SystemManagementContext.cs",
@@ -1615,7 +1618,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 64,
+              "DocumentIndex": 65,
               "Title": "CurrentContext.cs",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Common\\Core\\Extensions\\CurrentContext.cs",
               "RelativeDocumentMoniker": "Common\\Core\\Extensions\\CurrentContext.cs",
@@ -1627,7 +1630,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 70,
+              "DocumentIndex": 71,
               "Title": "SystemManagement.DataAccess.csproj",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Management\\SystemManagement\\SystemManagement.DataAccess\\SystemManagement.DataAccess.csproj",
               "RelativeDocumentMoniker": "Management\\SystemManagement\\SystemManagement.DataAccess\\SystemManagement.DataAccess.csproj",
@@ -1639,7 +1642,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 71,
+              "DocumentIndex": 72,
               "Title": "SystemManagement.Domains.csproj",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Management\\SystemManagement\\SystemManagement.Domains\\SystemManagement.Domains.csproj",
               "RelativeDocumentMoniker": "Management\\SystemManagement\\SystemManagement.Domains\\SystemManagement.Domains.csproj",
@@ -1651,7 +1654,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 69,
+              "DocumentIndex": 70,
               "Title": ".NETCoreApp,Version=v10.0.AssemblyAttributes.cs",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Common\\Core\\obj\\Debug\\net10.0\\.NETCoreApp,Version=v10.0.AssemblyAttributes.cs",
               "RelativeDocumentMoniker": "Common\\Core\\obj\\Debug\\net10.0\\.NETCoreApp,Version=v10.0.AssemblyAttributes.cs",
@@ -1663,7 +1666,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 72,
+              "DocumentIndex": 73,
               "Title": "VersionInfoController.cs",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Management\\SystemManagement\\SystemManagement.API\\Controllers\\VersionInfoController.cs",
               "RelativeDocumentMoniker": "Management\\SystemManagement\\SystemManagement.API\\Controllers\\VersionInfoController.cs",
@@ -1675,7 +1678,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 73,
+              "DocumentIndex": 74,
               "Title": "SystemSettingController.cs",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Management\\SystemManagement\\SystemManagement.API\\Controllers\\SystemSettingController.cs",
               "RelativeDocumentMoniker": "Management\\SystemManagement\\SystemManagement.API\\Controllers\\SystemSettingController.cs",
@@ -1687,7 +1690,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 74,
+              "DocumentIndex": 75,
               "Title": "SystemController.cs",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Management\\SystemManagement\\SystemManagement.API\\Controllers\\SystemController.cs",
               "RelativeDocumentMoniker": "Management\\SystemManagement\\SystemManagement.API\\Controllers\\SystemController.cs",
@@ -1699,7 +1702,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 75,
+              "DocumentIndex": 76,
               "Title": "InternalSystemController.cs",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Management\\SystemManagement\\SystemManagement.API\\Controllers\\Internal\\InternalSystemController.cs",
               "RelativeDocumentMoniker": "Management\\SystemManagement\\SystemManagement.API\\Controllers\\Internal\\InternalSystemController.cs",
@@ -1711,7 +1714,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 76,
+              "DocumentIndex": 77,
               "Title": "VersionInfoAPIHandler.cs",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Management\\SystemManagement\\SystemManagement.API\\APIHandler\\VersionInfoAPIHandler.cs",
               "RelativeDocumentMoniker": "Management\\SystemManagement\\SystemManagement.API\\APIHandler\\VersionInfoAPIHandler.cs",
@@ -1723,7 +1726,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 77,
+              "DocumentIndex": 78,
               "Title": "SystemSettingAPIHandler.cs",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Management\\SystemManagement\\SystemManagement.API\\APIHandler\\SystemSettingAPIHandler.cs",
               "RelativeDocumentMoniker": "Management\\SystemManagement\\SystemManagement.API\\APIHandler\\SystemSettingAPIHandler.cs",
@@ -1735,7 +1738,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 79,
+              "DocumentIndex": 80,
               "Title": "GlobalUsing.cs",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Management\\SystemManagement\\SystemManagement.DataAccess\\GlobalUsing.cs",
               "RelativeDocumentMoniker": "Management\\SystemManagement\\SystemManagement.DataAccess\\GlobalUsing.cs",
@@ -1747,7 +1750,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 81,
+              "DocumentIndex": 82,
               "Title": "GlobalUsing.cs",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Shared\\WSS.Shared\\GlobalUsing.cs",
               "RelativeDocumentMoniker": "Shared\\WSS.Shared\\GlobalUsing.cs",
@@ -1759,7 +1762,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 80,
+              "DocumentIndex": 81,
               "Title": "FileUploadDto.cs",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Shared\\WSS.Shared\\FileUploadDto.cs",
               "RelativeDocumentMoniker": "Shared\\WSS.Shared\\FileUploadDto.cs",
@@ -1771,7 +1774,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 78,
+              "DocumentIndex": 79,
               "Title": "SystemManagementUoW.cs",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Management\\SystemManagement\\SystemManagement.DataAccess\\Repositories\\UnitOfWork\\SystemManagementUoW.cs",
               "RelativeDocumentMoniker": "Management\\SystemManagement\\SystemManagement.DataAccess\\Repositories\\UnitOfWork\\SystemManagementUoW.cs",
@@ -1783,7 +1786,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 82,
+              "DocumentIndex": 83,
               "Title": "RedisCacheOption.cs",
               "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Common\\RedisCache\\RedisCacheOption.cs",
               "RelativeDocumentMoniker": "Common\\RedisCache\\RedisCacheOption.cs",
@@ -1792,18 +1795,6 @@
               "ViewState": "AgIAAAgAAAAAAAAAAIBQwAsAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-05-10T11:35:55.979Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 83,
-              "Title": "RedisCacheFactory.cs",
-              "DocumentMoniker": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Common\\RedisCache\\RedisCacheFactory.cs",
-              "RelativeDocumentMoniker": "Common\\RedisCache\\RedisCacheFactory.cs",
-              "ToolTip": "D:\\ITSVN Training\\WholeSaleSystem-WSS\\SourceCode\\Common\\RedisCache\\RedisCacheFactory.cs",
-              "RelativeToolTip": "Common\\RedisCache\\RedisCacheFactory.cs",
-              "ViewState": "AgIAAHkAAAAAAAAAAAAgwJsAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-10T11:35:37.709Z"
             },
             {
               "$type": "Document",

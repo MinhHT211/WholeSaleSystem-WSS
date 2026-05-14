@@ -2,6 +2,6 @@
 {
     public class AccountServiceConfig
     {
-        public AccountRabbitMQEndpoint RabbitMQEndpoints { get; set; }
+        public AccountRabbitMQEndpoint RabbitMQEndpoints { get; set; } = new();
     }
 }

@@ -30,12 +30,14 @@ namespace AccountManagement.API.AccountAPIHandler
 
 public class AccountAPIHandler : IAccountAPIHandler
 {
+    private const string DefaultSyncKeycloakQueueEndpoint = "sync-keycloak-info";
     private readonly IServiceScopeFactory _scopeFactory;
     private readonly ILogger<AccountAPIHandler> _logger;
     private readonly EmailSenderConfiguration _emailConfig;
     private readonly AccountServiceConfig _accountServiceConfig;
     private readonly IBus _bus;
     private readonly IRedisCacheService _redisCache;
+    private readonly string _syncQueueEndpoint;
 
 
         public AccountAPIHandler(
@@ -53,6 +55,9 @@ public class AccountAPIHandler : IAccountAPIHandler
             throw new ArgumentNullException(nameof(accountServiceConfig));
         _bus = bus;
         _redisCache = redisCache;
+        _syncQueueEndpoint = string.IsNullOrWhiteSpace(_accountServiceConfig?.RabbitMQEndpoints?.SyncKeycloakInfo_Endpoint)
+            ? DefaultSyncKeycloakQueueEndpoint
+            : _accountServiceConfig.RabbitMQEndpoints.SyncKeycloakInfo_Endpoint;
         }
 
     public async Task<StatusResult<List<AccountInfo>>> GetAllAccounts()
@@ -87,7 +92,7 @@ public class AccountAPIHandler : IAccountAPIHandler
                 }
 
                 // Publish to RabbitMQ for Keycloak sync
-                await RabbitMQPublisher.SendMessage(
+                var publishResult = await RabbitMQPublisher.SendMessage(
                     new SyncKeycloakInfo
                     {
                         SyncTypeId =
@@ -98,7 +103,15 @@ public class AccountAPIHandler : IAccountAPIHandler
                     },
                     _logger,
                     _bus,
-                    _accountServiceConfig.RabbitMQEndpoints.SyncKeycloakInfo_Endpoint);
+                    _syncQueueEndpoint);
+
+                if (!publishResult)
+                {
+                    _logger.LogWarning(
+                        "Account {AccountInfoId} saved but Keycloak sync message publish failed. QueueEndpoint={QueueEndpoint}",
+                        accountInfo.AccountInfoId,
+                        _syncQueueEndpoint);
+                }
 
                 return accountInfo;
             }
@@ -132,7 +145,7 @@ public class AccountAPIHandler : IAccountAPIHandler
                     },
                     _logger,
                     _bus,
-                    _accountServiceConfig.RabbitMQEndpoints.SyncKeycloakInfo_Endpoint);
+                    _syncQueueEndpoint);
 
                 return true;
             }
@@ -318,7 +331,7 @@ public class AccountAPIHandler : IAccountAPIHandler
                         },
                         _logger,
                         _bus,
-                        _accountServiceConfig.RabbitMQEndpoints.SyncKeycloakInfo_Endpoint);
+                        _syncQueueEndpoint);
                 }
 
                 // Mark code as used
@@ -386,7 +399,7 @@ public class AccountAPIHandler : IAccountAPIHandler
                         },
                         _logger,
                         _bus,
-                        _accountServiceConfig.RabbitMQEndpoints.SyncKeycloakInfo_Endpoint);
+                        _syncQueueEndpoint);
                 }
 
                 _logger.LogInformation("Password changed successfully for AccountId {AccountId}", accountId);

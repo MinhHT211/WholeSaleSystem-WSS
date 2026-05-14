@@ -39,7 +39,9 @@ export const appRoutes: Route[] = [
         data: {
             layout: "empty",
         },
-        children: [{ path: "sign-out", loadChildren: () => import("app/modules/auth/sign-out/sign-out.routes") }],
+        children: [
+            { path: "sign-out", loadChildren: () => import("app/modules/auth/sign-out/sign-out.routes") },
+        ],
     },
 
     // Admin routes
@@ -52,6 +54,7 @@ export const appRoutes: Route[] = [
             initialData: initialDataResolver,
         },
         children: [
+            { path: "welcome", loadComponent: () => import("app/modules/welcome/welcome.component").then((m) => m.WelcomeComponent) },
             // Management
             { path: "management", children: [
                 { path: "account-group", loadChildren: () => import("app/modules/management/account-group/account-group-system.routes") },

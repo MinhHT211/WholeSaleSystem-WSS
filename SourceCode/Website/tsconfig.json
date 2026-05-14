@@ -4,6 +4,7 @@
     "compilerOptions": {
       "resolveJsonModule": true,
       "baseUrl": "./src",
+      "rootDir": "./src",
       "outDir": "./dist/out-tsc",
       "esModuleInterop": true,
       "sourceMap": true,

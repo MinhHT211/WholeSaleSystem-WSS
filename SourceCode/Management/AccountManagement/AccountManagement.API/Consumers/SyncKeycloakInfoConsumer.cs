@@ -136,9 +136,25 @@ namespace AccountManagement.API.Consumers
 
         private string? GetRealmForSystem(List<SystemInfo>? systemInfos, int systemId)
         {
-            return systemInfos?
+            var realm = systemInfos?
                 .FirstOrDefault(s => s.SystemInfoId == systemId)?
                 .GetInfoExtraByKey(eSystemInformationKey.Realm);
+
+            if (!string.IsNullOrWhiteSpace(realm))
+            {
+                return realm;
+            }
+
+            if (!string.IsNullOrWhiteSpace(_appConfig.KeycloakDefaultRealm))
+            {
+                _logger.LogWarning(
+                    "Realm for SystemId {SystemId} not found from SystemManagement API. Falling back to default realm {Realm}",
+                    systemId,
+                    _appConfig.KeycloakDefaultRealm);
+                return _appConfig.KeycloakDefaultRealm;
+            }
+
+            return null;
         }
         #endregion
 
@@ -304,6 +320,23 @@ namespace AccountManagement.API.Consumers
                                 }
                             }
                         }
+                    }
+
+                    if (!realmsToSync.Any() && !string.IsNullOrWhiteSpace(_appConfig.KeycloakDefaultRealm))
+                    {
+                        realmsToSync.Add(_appConfig.KeycloakDefaultRealm);
+                        _logger.LogWarning(
+                            "No realms resolved for Account {AccountInfoId}. Falling back to default realm {Realm}",
+                            syncInfo.AccountInfoId,
+                            _appConfig.KeycloakDefaultRealm);
+                    }
+
+                    if (!realmsToSync.Any())
+                    {
+                        _logger.LogWarning(
+                            "Skip syncing Account {AccountInfoId} because no target realm could be resolved",
+                            syncInfo.AccountInfoId);
+                        return;
                     }
 
                     // Sync user to each realm
